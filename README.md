@@ -1,6 +1,6 @@
 # Curious Curses
 
-A Fabric mod that adds curses which change who, or what, you are.
+A Minecraft fabric mod that adds a collection of curious curses. Become a giant, a bird, a creature of the sea and more.
 
 | Curse | Max Level | Applies To | Obtained From | Effect |
 |---|---|---|---|---|
@@ -19,7 +19,6 @@ Supports [Enchantment Descriptions](https://modrinth.com/mod/enchantment-descrip
 
 ## Requirements
 
-- Minecraft 1.21.1
-- Fabric Loader
+- Minecraft 1.21.1 (Fabric)
 - Fabric API
 - Install on **both client and server**
