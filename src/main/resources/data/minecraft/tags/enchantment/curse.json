@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "curiouscurses:curse_of_diminution",
+    "curiouscurses:curse_of_giantism",
+    "curiouscurses:curse_of_the_deep",
+    "curiouscurses:curse_of_the_avian"
+  ]
+}

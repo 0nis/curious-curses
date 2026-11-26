@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "curiouscurses",
+  "version": "${version}",
+  "name": "Curious Curses",
+  "description": "A collection of curious curses. Become a giant, a bird, a creature of the sea and more.",
+  "authors": [
+    "0nis"
+  ],
+  "contact": {},
+  "license": "GPL-3.0",
+  "icon": "assets/curiouscurses/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "nl.onis.curiouscurses.CuriousCursesMod"
+    ],
+    "client": [
+      "nl.onis.curiouscurses.CuriousCursesClient"
+    ]
+  },
+  "mixins": [
+    "curiouscurses.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
