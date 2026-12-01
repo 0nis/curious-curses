@@ -4,6 +4,7 @@ import net.minecraft.enchantment.Enchantment;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
+import nl.onis.curiouscurses.enchantments.CurseOfPacifism;
 import nl.onis.curiouscurses.enchantments.CurseOfTheAvian;
 import nl.onis.curiouscurses.enchantments.CurseOfTheDeep;
 import nl.onis.curiouscurses.enchantments.EnchantmentBehavior;
@@ -24,6 +25,9 @@ public final class EnchantmentRegistry {
     public static final RegistryKey<Enchantment> CURSE_OF_THE_AVIAN =
             key("curse_of_the_avian");
 
+    public static final RegistryKey<Enchantment> CURSE_OF_PACIFISM =
+            key("curse_of_pacifism");
+
     /* Register behaviors */
 
     private static final Map<RegistryKey<Enchantment>, EnchantmentBehavior> BEHAVIORS =
@@ -32,6 +36,7 @@ public final class EnchantmentRegistry {
     static {
         register(CURSE_OF_THE_DEEP, new CurseOfTheDeep());
         register(CURSE_OF_THE_AVIAN, new CurseOfTheAvian());
+        register(CURSE_OF_PACIFISM, new CurseOfPacifism());
     }
 
     private static RegistryKey<Enchantment> key(String id) {
@@ -46,6 +51,10 @@ public final class EnchantmentRegistry {
             EnchantmentBehavior behavior
     ) {
         BEHAVIORS.put(key, behavior);
+    }
+
+    public static void registerEvents() {
+        BEHAVIORS.values().forEach(EnchantmentBehavior::registerEvents);
     }
 
     public static Map<RegistryKey<Enchantment>, EnchantmentBehavior> behaviors() {
