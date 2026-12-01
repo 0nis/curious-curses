@@ -28,7 +28,9 @@ Every curse also comes as a potion: drinkable, splash, lingering, and as tipped 
 
 ## Configuration
 
-The server config is at `config/curiouscurses.json`. Run `/curiouscurses reload` (operators only) to apply changes without restarting. On multiplayer servers only the server's config is used.
+The server config is at `config/curiouscurses.json5`. With [Mod Menu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://modrinth.com/mod/cloth-config) installed, you can also change these in-game!
+
+Run `/curiouscurses reload` (operators only) to apply changes without restarting. 
 
 Each curse's enchantment and potion can be turned off separately in the config file. Set its `"enchantment"` or `"potion"` option to `false`, then restart the world to apply the change.
 
@@ -40,48 +42,100 @@ Each curse's enchantment and potion can be turned off separately in the config f
 
 <summary>Configuration file <em>(click to show)</em></summary>
 
-```json
+```json5
+// Curious Curses config. Lines starting with // are comments.
+// Only the server's config is used. In singleplayer, that's this file!
+// Apply changes in-game with /curiouscurses reload (operators only).
 {
+  // DO NOT CHANGE THIS!
   "configVersion": 1,
+  // How long (in ticks) the effects that curses keep refreshing last. 20 ticks = 1 second.
   "effectDurationTicks": 40,
+
   "curseOfGiantism": {
+    // Set to false to remove this enchantment from the game.
+    // Restart the world after changing this.
     "enchantment": true,
+    // Set to false to remove this potion's brewing recipes and make it do nothing.
+    // Restart the world after changing this.
     "potion": true
   },
+
   "curseOfDiminution": {
+    // Set to false to remove this enchantment from the game.
+    // Restart the world after changing this.
     "enchantment": true,
+    // Set to false to remove this potion's brewing recipes and make it do nothing.
+    // Restart the world after changing this.
     "potion": true
   },
+
   "curseOfPacifism": {
+    // Set to false to remove this enchantment from the game.
+    // Restart the world after changing this.
     "enchantment": true,
+    // Set to false to remove this potion's brewing recipes and make it do nothing.
+    // Restart the world after changing this.
     "potion": true
   },
+
   "curseOfTheAvian": {
+    // Set to false to remove this enchantment from the game.
+    // Restart the world after changing this.
     "enchantment": true,
+    // Set to false to remove this potion's brewing recipes and make it do nothing.
+    // Restart the world after changing this.
     "potion": true,
+    // How strongly flapping (jumping in mid-air) pushes you up.
     "flapVerticalStrength": 0.4,
+    // How strongly flapping pushes you in the direction you're looking.
     "flapHorizontalStrength": 0.4,
+    // Minimum ticks between flaps. 20 ticks = 1 second.
     "flapCooldownTicks": 15,
+    // How high you hop when walking on the ground.
     "hopVerticalStrength": 0.15,
+    // How far you hop when walking on the ground.
     "hopHorizontalStrength": 0.08,
+    // How strongly water pushes you up to the surface.
     "waterLiftVelocity": 0.2,
+    // Level of the Weakness you get in water. 0 = Weakness I.
     "waterWeaknessAmplifier": 1,
+    // How strongly powder snow pushes you up.
     "powderSnowLiftVelocity": 0.1,
+    // What sneaking on the ground does.
+    // "perch": stand completely still and heal. "walk": normal slow sneaking, without hopping.
     "sneakMode": "perch",
+    // Whether perching gives Regeneration. Only used when sneakMode is "perch".
     "perchRegeneration": true,
+    // Level of the Regeneration from perching. 0 = Regeneration I.
     "perchRegenerationAmplifier": 0,
+    // Whether you take no fall damage.
     "preventFallDamage": true
   },
+
   "curseOfTheDeep": {
+    // Set to false to remove this enchantment from the game.
+    // Restart the world after changing this.
     "enchantment": true,
+    // Set to false to remove this potion's brewing recipes and make it do nothing.
+    // Restart the world after changing this.
     "potion": true,
+    // Level of the Slowness you get on land. 0 = Slowness I.
     "slownessAmplifier": 1,
+    // Ticks between drying-out damage once you've run out of breath on land. 20 ticks = 1 second.
+    // Your breath lasts 15 seconds on land, and refills in water or rain. 0 turns the damage off.
     "dryOutDamageIntervalTicks": 40,
+    // Damage from each round of drying out. 1.0 = half a heart.
     "dryOutDamage": 1.0,
+    // Whether you get Night Vision underwater.
     "nightVisionUnderwater": true,
+    // Trident damage multiplier while you're in water. 1.0 = no bonus.
     "tridentDamageMultiplier": 1.5,
+    // Extra luck, like a built-in Luck of the Sea (1 per level). 0 turns it off.
     "fishingLuck": 2.0,
+    // Whether drowned leave you alone, unless you attack them.
     "drownedIgnorePlayers": true,
+    // Whether an active conduit stops you drying out on land within its range.
     "conduitProtection": true
   }
 }
@@ -89,12 +143,14 @@ Each curse's enchantment and potion can be turned off separately in the config f
 
 </details>
 
-## Compatibility
+Note that on multiplayer servers, only the server's config is used!
 
-Supports [Enchantment Descriptions](https://modrinth.com/mod/enchantment-descriptions). If it's installed, every curse shows a short description in its tooltip.
+## Dependencies
 
-## Requirements
+- Minecraft 1.21.1 using [Fabric Loader](https://fabricmc.net/)
+- [Fabric API](https://modrinth.com/mod/fabric-api)
+- [Optional] [Enchantment Descriptions](https://modrinth.com/mod/enchantment-descriptions)
+- [Optional] [Mod Menu](https://modrinth.com/mod/modmenu)
+- [Optional] [Cloth Config](https://modrinth.com/mod/cloth-config)
 
-- Minecraft 1.21.1 (Fabric)
-- Fabric API
-- Install on **both client and server**
+> When playing on a multiplayer server, this mod must be installed on both the client and the server.

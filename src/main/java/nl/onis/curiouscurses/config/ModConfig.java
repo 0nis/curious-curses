@@ -19,14 +19,33 @@ public final class ModConfig {
     private static final Gson GSON = new GsonBuilder()
             .setPrettyPrinting()
             .disableHtmlEscaping()
+            .setLenient()
             .create();
 
     private static final Path PATH = FabricLoader.getInstance()
             .getConfigDir()
+            .resolve(CuriousCursesMod.MOD_ID + ".json5");
+
+    private static final Path OLD_PATH = FabricLoader.getInstance()
+            .getConfigDir()
             .resolve(CuriousCursesMod.MOD_ID + ".json");
 
+    private static final String HEADER = """
+            Curious Curses config. Lines starting with // are comments.
+            Only the server's config is used. In singleplayer, that's this file!
+            Apply changes in-game with /curiouscurses reload (operators only).""";
+
+    private static final String ENCHANTMENT_COMMENT =
+            "Set to false to remove this enchantment from the game.\n"
+                    + "Restart the world after changing this.";
+    private static final String POTION_COMMENT =
+            "Set to false to remove this potion's brewing recipes and make it do nothing.\n"
+                    + "Restart the world after changing this.";
+
     public static final class Toggles {
+        @Comment(ENCHANTMENT_COMMENT)
         public boolean enchantment = true;
+        @Comment(POTION_COMMENT)
         public boolean potion = true;
     }
 
@@ -45,8 +64,11 @@ public final class ModConfig {
      * └─────────────────────┘
      */
 
+    @Hidden
+    @Comment("DO NOT CHANGE THIS!")
     public int configVersion = 0;
 
+    @Comment("How long (in ticks) the effects that curses keep refreshing last. 20 ticks = 1 second.")
     public int effectDurationTicks = 40;
 
     public Toggles curseOfGiantism = new Toggles();
@@ -57,19 +79,34 @@ public final class ModConfig {
 
     public Avian curseOfTheAvian = new Avian();
     public static final class Avian {
+        @Comment(ENCHANTMENT_COMMENT)
         public boolean enchantment = true;
+        @Comment(POTION_COMMENT)
         public boolean potion = true;
+        @Comment("How strongly flapping (jumping in mid-air) pushes you up.")
         public double flapVerticalStrength = 0.4;
+        @Comment("How strongly flapping pushes you in the direction you're looking.")
         public double flapHorizontalStrength = 0.4;
+        @Comment("Minimum ticks between flaps. 20 ticks = 1 second.")
         public int flapCooldownTicks = 15;
+        @Comment("How high you hop when walking on the ground.")
         public double hopVerticalStrength = 0.15;
+        @Comment("How far you hop when walking on the ground.")
         public double hopHorizontalStrength = 0.08;
+        @Comment("How strongly water pushes you up to the surface.")
         public double waterLiftVelocity = 0.2;
+        @Comment("Level of the Weakness you get in water. 0 = Weakness I.")
         public int waterWeaknessAmplifier = 1;
+        @Comment("How strongly powder snow pushes you up.")
         public double powderSnowLiftVelocity = 0.1;
+        @Comment("What sneaking on the ground does.\n"
+                + "\"perch\": stand completely still and heal. \"walk\": normal slow sneaking, without hopping.")
         public SneakMode sneakMode = SneakMode.PERCH;
+        @Comment("Whether perching gives Regeneration. Only used when sneakMode is \"perch\".")
         public boolean perchRegeneration = true;
+        @Comment("Level of the Regeneration from perching. 0 = Regeneration I.")
         public int perchRegenerationAmplifier = 0;
+        @Comment("Whether you take no fall damage.")
         public boolean preventFallDamage = true;
     }
     public enum SneakMode {
@@ -79,15 +116,26 @@ public final class ModConfig {
 
     public Deep curseOfTheDeep = new Deep();
     public static final class Deep {
+        @Comment(ENCHANTMENT_COMMENT)
         public boolean enchantment = true;
+        @Comment(POTION_COMMENT)
         public boolean potion = true;
+        @Comment("Level of the Slowness you get on land. 0 = Slowness I.")
         public int slownessAmplifier = 1;
+        @Comment("Ticks between drying-out damage once you've run out of breath on land. 20 ticks = 1 second.\n"
+                + "Your breath lasts 15 seconds on land, and refills in water or rain. 0 turns the damage off.")
         public int dryOutDamageIntervalTicks = 40;
+        @Comment("Damage from each round of drying out. 1.0 = half a heart.")
         public float dryOutDamage = 1.0F;
+        @Comment("Whether you get Night Vision underwater.")
         public boolean nightVisionUnderwater = true;
+        @Comment("Trident damage multiplier while you're in water. 1.0 = no bonus.")
         public double tridentDamageMultiplier = 1.5;
+        @Comment("Extra luck, like a built-in Luck of the Sea (1 per level). 0 turns it off.")
         public double fishingLuck = 2.0;
+        @Comment("Whether drowned leave you alone, unless you attack them.")
         public boolean drownedIgnorePlayers = true;
+        @Comment("Whether an active conduit stops you drying out on land within its range.")
         public boolean conduitProtection = true;
     }
 
@@ -138,12 +186,16 @@ public final class ModConfig {
     public static boolean load() {
         ModConfig loaded = null;
 
-        if (Files.exists(PATH)) {
-            try (Reader reader = Files.newBufferedReader(PATH, StandardCharsets.UTF_8)) {
+        // Older versions saved the config as .json, without comments.
+        boolean moving = !Files.exists(PATH) && Files.exists(OLD_PATH);
+        Path readFrom = moving ? OLD_PATH : PATH;
+
+        if (Files.exists(readFrom)) {
+            try (Reader reader = Files.newBufferedReader(readFrom, StandardCharsets.UTF_8)) {
                 loaded = GSON.fromJson(reader, ModConfig.class);
             } catch (IOException | JsonParseException e) {
                 CuriousCursesMod.LOGGER.error(
-                        "Failed to read config {}, keeping previous values", PATH, e);
+                        "Failed to read config {}, keeping previous values", readFrom, e);
                 return false;
             }
         }
@@ -153,8 +205,6 @@ public final class ModConfig {
         }
 
         if (loaded.configVersion > CURRENT_VERSION) {
-            // Written by a newer version of the mod. Use what we understand, but
-            // don't save, or we'd delete the options this version doesn't know.
             CuriousCursesMod.LOGGER.warn(
                     "Config {} is version {}, but this version of the mod only knows up to {}. "
                             + "Unknown options are ignored and the file won't be changed.",
@@ -167,7 +217,14 @@ public final class ModConfig {
         loaded.migrate();
         loaded.fillMissing();
         instance = loaded;
-        save();
+        if (save() && moving) {
+            try {
+                Files.delete(OLD_PATH);
+                CuriousCursesMod.LOGGER.info("Moved config {} to {}", OLD_PATH, PATH);
+            } catch (IOException e) {
+                CuriousCursesMod.LOGGER.warn("Couldn't delete old config {}", OLD_PATH, e);
+            }
+        }
         return true;
     }
 
@@ -183,24 +240,37 @@ public final class ModConfig {
      */
     private void migrate() {
         if (configVersion < 1) {
-            // Version 1 introduced the version number itself; nothing to convert.
             configVersion = 1;
         }
     }
 
-    public static void save() {
+    /**
+     * Writes the config to disk, with a comment above each option.
+     *
+     * @return true if it was written successfully
+     */
+    public static boolean save() {
         try {
             Files.createDirectories(PATH.getParent());
-            try (Writer writer = Files.newBufferedWriter(PATH, StandardCharsets.UTF_8)) {
-                GSON.toJson(instance, writer);
-            }
+            Files.writeString(PATH, CommentedJsonWriter.write(GSON, instance, HEADER), StandardCharsets.UTF_8);
+            return true;
         } catch (IOException e) {
             CuriousCursesMod.LOGGER.error("Failed to write config {}", PATH, e);
+            return false;
         }
     }
 
     /** Gson leaves whole sections null if they're removed from the file. */
     private void fillMissing() {
+        if (curseOfGiantism == null) {
+            curseOfGiantism = new Toggles();
+        }
+        if (curseOfDiminution == null) {
+            curseOfDiminution = new Toggles();
+        }
+        if (curseOfPacifism == null) {
+            curseOfPacifism = new Toggles();
+        }
         if (curseOfTheAvian == null) {
             curseOfTheAvian = new Avian();
         }
