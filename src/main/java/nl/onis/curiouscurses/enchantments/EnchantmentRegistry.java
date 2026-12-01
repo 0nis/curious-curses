@@ -1,13 +1,13 @@
-package nl.onis.curiouscurses;
+package nl.onis.curiouscurses.enchantments;
 
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
-import nl.onis.curiouscurses.enchantments.CurseOfPacifism;
-import nl.onis.curiouscurses.enchantments.CurseOfTheAvian;
-import nl.onis.curiouscurses.enchantments.CurseOfTheDeep;
-import nl.onis.curiouscurses.enchantments.EnchantmentBehavior;
+import nl.onis.curiouscurses.CuriousCursesMod;
+import nl.onis.curiouscurses.enchantments.curse.CurseOfPacifism;
+import nl.onis.curiouscurses.enchantments.curse.CurseOfTheAvian;
+import nl.onis.curiouscurses.enchantments.curse.CurseOfTheDeep;
 
 import java.util.Collections;
 import java.util.HashMap;

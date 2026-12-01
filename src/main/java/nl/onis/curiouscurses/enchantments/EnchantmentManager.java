@@ -1,4 +1,4 @@
-package nl.onis.curiouscurses;
+package nl.onis.curiouscurses.enchantments;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -9,7 +9,6 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
-import nl.onis.curiouscurses.enchantments.EnchantmentBehavior;
 import nl.onis.curiouscurses.network.ActionPayload;
 
 import java.util.ArrayList;

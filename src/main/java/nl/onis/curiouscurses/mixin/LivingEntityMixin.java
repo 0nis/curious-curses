@@ -4,7 +4,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.player.PlayerEntity;
 import nl.onis.curiouscurses.config.ModConfig;
-import nl.onis.curiouscurses.enchantments.CurseOfTheDeep;
+import nl.onis.curiouscurses.enchantments.curse.CurseOfTheDeep;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;

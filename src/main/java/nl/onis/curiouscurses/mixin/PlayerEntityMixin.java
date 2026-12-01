@@ -3,7 +3,7 @@ package nl.onis.curiouscurses.mixin;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.EntityPose;
 import net.minecraft.entity.player.PlayerEntity;
-import nl.onis.curiouscurses.enchantments.CurseOfTheDeep;
+import nl.onis.curiouscurses.enchantments.curse.CurseOfTheDeep;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,6 +17,11 @@ public abstract class PlayerEntityMixin {
     @Inject(method = "updatePose", at = @At("HEAD"), cancellable = true)
     private void curiouscurses$forceCrawl(CallbackInfo ci) {
         PlayerEntity player = (PlayerEntity) (Object) this;
+
+        if (player.getWorld().isClient() && !player.isMainPlayer()) {
+            ci.cancel();
+            return;
+        }
 
         if (CurseOfTheDeep.shouldCrawl(player)) {
             player.setPose(EntityPose.SWIMMING);

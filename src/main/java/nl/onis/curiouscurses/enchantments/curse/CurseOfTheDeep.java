@@ -1,4 +1,4 @@
-package nl.onis.curiouscurses.enchantments;
+package nl.onis.curiouscurses.enchantments.curse;
 
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.attribute.EntityAttributeInstance;
@@ -16,8 +16,11 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
-import nl.onis.curiouscurses.EnchantmentRegistry;
+import nl.onis.curiouscurses.enchantments.EnchantmentRegistry;
 import nl.onis.curiouscurses.config.ModConfig;
+import nl.onis.curiouscurses.enchantments.EnchantmentBehavior;
+import nl.onis.curiouscurses.potions.CursePotionRegistry;
+import nl.onis.curiouscurses.utils.NightVisionHelper;
 
 public class CurseOfTheDeep implements EnchantmentBehavior {
 
@@ -29,6 +32,9 @@ public class CurseOfTheDeep implements EnchantmentBehavior {
     // Shared
 
     public static boolean hasCurse(PlayerEntity player) {
+        if (player.hasStatusEffect(CursePotionRegistry.DEEP.effect())) {
+            return true;
+        }
         return player.getWorld()
                 .getRegistryManager()
                 .get(RegistryKeys.ENCHANTMENT)

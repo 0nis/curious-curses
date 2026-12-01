@@ -1,4 +1,4 @@
-package nl.onis.curiouscurses.enchantments;
+package nl.onis.curiouscurses.enchantments.curse;
 
 import net.minecraft.entity.attribute.EntityAttribute;
 import net.minecraft.entity.attribute.EntityAttributeInstance;
@@ -11,6 +11,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 import nl.onis.curiouscurses.config.ModConfig;
+import nl.onis.curiouscurses.enchantments.EnchantmentBehavior;
 import nl.onis.curiouscurses.utils.MovementUtils;
 
 import java.util.HashMap;
