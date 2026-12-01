@@ -1,13 +1,18 @@
 package nl.onis.curiouscurses.enchantments;
 
 import net.minecraft.enchantment.Enchantment;
+import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Identifier;
 import nl.onis.curiouscurses.CuriousCursesMod;
 import nl.onis.curiouscurses.enchantments.curse.CurseOfPacifism;
 import nl.onis.curiouscurses.enchantments.curse.CurseOfTheAvian;
 import nl.onis.curiouscurses.enchantments.curse.CurseOfTheDeep;
+import nl.onis.curiouscurses.potions.CursePotion;
+import nl.onis.curiouscurses.potions.CursePotionRegistry;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -51,6 +56,11 @@ public final class EnchantmentRegistry {
             EnchantmentBehavior behavior
     ) {
         BEHAVIORS.put(key, behavior);
+    }
+
+    public static @Nullable RegistryEntry<StatusEffect> effectFor(RegistryKey<Enchantment> key) {
+        CursePotion potion = CursePotionRegistry.forCurse(key.getValue().getPath());
+        return potion == null ? null : potion.effect();
     }
 
     public static void registerEvents() {
