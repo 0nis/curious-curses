@@ -1,16 +1,19 @@
-package nl.onis.curiouscurses;
+package nl.onis.curiouscurses.enchantments;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.entity.effect.StatusEffect;
+import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
-import nl.onis.curiouscurses.enchantments.EnchantmentBehavior;
 import nl.onis.curiouscurses.network.ActionPayload;
+import nl.onis.curiouscurses.potions.CurseEffect;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,9 +23,21 @@ public final class EnchantmentManager {
     private EnchantmentManager() {}
 
     private record LoadedBehavior(
-            RegistryEntry<Enchantment> enchantment,
-            EnchantmentBehavior behavior
-    ) {}
+            @Nullable RegistryEntry<Enchantment> enchantment,
+            EnchantmentBehavior behavior,
+            @Nullable RegistryEntry<StatusEffect> effect
+    ) {
+        int level(ServerPlayerEntity player) {
+            int level = enchantment == null ? 0 : EnchantmentHelper.getEquipmentLevel(enchantment, player);
+            if (effect != null && !(effect.value() instanceof CurseEffect curse && !curse.isEnabled())) {
+                StatusEffectInstance instance = player.getStatusEffect(effect);
+                if (instance != null) {
+                    level = Math.max(level, instance.getAmplifier() + 1);
+                }
+            }
+            return level;
+        }
+    }
 
     private static final List<LoadedBehavior> LOADED = new ArrayList<>();
 
@@ -46,10 +61,7 @@ public final class EnchantmentManager {
 
             for (LoadedBehavior loaded : LOADED) {
 
-                int level = EnchantmentHelper.getEquipmentLevel(
-                        loaded.enchantment(),
-                        player
-                );
+                int level = loaded.level(player);
 
                 if (level > 0) {
                     loaded.behavior().tick(player, level);
@@ -65,10 +77,7 @@ public final class EnchantmentManager {
             ActionPayload payload
     ) {
         for (LoadedBehavior loaded : LOADED) {
-            int level = EnchantmentHelper.getEquipmentLevel(
-                    loaded.enchantment(),
-                    player
-            );
+            int level = loaded.level(player);
             if (level <= 0) {
                 continue;
             }
@@ -88,14 +97,11 @@ public final class EnchantmentManager {
         LOADED.clear();
 
         for (var entry : EnchantmentRegistry.behaviors().entrySet()) {
-            registry.getEntry(entry.getKey()).ifPresent(enchantment ->
-                    LOADED.add(
-                            new LoadedBehavior(
-                                    enchantment,
-                                    entry.getValue()
-                            )
-                    )
-            );
+            RegistryEntry<Enchantment> enchantment = registry.getEntry(entry.getKey()).orElse(null);
+            RegistryEntry<StatusEffect> effect = EnchantmentRegistry.effectFor(entry.getKey());
+            if (enchantment != null || effect != null) {
+                LOADED.add(new LoadedBehavior(enchantment, entry.getValue(), effect));
+            }
         }
 
         initialized = true;

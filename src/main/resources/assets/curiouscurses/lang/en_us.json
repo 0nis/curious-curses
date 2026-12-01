@@ -1,16 +1,41 @@
 {
   "enchantment.curiouscurses.curse_of_diminution": "Curse of Diminution",
   "enchantment.curiouscurses.curse_of_diminution.desc": "Shrinks you and shortens your reach.",
+  "effect.curiouscurses.diminution": "Curse of Diminution",
+  "item.minecraft.potion.effect.curiouscurses.diminution": "Potion of Diminution",
+  "item.minecraft.splash_potion.effect.curiouscurses.diminution": "Splash Potion of Diminution",
+  "item.minecraft.lingering_potion.effect.curiouscurses.diminution": "Lingering Potion of Diminution",
+  "item.minecraft.tipped_arrow.effect.curiouscurses.diminution": "Arrow of Diminution",
 
   "enchantment.curiouscurses.curse_of_giantism": "Curse of Giantism",
   "enchantment.curiouscurses.curse_of_giantism.desc": "Makes you taller with longer reach.",
+  "effect.curiouscurses.giantism": "Curse of Giantism",
+  "item.minecraft.potion.effect.curiouscurses.giantism": "Potion of Giantism",
+  "item.minecraft.splash_potion.effect.curiouscurses.giantism": "Splash Potion of Giantism",
+  "item.minecraft.lingering_potion.effect.curiouscurses.giantism": "Lingering Potion of Giantism",
+  "item.minecraft.tipped_arrow.effect.curiouscurses.giantism": "Arrow of Giantism",
 
   "enchantment.curiouscurses.curse_of_the_deep": "Curse of the Deep",
   "enchantment.curiouscurses.curse_of_the_deep.desc": "Swim and breathe well, but dry out on land.",
+  "effect.curiouscurses.deep": "Curse of the Deep",
+  "item.minecraft.potion.effect.curiouscurses.deep": "Potion of the Deep",
+  "item.minecraft.splash_potion.effect.curiouscurses.deep": "Splash Potion of the Deep",
+  "item.minecraft.lingering_potion.effect.curiouscurses.deep": "Lingering Potion of the Deep",
+  "item.minecraft.tipped_arrow.effect.curiouscurses.deep": "Arrow of the Deep",
 
   "enchantment.curiouscurses.curse_of_the_avian": "Curse of the Avian",
   "enchantment.curiouscurses.curse_of_the_avian.desc": "Become a bird. Jump to flap, sneak to perch.",
+  "effect.curiouscurses.avian": "Curse of the Avian",
+  "item.minecraft.potion.effect.curiouscurses.avian": "Potion of the Avian",
+  "item.minecraft.splash_potion.effect.curiouscurses.avian": "Splash Potion of the Avian",
+  "item.minecraft.lingering_potion.effect.curiouscurses.avian": "Lingering Potion of the Avian",
+  "item.minecraft.tipped_arrow.effect.curiouscurses.avian": "Arrow of the Avian",
 
   "enchantment.curiouscurses.curse_of_pacifism": "Curse of Pacifism",
-  "enchantment.curiouscurses.curse_of_pacifism.desc": "Mobs never attack you, but you can't hurt anything either."
+  "enchantment.curiouscurses.curse_of_pacifism.desc": "Mobs never attack you, but you can't hurt anything either.",
+  "effect.curiouscurses.pacifism": "Curse of Pacifism",
+  "item.minecraft.potion.effect.curiouscurses.pacifism": "Potion of Pacifism",
+  "item.minecraft.splash_potion.effect.curiouscurses.pacifism": "Splash Potion of Pacifism",
+  "item.minecraft.lingering_potion.effect.curiouscurses.pacifism": "Lingering Potion of Pacifism",
+  "item.minecraft.tipped_arrow.effect.curiouscurses.pacifism": "Arrow of Pacifism"
 }

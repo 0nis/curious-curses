@@ -1,4 +1,4 @@
-package nl.onis.curiouscurses.enchantments;
+package nl.onis.curiouscurses.utils;
 
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;

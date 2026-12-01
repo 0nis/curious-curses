@@ -2,15 +2,18 @@ package nl.onis.curiouscurses.mixin;
 
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.player.PlayerEntity;
 import nl.onis.curiouscurses.config.ModConfig;
-import nl.onis.curiouscurses.enchantments.CurseOfTheDeep;
+import nl.onis.curiouscurses.enchantments.curse.CurseOfTheDeep;
+import nl.onis.curiouscurses.potions.CurseEffect;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
@@ -40,6 +43,16 @@ public abstract class LivingEntityMixin {
             player.setAir(Math.max(before - 1, 0));
         } else {
             player.setAir(Math.min(before + 4, player.getMaxAir()));
+        }
+    }
+
+    @Inject(method = "canHaveStatusEffect", at = @At("HEAD"), cancellable = true)
+    private void curiouscurses$blockDisabledCurses(
+            StatusEffectInstance effect,
+            CallbackInfoReturnable<Boolean> cir
+    ) {
+        if (effect.getEffectType().value() instanceof CurseEffect curse && !curse.isEnabled()) {
+            cir.setReturnValue(false);
         }
     }
 

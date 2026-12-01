@@ -1,0 +1,48 @@
+package nl.onis.curiouscurses.potions;
+
+import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
+import nl.onis.curiouscurses.potions.curse.*;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public final class CursePotionRegistry {
+
+    private CursePotionRegistry() {}
+
+    private static final List<CursePotion> ALL = new ArrayList<>();
+
+    public static final GiantismPotion GIANTISM = register(new GiantismPotion());
+    public static final DiminutionPotion DIMINUTION = register(new DiminutionPotion());
+    public static final AvianPotion AVIAN = register(new AvianPotion());
+    public static final DeepPotion DEEP = register(new DeepPotion());
+    public static final PacifismPotion PACIFISM = register(new PacifismPotion());
+
+    public static void init() {
+        FabricBrewingRecipeRegistryBuilder.BUILD.register(builder ->
+                ALL.forEach(potion -> potion.registerBrewing(builder))
+        );
+    }
+
+    /** The potion that goes with a curse, by the curse's id (e.g. "curse_of_the_deep"), or null if none. */
+    public static @Nullable CursePotion forCurse(String curseName) {
+        for (CursePotion potion : ALL) {
+            if (potion.curseName().equals(curseName)) {
+                return potion;
+            }
+        }
+        return null;
+    }
+
+    public static List<CursePotion> all() {
+        return Collections.unmodifiableList(ALL);
+    }
+
+    private static <T extends CursePotion> T register(T potion) {
+        potion.register();
+        ALL.add(potion);
+        return potion;
+    }
+}

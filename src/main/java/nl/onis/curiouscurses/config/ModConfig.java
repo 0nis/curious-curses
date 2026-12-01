@@ -25,6 +25,11 @@ public final class ModConfig {
             .getConfigDir()
             .resolve(CuriousCursesMod.MOD_ID + ".json");
 
+    public static final class Toggles {
+        public boolean enchantment = true;
+        public boolean potion = true;
+    }
+
     /**
      * Bump this when an option is renamed, removed or changes meaning, and add
      * a step for it in {@link #migrate()}. Adding a new option doesn't need a
@@ -34,12 +39,26 @@ public final class ModConfig {
 
     private static ModConfig instance = new ModConfig();
 
+    /*
+     * ┌─────────────────────┐
+     * │    Config Values    │
+     * └─────────────────────┘
+     */
+
     public int configVersion = 0;
 
     public int effectDurationTicks = 40;
 
+    public Toggles curseOfGiantism = new Toggles();
+
+    public Toggles curseOfDiminution = new Toggles();
+
+    public Toggles curseOfPacifism = new Toggles();
+
     public Avian curseOfTheAvian = new Avian();
     public static final class Avian {
+        public boolean enchantment = true;
+        public boolean potion = true;
         public double flapVerticalStrength = 0.4;
         public double flapHorizontalStrength = 0.4;
         public int flapCooldownTicks = 15;
@@ -53,7 +72,6 @@ public final class ModConfig {
         public int perchRegenerationAmplifier = 0;
         public boolean preventFallDamage = true;
     }
-
     public enum SneakMode {
         @SerializedName("perch") PERCH,
         @SerializedName("walk") WALK
@@ -61,6 +79,8 @@ public final class ModConfig {
 
     public Deep curseOfTheDeep = new Deep();
     public static final class Deep {
+        public boolean enchantment = true;
+        public boolean potion = true;
         public int slownessAmplifier = 1;
         public int dryOutDamageIntervalTicks = 40;
         public float dryOutDamage = 1.0F;
@@ -74,6 +94,40 @@ public final class ModConfig {
     public static ModConfig get() {
         return instance;
     }
+
+    /*
+     * ┌───────────────┐
+     * │    Helpers    │
+     * └───────────────┘
+     */
+
+    public boolean isEnchantmentEnabled(String curse) {
+        return switch (curse) {
+            case "curse_of_giantism" -> curseOfGiantism.enchantment;
+            case "curse_of_diminution" -> curseOfDiminution.enchantment;
+            case "curse_of_the_avian" -> curseOfTheAvian.enchantment;
+            case "curse_of_the_deep" -> curseOfTheDeep.enchantment;
+            case "curse_of_pacifism" -> curseOfPacifism.enchantment;
+            default -> true;
+        };
+    }
+
+    public boolean isPotionEnabled(String curse) {
+        return switch (curse) {
+            case "curse_of_giantism" -> curseOfGiantism.potion;
+            case "curse_of_diminution" -> curseOfDiminution.potion;
+            case "curse_of_the_avian" -> curseOfTheAvian.potion;
+            case "curse_of_the_deep" -> curseOfTheDeep.potion;
+            case "curse_of_pacifism" -> curseOfPacifism.potion;
+            default -> true;
+        };
+    }
+
+    /*
+     * ┌───────────────┐
+     * │    Loading    │
+     * └───────────────┘
+     */
 
     /**
      * Loads the config from disk, creating it with defaults if it doesn't exist.

@@ -1,10 +1,25 @@
 {
   "replace": false,
   "values": [
-    "curiouscurses:curse_of_diminution",
-    "curiouscurses:curse_of_giantism",
-    "curiouscurses:curse_of_the_deep",
-    "curiouscurses:curse_of_the_avian",
-    "curiouscurses:curse_of_pacifism"
+    {
+      "id": "curiouscurses:curse_of_diminution",
+      "required": false
+    },
+    {
+      "id": "curiouscurses:curse_of_giantism",
+      "required": false
+    },
+    {
+      "id": "curiouscurses:curse_of_the_deep",
+      "required": false
+    },
+    {
+      "id": "curiouscurses:curse_of_the_avian",
+      "required": false
+    },
+    {
+      "id": "curiouscurses:curse_of_pacifism",
+      "required": false
+    }
   ]
 }

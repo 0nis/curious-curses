@@ -1,4 +1,8 @@
 {
+  "fabric:load_conditions": {
+    "condition": "curiouscurses:curse_enabled",
+    "curse": "curse_of_the_avian"
+  },
   "description": {
     "translate": "enchantment.curiouscurses.curse_of_the_avian"
   },

@@ -1,4 +1,8 @@
 {
+  "fabric:load_conditions": {
+    "condition": "curiouscurses:curse_enabled",
+    "curse": "curse_of_pacifism"
+  },
   "description": {
     "translate": "enchantment.curiouscurses.curse_of_pacifism"
   },

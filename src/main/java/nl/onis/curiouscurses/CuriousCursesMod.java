@@ -3,9 +3,13 @@ package nl.onis.curiouscurses;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import nl.onis.curiouscurses.config.ConfigCommand;
+import nl.onis.curiouscurses.config.CurseEnabledCondition;
 import nl.onis.curiouscurses.config.ModConfig;
+import nl.onis.curiouscurses.enchantments.EnchantmentManager;
+import nl.onis.curiouscurses.enchantments.EnchantmentRegistry;
 import nl.onis.curiouscurses.network.ActionPayload;
 import nl.onis.curiouscurses.network.ModPackets;
+import nl.onis.curiouscurses.potions.CursePotionRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,6 +26,9 @@ public class CuriousCursesMod implements ModInitializer {
 
         ModConfig.load();
         ConfigCommand.register();
+
+        CursePotionRegistry.init();
+        CurseEnabledCondition.register();
 
         PayloadTypeRegistry.playC2S().register(
                 ActionPayload.ID,
