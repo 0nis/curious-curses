@@ -6,6 +6,11 @@ import net.minecraft.util.Identifier;
 public interface EnchantmentBehavior {
 
     /**
+     * Called once when the mod loads.
+     */
+    default void registerEvents() {}
+
+    /**
      * Called every tick while the player has the enchantment.
      *
      * @param player The player who has the enchantment

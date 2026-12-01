@@ -4,10 +4,12 @@
   "package": "nl.onis.curiouscurses.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BrainMixin",
     "ConduitBlockEntityMixin",
     "DrownedEntityMixin",
     "EntityMixin",
     "LivingEntityMixin",
+    "MobEntityMixin",
     "PlayerEntityMixin"
   ],
   "injectors": {

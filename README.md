@@ -2,12 +2,13 @@
 
 A Minecraft fabric mod that adds a collection of curious curses. Become a giant, a bird, a creature of the sea and more.
 
-| Curse | Max Level | Applies To | Obtained From | Effect |
-|---|---|---|---|---|
-| Curse of Giantism | II | Chestplates | Loot | Makes you bigger with longer reach. Level II is almost three blocks tall |
-| Curse of Diminution | II | Chestplates | Loot | Makes you smaller with slightly shorter reach. Level II fits through one block gaps |
-| Curse of the Deep | I | Any armor | Loot | A creature of the sea: swim, mine and see well underwater, but crawl and dry out on land |
-| Curse of the Avian | I | Chestplates | Loot | Become a small bird. Jump in the air to flap, sneak to perch and heal |
+| Curse | Max Level | Applies To | Obtained From | Effect                                                                                    |
+|---|---|---|---|-------------------------------------------------------------------------------------------|
+| Curse of Giantism | II | Chestplates | Loot | Makes you bigger with longer reach. Level II is almost three blocks tall.                 |
+| Curse of Diminution | II | Chestplates | Loot | Makes you smaller with slightly shorter reach. Level II fits through one block gaps.      |
+| Curse of the Deep | I | Any armor | Loot | A creature of the sea: swim, mine and see well underwater, but crawl and dry out on land. |
+| Curse of the Avian | I | Chestplates | Loot | Become a small bird. Jump in the air to flap, sneak to perch and heal.                    |
+ | Curse of Pacifism | I | Any armor | Loot | Mobs never attack you, but you can't hurt anything either.                                |                               |
 
 ## Configuration
 

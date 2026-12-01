@@ -1,7 +1,6 @@
 package nl.onis.curiouscurses;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import nl.onis.curiouscurses.config.ConfigCommand;
 import nl.onis.curiouscurses.config.ModConfig;
@@ -31,7 +30,8 @@ public class CuriousCursesMod implements ModInitializer {
 
         ModPackets.registerServer();
 
-        ServerTickEvents.END_SERVER_TICK.register(EnchantmentManager::tickPlayers);
+        EnchantmentManager.register();
+        EnchantmentRegistry.registerEvents();
 
         LOGGER.info("Curious Curses loaded.");
     }

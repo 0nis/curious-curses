@@ -1,5 +1,7 @@
 package nl.onis.curiouscurses;
 
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.registry.Registry;
@@ -25,6 +27,14 @@ public final class EnchantmentManager {
     private static final List<LoadedBehavior> LOADED = new ArrayList<>();
 
     private static boolean initialized = false;
+
+    public static void register() {
+        ServerTickEvents.END_SERVER_TICK.register(EnchantmentManager::tickPlayers);
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+            LOADED.clear();
+            initialized = false;
+        });
+    }
 
     public static void tickPlayers(MinecraftServer server) {
         if (!initialized) {
