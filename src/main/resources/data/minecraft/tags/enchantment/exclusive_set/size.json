@@ -1,0 +1,7 @@
+{
+  "values": [
+    { "id": "curiouscurses:curse_of_giantism", "required": false },
+    { "id": "curiouscurses:curse_of_diminution", "required": false },
+    { "id": "curiouscurses:curse_of_the_avian", "required": false }
+  ]
+}
