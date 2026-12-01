@@ -7,6 +7,7 @@
     "translate": "enchantment.curiouscurses.curse_of_giantism"
   },
   "supported_items": "#minecraft:enchantable/chest_armor",
+  "exclusive_set": "#curiouscurses:exclusive_set/size",
   "weight": 1,
   "max_level": 2,
   "min_cost": {
