@@ -6,7 +6,7 @@
   "description": {
     "translate": "enchantment.curiouscurses.curse_of_the_deep"
   },
-  "supported_items": "#minecraft:enchantable/equippable",
+  "supported_items": "#minecraft:enchantable/armor",
   "weight": 1,
   "max_level": 1,
   "min_cost": {
