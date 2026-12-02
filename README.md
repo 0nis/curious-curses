@@ -16,7 +16,7 @@ The curses can be found in naturally generated structures or as treasure (for ex
 | Curse of the Mount  | I         | Any armor   | Other players can ride you like a horse.                                                  |
 | Curse of the Pet    | I         | Any armor   | Other players can put you on a leash, and even tie you to a fence.                        |
 | Curse of Allure     | I         | Any armor   | Mobs can't resist you: they come over and stay close, staring at you.                     |
-| Curse of the Stench | I         | Any armor   | Mobs can't stand your smell and run away from you, hostile ones included.                 |
+| Curse of the Stench | I         | Any armor   | Mobs can't stand your smell and run away from you.                                        |
 
 ## Potions
 Every curse also comes as a potion: drinkable, splash, lingering, and as tipped arrows. Milk cures them. Here's how to brew them:
