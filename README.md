@@ -13,7 +13,7 @@ The curses can be found in naturally generated structures or as treasure (for ex
 | Curse of the Deep   | I         | Any armor   | A creature of the sea: swim, mine and see well underwater, but crawl and dry out on land. |
 | Curse of the Avian  | I         | Any armor   | Become a small bird. Jump in the air to flap, sneak to perch and heal.                    |
 | Curse of Pacifism   | I         | Any armor   | Mobs never attack you, but you can't hurt anything either.                                |
-| Curse of the Mount  | I         | Any armor   | Other players can ride you and steer you like a horse. Sneak to throw them off.           |
+| Curse of the Mount  | I         | Any armor   | Other players can ride you like a horse.                                                  |
 
 ## Potions
 Every curse also comes as a potion: drinkable, splash, lingering, and as tipped arrows. Milk cures them. Here's how to brew them:
