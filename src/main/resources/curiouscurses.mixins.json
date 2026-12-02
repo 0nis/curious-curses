@@ -8,6 +8,7 @@
     "ConduitBlockEntityMixin",
     "DrownedEntityMixin",
     "EntityMixin",
+    "LivingEntityAccessor",
     "LivingEntityMixin",
     "MobEntityMixin",
     "PlayerEntityMixin"
@@ -15,6 +16,7 @@
   "client": [
     "ArmorFeatureRendererMixin",
     "BipedEntityModelMixin",
+    "ClientPlayerEntityMixin",
     "PlayerEntityRendererMixin"
   ],
   "injectors": {

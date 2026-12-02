@@ -20,6 +20,10 @@
     {
       "id": "curiouscurses:curse_of_pacifism",
       "required": false
+    },
+    {
+      "id": "curiouscurses:curse_of_the_mount",
+      "required": false
     }
   ]
 }

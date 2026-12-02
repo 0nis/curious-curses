@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "minecraft:item/saddle",
+      "sprite": "curiouscurses:mount"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/nautilus_shell",
+      "sprite": "curiouscurses:deep"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:block/poppy",
+      "sprite": "curiouscurses:pacifism"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/feather",
+      "sprite": "curiouscurses:avian"
+    }
+  ]
+}
