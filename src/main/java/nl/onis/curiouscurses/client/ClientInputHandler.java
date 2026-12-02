@@ -18,6 +18,7 @@ public class ClientInputHandler {
 
             handleMovement(client);
             handleJump(client);
+            handlePunch(client);
         });
     }
 
@@ -43,5 +44,14 @@ public class ClientInputHandler {
         while (client.options.jumpKey.wasPressed()) {
             ModPackets.sendAction("jump");
         }
+    }
+
+    private static boolean wasAttackDown = false;
+    private static void handlePunch(MinecraftClient client) {
+        boolean attackDown = client.options.attackKey.isPressed();
+        if (attackDown && !wasAttackDown) {
+            ModPackets.sendAction("punch");
+        }
+        wasAttackDown = attackDown;
     }
 }

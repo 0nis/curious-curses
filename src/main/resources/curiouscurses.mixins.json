@@ -15,6 +15,7 @@
   "client": [
     "ArmorFeatureRendererMixin",
     "BipedEntityModelMixin",
+    "ClientPlayerEntityMixin",
     "PlayerEntityRendererMixin"
   ],
   "injectors": {

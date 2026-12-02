@@ -193,6 +193,30 @@ public final class ModConfig {
         public boolean conduitProtection = true;
     }
 
+    public Mount curseOfTheMount = new Mount();
+    public static final class Mount {
+        @Comment(ENCHANTMENT_COMMENT)
+        public boolean enchantment = true;
+        @Comment(POTION_COMMENT)
+        public boolean potion = true;
+        @Comment("Whether your rider steers you with their movement keys. If false, they just sit on you.")
+        public boolean riderCanSteer = true;
+        @Comment("Whether you can still move yourself while your rider steers. Your keys and theirs are added together,\n"
+                + "so you can fight over where to go. If false, only the rider decides.")
+        public boolean mountCanMove = false;
+        @Comment("What you press to throw your rider off: \"sneak\", \"jump\", \"punch\" (attack), or \"none\".\n"
+                + "Riders can always get off by sneaking themselves.")
+        public ThrowOffMode throwOffWith = ThrowOffMode.SNEAK;
+        @Comment("How high a thrown-off rider is launched. 0 = they just drop off.")
+        public double throwOffStrength = 0.5;
+    }
+    public enum ThrowOffMode {
+        @SerializedName("sneak") SNEAK,
+        @SerializedName("jump") JUMP,
+        @SerializedName("punch") PUNCH,
+        @SerializedName("none") NONE
+    }
+
     public static ModConfig get() {
         return instance;
     }
@@ -326,6 +350,14 @@ public final class ModConfig {
             curseOfTheAvian.sneakMode = SneakMode.PERCH;
         }
         if (curseOfTheDeep == null) curseOfTheDeep = new Deep();
+        if (curseOfTheMount == null) {
+            curseOfTheMount = new Mount();
+        }
+        if (curseOfTheMount.throwOffWith == null) {
+            CuriousCursesMod.LOGGER.warn(
+                    "Unknown curseOfTheMount.throwOffWith in config, using \"sneak\" (valid: \"sneak\", \"jump\", \"punch\", \"none\")");
+            curseOfTheMount.throwOffWith = ThrowOffMode.SNEAK;
+        }
 
         ConfigFields.fillNulls(this, new ModConfig());
     }

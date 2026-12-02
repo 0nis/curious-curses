@@ -13,6 +13,7 @@ The curses can be found in naturally generated structures or as treasure (for ex
 | Curse of the Deep   | I         | Any armor   | A creature of the sea: swim, mine and see well underwater, but crawl and dry out on land. |
 | Curse of the Avian  | I         | Any armor   | Become a small bird. Jump in the air to flap, sneak to perch and heal.                    |
 | Curse of Pacifism   | I         | Any armor   | Mobs never attack you, but you can't hurt anything either.                                |
+| Curse of the Mount  | I         | Any armor   | Other players can ride you and steer you like a horse. Sneak to throw them off.           |
 
 ## Potions
 Every curse also comes as a potion: drinkable, splash, lingering, and as tipped arrows. Milk cures them. Here's how to brew them:
@@ -24,7 +25,7 @@ Every curse also comes as a potion: drinkable, splash, lingering, and as tipped 
 | Potion of the Avian  | Feather              | Awkward Potion     |
 | Potion of the Deep   | Nautilus Shell       | Awkward Potion     |
 | Potion of Pacifism   | Poppy                | Awkward Potion     |
-
+| Potion of the Mount  | Saddle               | Awkward Potion     |
 
 ## Configuration
 
@@ -159,6 +160,13 @@ Each curse's enchantment and potion can be turned off separately in the config f
     // Set to false to remove this potion's brewing recipes and make it do nothing.
     // Restart the world after changing this.
     "potion": true,
+    // Whether you get a mermaid tail instead of legs. Everyone sees it, also with the potion.
+    "tail": true,
+    // The tail's color, as a hex code like "#2A9D8F".
+    "tailColor": "#2A9D8F",
+    // Whether swimming with a tail uses a mermaid animation: arms forward, body moving with the tail.
+    // This one is only visual, so on a server every player decides it in their own config.
+    "swimAnimation": true,
     // Level of the Slowness you get on land. 0 = Slowness I.
     "slownessAmplifier": 1,
     // Ticks between drying-out damage once you've run out of breath on land. 20 ticks = 1 second.

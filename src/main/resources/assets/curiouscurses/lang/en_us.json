@@ -37,5 +37,13 @@
   "item.minecraft.potion.effect.curiouscurses.pacifism": "Potion of Pacifism",
   "item.minecraft.splash_potion.effect.curiouscurses.pacifism": "Splash Potion of Pacifism",
   "item.minecraft.lingering_potion.effect.curiouscurses.pacifism": "Lingering Potion of Pacifism",
-  "item.minecraft.tipped_arrow.effect.curiouscurses.pacifism": "Arrow of Pacifism"
+  "item.minecraft.tipped_arrow.effect.curiouscurses.pacifism": "Arrow of Pacifism",
+
+  "enchantment.curiouscurses.curse_of_the_mount": "Curse of the Mount",
+  "enchantment.curiouscurses.curse_of_the_mount.desc": "Other players can ride you and steer you.",
+  "effect.curiouscurses.mount": "Curse of the Mount",
+  "item.minecraft.potion.effect.curiouscurses.mount": "Potion of the Mount",
+  "item.minecraft.splash_potion.effect.curiouscurses.mount": "Splash Potion of the Mount",
+  "item.minecraft.lingering_potion.effect.curiouscurses.mount": "Lingering Potion of the Mount",
+  "item.minecraft.tipped_arrow.effect.curiouscurses.mount": "Arrow of the Mount"
 }
