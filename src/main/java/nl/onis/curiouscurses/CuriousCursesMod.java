@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import nl.onis.curiouscurses.config.ConfigCommand;
 import nl.onis.curiouscurses.config.CurseEnabledCondition;
 import nl.onis.curiouscurses.config.ModConfig;
+import nl.onis.curiouscurses.curses.CurseAttributeManager;
 import nl.onis.curiouscurses.curses.CurseManager;
 import nl.onis.curiouscurses.curses.CurseRegistry;
 import nl.onis.curiouscurses.network.ActionPayload;
@@ -38,6 +39,7 @@ public class CuriousCursesMod implements ModInitializer {
         ModPackets.registerServer();
 
         CurseManager.register();
+        CurseAttributeManager.register();
         CurseRegistry.registerEvents();
 
         LOGGER.info("Curious Curses loaded.");
