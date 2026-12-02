@@ -2,17 +2,41 @@ package nl.onis.curiouscurses.mixin;
 
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.EntityPose;
+import net.minecraft.entity.data.DataTracker;
+import net.minecraft.entity.data.TrackedData;
+import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.player.PlayerEntity;
+import nl.onis.curiouscurses.curses.TailHolder;
 import nl.onis.curiouscurses.curses.impl.CurseOfTheDeep;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(PlayerEntity.class)
-public abstract class PlayerEntityMixin {
+public abstract class PlayerEntityMixin implements TailHolder {
+
+    @Unique
+    private static final TrackedData<Integer> CURIOUSCURSES_TAIL_COLOR =
+            DataTracker.registerData(PlayerEntity.class, TrackedDataHandlerRegistry.INTEGER);
+
+    @Inject(method = "initDataTracker", at = @At("TAIL"))
+    private void curiouscurses$addTailColor(DataTracker.Builder builder, CallbackInfo ci) {
+        builder.add(CURIOUSCURSES_TAIL_COLOR, 0);
+    }
+
+    @Override
+    public int curiouscurses$getTailColor() {
+        return ((PlayerEntity) (Object) this).getDataTracker().get(CURIOUSCURSES_TAIL_COLOR);
+    }
+
+    @Override
+    public void curiouscurses$setTailColor(int color) {
+        ((PlayerEntity) (Object) this).getDataTracker().set(CURIOUSCURSES_TAIL_COLOR, color);
+    }
 
     @Inject(method = "updatePose", at = @At("HEAD"), cancellable = true)
     private void curiouscurses$forceCrawl(CallbackInfo ci) {
