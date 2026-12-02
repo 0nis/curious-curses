@@ -8,10 +8,10 @@ The curses can be found in naturally generated structures or as treasure (for ex
 
 | Curse               | Max Level | Applies To  | Effect                                                                                    |
 |---------------------|-----------|-------------|-------------------------------------------------------------------------------------------|
-| Curse of Giantism   | II        | Chestplates | Makes you bigger with longer reach. Level II is almost three blocks tall.                 |
-| Curse of Diminution | II        | Chestplates | Makes you smaller with slightly shorter reach. Level II fits through one block gaps.      |
+| Curse of Giantism   | II        | Any armor   | Makes you bigger with longer reach. Level II is almost three blocks tall.                 |
+| Curse of Diminution | II        | Any armor   | Makes you smaller with slightly shorter reach. Level II fits through one block gaps.      |
 | Curse of the Deep   | I         | Any armor   | A creature of the sea: swim, mine and see well underwater, but crawl and dry out on land. |
-| Curse of the Avian  | I         | Chestplates | Become a small bird. Jump in the air to flap, sneak to perch and heal.                    |
+| Curse of the Avian  | I         | Any armor   | Become a small bird. Jump in the air to flap, sneak to perch and heal.                    |
 | Curse of Pacifism   | I         | Any armor   | Mobs never attack you, but you can't hurt anything either.                                |
 
 ## Potions
@@ -58,7 +58,16 @@ Each curse's enchantment and potion can be turned off separately in the config f
     "enchantment": true,
     // Set to false to remove this potion's brewing recipes and make it do nothing.
     // Restart the world after changing this.
-    "potion": true
+    "potion": true,
+    // How much bigger (+) or smaller (-) you get. 0.33 = 33% bigger, -0.35 = 35% smaller.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "scale": [0.33, 0.66],
+    // Change to how far you can reach blocks, in blocks. Normal reach is 4.5.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "blockReach": [1.5, 3.0],
+    // Change to how far you can reach and hit mobs and players, in blocks. Normal reach is 3.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "entityReach": [1.0, 2.0]
   },
 
   "curseOfDiminution": {
@@ -67,7 +76,16 @@ Each curse's enchantment and potion can be turned off separately in the config f
     "enchantment": true,
     // Set to false to remove this potion's brewing recipes and make it do nothing.
     // Restart the world after changing this.
-    "potion": true
+    "potion": true,
+    // How much bigger (+) or smaller (-) you get. 0.33 = 33% bigger, -0.35 = 35% smaller.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "scale": [-0.35, -0.45],
+    // Change to how far you can reach blocks, in blocks. Normal reach is 4.5.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "blockReach": [-1.0, -1.5],
+    // Change to how far you can reach and hit mobs and players, in blocks. Normal reach is 3.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "entityReach": [-0.5, -0.75]
   },
 
   "curseOfPacifism": {
@@ -86,6 +104,27 @@ Each curse's enchantment and potion can be turned off separately in the config f
     // Set to false to remove this potion's brewing recipes and make it do nothing.
     // Restart the world after changing this.
     "potion": true,
+    // How much bigger (+) or smaller (-) you get. 0.33 = 33% bigger, -0.35 = 35% smaller.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "scale": [-0.6],
+    // Change to how far you can reach blocks, in blocks. Normal reach is 4.5.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "blockReach": [-1.5],
+    // Change to how far you can reach and hit mobs and players, in blocks. Normal reach is 3.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "entityReach": [-0.75],
+    // Change to your max health. 2 = one heart. Normal health is 20.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "maxHealth": [-8.0],
+    // Change to gravity, which makes you fall more slowly. Normal gravity is 0.08.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "gravity": [-0.03],
+    // Change to walking speed. -0.5 = half as fast.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "movementSpeed": [-0.5],
+    // Change to how high you can step up without jumping. Normal is 0.6 blocks.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "stepHeight": [-0.1],
     // How strongly flapping (jumping in mid-air) pushes you up.
     "flapVerticalStrength": 0.4,
     // How strongly flapping pushes you in the direction you're looking.
