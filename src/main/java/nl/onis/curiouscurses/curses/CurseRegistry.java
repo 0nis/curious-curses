@@ -1,4 +1,4 @@
-package nl.onis.curiouscurses.enchantments;
+package nl.onis.curiouscurses.curses;
 
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.effect.StatusEffect;
@@ -7,22 +7,27 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Identifier;
 import nl.onis.curiouscurses.CuriousCursesMod;
-import nl.onis.curiouscurses.enchantments.curse.CurseOfPacifism;
-import nl.onis.curiouscurses.enchantments.curse.CurseOfTheAvian;
-import nl.onis.curiouscurses.enchantments.curse.CurseOfTheDeep;
+import nl.onis.curiouscurses.curses.impl.*;
 import nl.onis.curiouscurses.potions.CursePotion;
 import nl.onis.curiouscurses.potions.CursePotionRegistry;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
-public final class EnchantmentRegistry {
+public final class CurseRegistry {
 
-    private EnchantmentRegistry() {}
+    private CurseRegistry() {}
 
     /* Define keys */
+
+    public static final RegistryKey<Enchantment> CURSE_OF_GIANTISM =
+            key("curse_of_giantism");
+
+    public static final RegistryKey<Enchantment> CURSE_OF_DIMINUTION =
+            key("curse_of_diminution");
 
     public static final RegistryKey<Enchantment> CURSE_OF_THE_DEEP =
             key("curse_of_the_deep");
@@ -35,10 +40,12 @@ public final class EnchantmentRegistry {
 
     /* Register behaviors */
 
-    private static final Map<RegistryKey<Enchantment>, EnchantmentBehavior> BEHAVIORS =
+    private static final Map<RegistryKey<Enchantment>, CurseBehavior> BEHAVIORS =
             new HashMap<>();
 
     static {
+        register(CURSE_OF_GIANTISM, new CurseOfGiantism());
+        register(CURSE_OF_DIMINUTION, new CurseOfDiminution());
         register(CURSE_OF_THE_DEEP, new CurseOfTheDeep());
         register(CURSE_OF_THE_AVIAN, new CurseOfTheAvian());
         register(CURSE_OF_PACIFISM, new CurseOfPacifism());
@@ -53,7 +60,7 @@ public final class EnchantmentRegistry {
 
     private static void register(
             RegistryKey<Enchantment> key,
-            EnchantmentBehavior behavior
+            CurseBehavior behavior
     ) {
         BEHAVIORS.put(key, behavior);
     }
@@ -63,11 +70,16 @@ public final class EnchantmentRegistry {
         return potion == null ? null : potion.effect();
     }
 
-    public static void registerEvents() {
-        BEHAVIORS.values().forEach(EnchantmentBehavior::registerEvents);
+    public static List<CurseAttribute> attributesFor(String curseId) {
+        CurseBehavior behavior = BEHAVIORS.get(key(curseId));
+        return behavior == null ? List.of() : behavior.attributes();
     }
 
-    public static Map<RegistryKey<Enchantment>, EnchantmentBehavior> behaviors() {
+    public static void registerEvents() {
+        BEHAVIORS.values().forEach(CurseBehavior::registerEvents);
+    }
+
+    public static Map<RegistryKey<Enchantment>, CurseBehavior> behaviors() {
         return Collections.unmodifiableMap(BEHAVIORS);
     }
 }

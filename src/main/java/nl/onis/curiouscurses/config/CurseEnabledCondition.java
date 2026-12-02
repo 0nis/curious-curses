@@ -11,11 +11,11 @@ import net.minecraft.util.Identifier;
 import nl.onis.curiouscurses.CuriousCursesMod;
 import org.jetbrains.annotations.Nullable;
 
-public record CurseEnabledCondition(String curse) implements ResourceCondition {
+public record CurseEnabledCondition(String curseId) implements ResourceCondition {
 
     public static final MapCodec<CurseEnabledCondition> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
-                    Codec.STRING.fieldOf("curse").forGetter(CurseEnabledCondition::curse)
+                    Codec.STRING.fieldOf("curse").forGetter(CurseEnabledCondition::curseId)
             ).apply(instance, CurseEnabledCondition::new)
     );
 
@@ -36,6 +36,6 @@ public record CurseEnabledCondition(String curse) implements ResourceCondition {
 
     @Override
     public boolean test(RegistryWrapper.@Nullable WrapperLookup registryLookup) {
-        return ModConfig.get().isEnchantmentEnabled(curse);
+        return ModConfig.get().isEnchantmentEnabled(curseId);
     }
 }

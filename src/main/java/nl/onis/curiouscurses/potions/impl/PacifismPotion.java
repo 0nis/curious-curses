@@ -1,4 +1,4 @@
-package nl.onis.curiouscurses.potions.curse;
+package nl.onis.curiouscurses.potions.impl;
 
 import net.minecraft.item.Items;
 import net.minecraft.potion.Potions;

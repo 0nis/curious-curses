@@ -6,7 +6,7 @@
   "description": {
     "translate": "enchantment.curiouscurses.curse_of_diminution"
   },
-  "supported_items": "#minecraft:enchantable/chest_armor",
+  "supported_items": "#minecraft:enchantable/armor",
   "exclusive_set": "#curiouscurses:exclusive_set/size",
   "weight": 1,
   "max_level": 2,
@@ -21,48 +21,5 @@
   "anvil_cost": 8,
   "slots": [
     "chest"
-  ],
-  "effects": {
-    "minecraft:attributes": [
-      {
-        "id": "curiouscurses:curse_of_diminution_scale",
-        "attribute": "minecraft:generic.scale",
-        "amount": {
-          "type": "minecraft:lookup",
-          "values": [
-            -0.35,
-            -0.45
-          ],
-          "fallback": -0.45
-        },
-        "operation": "add_multiplied_total"
-      },
-      {
-        "id": "curiouscurses:curse_of_diminution_block_reach",
-        "attribute": "minecraft:player.block_interaction_range",
-        "amount": {
-          "type": "minecraft:lookup",
-          "values": [
-            -1.0,
-            -1.5
-          ],
-          "fallback": -1.5
-        },
-        "operation": "add_value"
-      },
-      {
-        "id": "curiouscurses:curse_of_diminution_entity_reach",
-        "attribute": "minecraft:player.entity_interaction_range",
-        "amount": {
-          "type": "minecraft:lookup",
-          "values": [
-            -0.5,
-            -0.75
-          ],
-          "fallback": -0.75
-        },
-        "operation": "add_value"
-      }
-    ]
-  }
+  ]
 }

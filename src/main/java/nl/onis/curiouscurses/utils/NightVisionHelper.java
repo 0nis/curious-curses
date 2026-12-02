@@ -31,7 +31,7 @@ public final class NightVisionHelper {
             return;
         }
         if (!sources.isEmpty()) {
-            return; // Another enchantment still gives it
+            return; // Another curse still gives it
         }
         SOURCES.remove(player.getUuid());
 

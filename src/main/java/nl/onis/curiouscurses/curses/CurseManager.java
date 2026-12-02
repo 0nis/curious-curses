@@ -1,4 +1,4 @@
-package nl.onis.curiouscurses.enchantments;
+package nl.onis.curiouscurses.curses;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -18,18 +18,18 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class EnchantmentManager {
+public final class CurseManager {
 
-    private EnchantmentManager() {}
+    private CurseManager() {}
 
     private record LoadedBehavior(
             @Nullable RegistryEntry<Enchantment> enchantment,
-            EnchantmentBehavior behavior,
+            CurseBehavior behavior,
             @Nullable RegistryEntry<StatusEffect> effect
     ) {
         int level(ServerPlayerEntity player) {
             int level = enchantment == null ? 0 : EnchantmentHelper.getEquipmentLevel(enchantment, player);
-            if (effect != null && !(effect.value() instanceof CurseEffect curse && !curse.isEnabled())) {
+            if (effect != null && !(effect.value() instanceof CurseEffect curseEffect && !curseEffect.isEnabled())) {
                 StatusEffectInstance instance = player.getStatusEffect(effect);
                 if (instance != null) {
                     level = Math.max(level, instance.getAmplifier() + 1);
@@ -44,7 +44,7 @@ public final class EnchantmentManager {
     private static boolean initialized = false;
 
     public static void register() {
-        ServerTickEvents.END_SERVER_TICK.register(EnchantmentManager::tickPlayers);
+        ServerTickEvents.END_SERVER_TICK.register(CurseManager::tickPlayers);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             LOADED.clear();
             initialized = false;
@@ -96,9 +96,9 @@ public final class EnchantmentManager {
 
         LOADED.clear();
 
-        for (var entry : EnchantmentRegistry.behaviors().entrySet()) {
+        for (var entry : CurseRegistry.behaviors().entrySet()) {
             RegistryEntry<Enchantment> enchantment = registry.getEntry(entry.getKey()).orElse(null);
-            RegistryEntry<StatusEffect> effect = EnchantmentRegistry.effectFor(entry.getKey());
+            RegistryEntry<StatusEffect> effect = CurseRegistry.effectFor(entry.getKey());
             if (enchantment != null || effect != null) {
                 LOADED.add(new LoadedBehavior(enchantment, entry.getValue(), effect));
             }

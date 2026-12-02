@@ -6,7 +6,7 @@
   "description": {
     "translate": "enchantment.curiouscurses.curse_of_giantism"
   },
-  "supported_items": "#minecraft:enchantable/chest_armor",
+  "supported_items": "#minecraft:enchantable/armor",
   "exclusive_set": "#curiouscurses:exclusive_set/size",
   "weight": 1,
   "max_level": 2,
@@ -21,48 +21,5 @@
   "anvil_cost": 8,
   "slots": [
     "chest"
-  ],
-  "effects": {
-    "minecraft:attributes": [
-      {
-        "id": "curiouscurses:curse_of_giantism_scale",
-        "attribute": "minecraft:generic.scale",
-        "amount": {
-          "type": "minecraft:lookup",
-          "values": [
-            0.33,
-            0.66
-          ],
-          "fallback": 0.66
-        },
-        "operation": "add_multiplied_total"
-      },
-      {
-        "id": "curiouscurses:curse_of_giantism_block_reach",
-        "attribute": "minecraft:player.block_interaction_range",
-        "amount": {
-          "type": "minecraft:lookup",
-          "values": [
-            1.5,
-            3.0
-          ],
-          "fallback": 3.0
-        },
-        "operation": "add_value"
-      },
-      {
-        "id": "curiouscurses:curse_of_giantism_entity_reach",
-        "attribute": "minecraft:player.entity_interaction_range",
-        "amount": {
-          "type": "minecraft:lookup",
-          "values": [
-            1.0,
-            2.0
-          ],
-          "fallback": 2.0
-        },
-        "operation": "add_value"
-      }
-    ]
-  }
+  ]
 }

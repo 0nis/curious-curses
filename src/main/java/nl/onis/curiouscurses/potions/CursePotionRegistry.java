@@ -1,7 +1,7 @@
 package nl.onis.curiouscurses.potions;
 
 import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
-import nl.onis.curiouscurses.potions.curse.*;
+import nl.onis.curiouscurses.potions.impl.*;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -27,9 +27,9 @@ public final class CursePotionRegistry {
     }
 
     /** The potion that goes with a curse, by the curse's id (e.g. "curse_of_the_deep"), or null if none. */
-    public static @Nullable CursePotion forCurse(String curseName) {
+    public static @Nullable CursePotion forCurse(String curseId) {
         for (CursePotion potion : ALL) {
-            if (potion.curseName().equals(curseName)) {
+            if (potion.curseId().equals(curseId)) {
                 return potion;
             }
         }

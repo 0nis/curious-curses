@@ -3,7 +3,7 @@ package nl.onis.curiouscurses.mixin;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import nl.onis.curiouscurses.enchantments.curse.CurseOfPacifism;
+import nl.onis.curiouscurses.curses.impl.CurseOfPacifism;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;

@@ -1,5 +1,7 @@
-package nl.onis.curiouscurses.potions.curse;
+package nl.onis.curiouscurses.potions.impl;
 
+import net.minecraft.item.Items;
+import net.minecraft.potion.Potions;
 import nl.onis.curiouscurses.potions.CursePotion;
 
 public class DeepPotion extends CursePotion {
@@ -10,6 +12,6 @@ public class DeepPotion extends CursePotion {
 
     @Override
     protected void addRecipes(Brewing brewing) {
-
+        brewing.from(Potions.AWKWARD, Items.NAUTILUS_SHELL);
     }
 }

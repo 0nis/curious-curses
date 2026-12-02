@@ -6,7 +6,7 @@
   "description": {
     "translate": "enchantment.curiouscurses.curse_of_the_avian"
   },
-  "supported_items": "#minecraft:enchantable/chest_armor",
+  "supported_items": "#minecraft:enchantable/armor",
   "exclusive_set": "#curiouscurses:exclusive_set/size",
   "weight": 1,
   "max_level": 1,
@@ -21,79 +21,5 @@
   "anvil_cost": 8,
   "slots": [
     "chest"
-  ],
-  "effects": {
-    "minecraft:attributes": [
-      {
-        "id": "curiouscurses:curse_of_the_avian_scale",
-        "attribute": "minecraft:generic.scale",
-        "amount": {
-          "type": "minecraft:linear",
-          "base": -0.6,
-          "per_level_above_first": 0
-        },
-        "operation": "add_multiplied_total"
-      },
-      {
-        "id": "curiouscurses:curse_of_the_avian_block_reach",
-        "attribute": "minecraft:player.block_interaction_range",
-        "amount": {
-          "type": "minecraft:linear",
-          "base": -1.5,
-          "per_level_above_first": 0
-        },
-        "operation": "add_value"
-      },
-      {
-        "id": "curiouscurses:curse_of_the_avian_entity_reach",
-        "attribute": "minecraft:player.entity_interaction_range",
-        "amount": {
-          "type": "minecraft:linear",
-          "base": -0.75,
-          "per_level_above_first": 0
-        },
-        "operation": "add_value"
-      },
-      {
-        "id": "curiouscurses:curse_of_the_avian_health",
-        "attribute": "minecraft:generic.max_health",
-        "amount": {
-          "type": "minecraft:linear",
-          "base": -8,
-          "per_level_above_first": 0
-        },
-        "operation": "add_value"
-      },
-      {
-        "id": "curiouscurses:curse_of_the_avian_gravity",
-        "attribute": "minecraft:generic.gravity",
-        "amount": {
-          "type": "minecraft:linear",
-          "base": -0.03,
-          "per_level_above_first": 0
-        },
-        "operation": "add_value"
-      },
-      {
-        "id": "curiouscurses:curse_of_the_avian_movement_speed",
-        "attribute": "minecraft:generic.movement_speed",
-        "amount": {
-          "type": "minecraft:linear",
-          "base": -0.5,
-          "per_level_above_first": 0
-        },
-        "operation": "add_multiplied_total"
-      },
-      {
-        "id": "curiouscurses:curse_of_the_avian_step_height",
-        "attribute": "minecraft:generic.step_height",
-        "amount": {
-          "type": "minecraft:linear",
-          "base": -0.1,
-          "per_level_above_first": 0
-        },
-        "operation": "add_value"
-      }
-    ]
-  }
+  ]
 }

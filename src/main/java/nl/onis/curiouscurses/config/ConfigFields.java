@@ -60,4 +60,24 @@ public final class ConfigFields {
         }
         return title.toString();
     }
+
+    /**
+     * Copies the default for every option that's null in {@code target}, also
+     * inside sections. Gson leaves an option null when the file says "null".
+     */
+    public static void fillNulls(Object target, Object defaults) {
+        try {
+            for (Field field : of(target.getClass())) {
+                Object value = field.get(target);
+                Object fallback = field.get(defaults);
+                if (value == null) {
+                    field.set(target, fallback);
+                } else if (isSection(field) && fallback != null) {
+                    fillNulls(value, fallback);
+                }
+            }
+        } catch (IllegalAccessException e) {
+            throw new IllegalStateException("Couldn't fill in config defaults", e);
+        }
+    }
 }
