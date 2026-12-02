@@ -8,6 +8,7 @@
     "ConduitBlockEntityMixin",
     "DrownedEntityMixin",
     "EntityMixin",
+    "LivingEntityAccessor",
     "LivingEntityMixin",
     "MobEntityMixin",
     "PlayerEntityMixin"
