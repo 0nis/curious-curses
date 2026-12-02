@@ -24,6 +24,16 @@
       "type": "single",
       "resource": "minecraft:item/lead",
       "sprite": "curiouscurses:pet"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:particle/heart",
+      "sprite": "curiouscurses:allure"
+    },
+    {
+      "type": "single",
+      "resource": "minecraft:item/rotten_flesh",
+      "sprite": "curiouscurses:stench"
     }
   ]
 }

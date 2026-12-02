@@ -4,6 +4,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import nl.onis.curiouscurses.curses.impl.CurseOfPacifism;
+import nl.onis.curiouscurses.curses.impl.CurseOfTheStench;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -21,7 +22,7 @@ public abstract class MobEntityMixin {
     private void curiouscurses$dropPacifistTarget(CallbackInfoReturnable<LivingEntity> cir) {
         if (cir.getReturnValue() instanceof PlayerEntity player
                 && player == this.target
-                && CurseOfPacifism.hasCurse(player)) {
+                && (CurseOfPacifism.hasCurse(player) || CurseOfTheStench.repelsHostiles(player))) {
             this.target = null;
             cir.setReturnValue(null);
         }
@@ -32,7 +33,8 @@ public abstract class MobEntityMixin {
         if (target == null) {
             return;
         }
-        if (target instanceof PlayerEntity player && CurseOfPacifism.hasCurse(player)) {
+        if (target instanceof PlayerEntity player
+                && (CurseOfPacifism.hasCurse(player) || CurseOfTheStench.repelsHostiles(player))) {
             ci.cancel();
             return;
         }

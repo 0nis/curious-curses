@@ -15,6 +15,8 @@ The curses can be found in naturally generated structures or as treasure (for ex
 | Curse of Pacifism   | I         | Any armor   | Mobs never attack you, but you can't hurt anything either.                                |
 | Curse of the Mount  | I         | Any armor   | Other players can ride you like a horse.                                                  |
 | Curse of the Pet    | I         | Any armor   | Other players can put you on a leash, and even tie you to a fence.                        |
+| Curse of Allure     | I         | Any armor   | Mobs can't resist you: they come over and stay close, staring at you.                     |
+| Curse of the Stench | I         | Any armor   | Mobs can't stand your smell and run away from you, hostile ones included.                 |
 
 ## Potions
 Every curse also comes as a potion: drinkable, splash, lingering, and as tipped arrows. Milk cures them. Here's how to brew them:
@@ -28,6 +30,8 @@ Every curse also comes as a potion: drinkable, splash, lingering, and as tipped 
 | Potion of Pacifism   | Poppy                | Awkward Potion     |
 | Potion of the Mount  | Hay Bale             | Awkward Potion     |
 | Potion of the Pet    | Lead                 | Awkward Potion     |
+| Potion of Allure     | Honey Bottle         | Awkward Potion     |
+| Potion of the Stench | Rotten Flesh         | Awkward Potion     |
 
 ## Configuration
 
@@ -217,6 +221,36 @@ Each curse's enchantment and potion can be turned off separately in the config f
     // Whether you see your own leash in first person, coming up from below your view.
     // This one is only visual, so on a server every player decides it in their own config.
     "firstPersonLeash": true
+  },
+
+  "curseOfAllure": {
+    // Set to false to remove this enchantment from the game.
+    // Restart the world after changing this.
+    "enchantment": true,
+    // Set to false to remove this potion's brewing recipes and make it do nothing.
+    // Restart the world after changing this.
+    "potion": true,
+    // How far away (in blocks) mobs notice you and come over.
+    "range": 16.0,
+    // How fast mobs walk to you. 1.0 = their normal walking speed.
+    "speed": 1.0,
+    // How close (in blocks) mobs come before they stop and stare at you.
+    "stopDistance": 2.5
+  },
+
+  "curseOfTheStench": {
+    // Set to false to remove this enchantment from the game.
+    // Restart the world after changing this.
+    "enchantment": true,
+    // Set to false to remove this potion's brewing recipes and make it do nothing.
+    // Restart the world after changing this.
+    "potion": true,
+    // How far away (in blocks) mobs smell you and run.
+    "range": 10.0,
+    // How fast mobs run away. 1.0 = their normal walking speed.
+    "fleeSpeed": 1.3,
+    // Whether hostile mobs also flee (and won't attack you).
+    "hostileMobsFlee": false
   }
 }
 ```

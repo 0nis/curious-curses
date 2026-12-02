@@ -1,0 +1,6 @@
+{
+  "values": [
+    { "id": "curiouscurses:curse_of_allure", "required": false },
+    { "id": "curiouscurses:curse_of_the_stench", "required": false }
+  ]
+}

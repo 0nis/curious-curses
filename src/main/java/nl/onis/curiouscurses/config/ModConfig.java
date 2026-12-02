@@ -227,6 +227,34 @@ public final class ModConfig {
         public boolean firstPersonLeash = true;
     }
 
+    public Allure curseOfAllure = new Allure();
+    public static final class Allure {
+        @Comment(ENCHANTMENT_COMMENT)
+        public boolean enchantment = true;
+        @Comment(POTION_COMMENT)
+        public boolean potion = true;
+        @Comment("How far away (in blocks) mobs notice you and come over.")
+        public double range = 16;
+        @Comment("How fast mobs walk to you. 1.0 = their normal walking speed.")
+        public double speed = 1.0;
+        @Comment("How close (in blocks) mobs come before they stop and stare at you.")
+        public double stopDistance = 2.5;
+    }
+
+    public Stench curseOfTheStench = new Stench();
+    public static final class Stench {
+        @Comment(ENCHANTMENT_COMMENT)
+        public boolean enchantment = true;
+        @Comment(POTION_COMMENT)
+        public boolean potion = true;
+        @Comment("How far away (in blocks) mobs smell you and run.")
+        public double range = 10;
+        @Comment("How fast mobs run away. 1.0 = their normal walking speed.")
+        public double fleeSpeed = 1.3;
+        @Comment("Whether hostile mobs also flee (and won't attack you).")
+        public boolean hostileMobsFlee = false;
+    }
+
     public static ModConfig get() {
         return instance;
     }
@@ -246,6 +274,8 @@ public final class ModConfig {
             case "curse_of_pacifism" -> curseOfPacifism.enchantment;
             case "curse_of_the_mount" -> curseOfTheMount.enchantment;
             case "curse_of_the_pet" -> curseOfThePet.enchantment;
+            case "curse_of_allure" -> curseOfAllure.enchantment;
+            case "curse_of_the_stench" -> curseOfTheStench.enchantment;
             default -> true;
         };
     }
@@ -259,6 +289,8 @@ public final class ModConfig {
             case "curse_of_pacifism" -> curseOfPacifism.potion;
             case "curse_of_the_mount" -> curseOfTheMount.potion;
             case "curse_of_the_pet" -> curseOfThePet.potion;
+            case "curse_of_allure" -> curseOfAllure.potion;
+            case "curse_of_the_stench" -> curseOfTheStench.potion;
             default -> true;
         };
     }
@@ -371,6 +403,8 @@ public final class ModConfig {
             curseOfTheMount.throwOffWith = ThrowOffMode.SNEAK;
         }
         if (curseOfThePet == null) curseOfThePet = new Pet();
+        if (curseOfAllure == null) curseOfAllure = new Allure();
+        if (curseOfTheStench == null) curseOfTheStench = new Stench();
 
         ConfigFields.fillNulls(this, new ModConfig());
     }

@@ -21,6 +21,8 @@ public final class CursePotionRegistry {
     public static final PacifismPotion PACIFISM = register(new PacifismPotion());
     public static final MountPotion MOUNT = register(new MountPotion());
     public static final PetPotion PET = register(new PetPotion());
+    public static final AllurePotion ALLURE = register(new AllurePotion());
+    public static final StenchPotion STENCH = register(new StenchPotion());
 
     public static void init() {
         FabricBrewingRecipeRegistryBuilder.BUILD.register(builder ->
