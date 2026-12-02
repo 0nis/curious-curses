@@ -205,6 +205,18 @@ Each curse's enchantment and potion can be turned off separately in the config f
     "throwOffWith": "punch",
     // How high a thrown-off rider is launched. 0 = they just drop off.
     "throwOffStrength": 0.5
+  },
+
+  "curseOfThePet": {
+    // Set to false to remove this enchantment from the game.
+    // Restart the world after changing this.
+    "enchantment": true,
+    // Set to false to remove this potion's brewing recipes and make it do nothing.
+    // Restart the world after changing this.
+    "potion": true,
+    // Whether you see your own leash in first person, coming up from below your view.
+    // This one is only visual, so on a server every player decides it in their own config.
+    "firstPersonLeash": true
   }
 }
 ```
