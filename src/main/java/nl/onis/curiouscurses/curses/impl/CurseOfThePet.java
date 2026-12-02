@@ -42,31 +42,6 @@ public class CurseOfThePet implements CurseBehavior {
 
     @Override
     public void registerEvents() {
-        UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-            if (hand != Hand.MAIN_HAND || !(entity instanceof PlayerEntity pet) || pet == player) {
-                return ActionResult.PASS;
-            }
-            Leashable leashable = (Leashable) pet;
-
-            // The holder takes the lead off again (like with mobs).
-            if (leashable.getLeashHolder() == player) {
-                if (!world.isClient()) {
-                    leashable.detachLeash(true, !player.isInCreativeMode());
-                }
-                return ActionResult.SUCCESS;
-            }
-
-            ItemStack stack = player.getMainHandStack();
-            if (stack.isOf(Items.LEAD) && !leashable.isLeashed() && hasCurse(pet)) {
-                if (!world.isClient()) {
-                    leashable.attachLeash(player, true);
-                    stack.decrementUnlessCreative(1, player);
-                }
-                return ActionResult.SUCCESS;
-            }
-            return ActionResult.PASS;
-        });
-
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> dropLeash(entity));
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> dropLeash(handler.getPlayer()));
     }
