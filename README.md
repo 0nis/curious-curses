@@ -25,7 +25,7 @@ Every curse also comes as a potion: drinkable, splash, lingering, and as tipped 
 | Potion of the Avian  | Feather              | Awkward Potion     |
 | Potion of the Deep   | Nautilus Shell       | Awkward Potion     |
 | Potion of Pacifism   | Poppy                | Awkward Potion     |
-| Potion of the Mount  | Saddle               | Awkward Potion     |
+| Potion of the Mount  | Hay Bale             | Awkward Potion     |
 
 ## Configuration
 

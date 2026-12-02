@@ -234,6 +234,7 @@ public final class ModConfig {
             case "curse_of_the_avian" -> curseOfTheAvian.enchantment;
             case "curse_of_the_deep" -> curseOfTheDeep.enchantment;
             case "curse_of_pacifism" -> curseOfPacifism.enchantment;
+            case "curse_of_the_mount" -> curseOfTheMount.enchantment;
             default -> true;
         };
     }
@@ -245,6 +246,7 @@ public final class ModConfig {
             case "curse_of_the_avian" -> curseOfTheAvian.potion;
             case "curse_of_the_deep" -> curseOfTheDeep.potion;
             case "curse_of_pacifism" -> curseOfPacifism.potion;
+            case "curse_of_the_mount" -> curseOfTheMount.potion;
             default -> true;
         };
     }

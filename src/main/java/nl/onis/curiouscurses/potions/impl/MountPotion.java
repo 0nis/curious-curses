@@ -12,6 +12,6 @@ public class MountPotion extends CursePotion {
 
     @Override
     protected void addRecipes(Brewing brewing) {
-        brewing.from(Potions.AWKWARD, Items.SADDLE);
+        brewing.from(Potions.AWKWARD, Items.HAY_BLOCK);
     }
 }
