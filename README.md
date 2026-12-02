@@ -14,6 +14,7 @@ The curses can be found in naturally generated structures or as treasure (for ex
 | Curse of the Avian  | I         | Any armor   | Become a small bird. Jump in the air to flap, sneak to perch and heal.                    |
 | Curse of Pacifism   | I         | Any armor   | Mobs never attack you, but you can't hurt anything either.                                |
 | Curse of the Mount  | I         | Any armor   | Other players can ride you like a horse.                                                  |
+| Curse of the Pet    | I         | Any armor   | Other players can put you on a leash, and even tie you to a fence.                        |
 
 ## Potions
 Every curse also comes as a potion: drinkable, splash, lingering, and as tipped arrows. Milk cures them. Here's how to brew them:
@@ -26,6 +27,7 @@ Every curse also comes as a potion: drinkable, splash, lingering, and as tipped 
 | Potion of the Deep   | Nautilus Shell       | Awkward Potion     |
 | Potion of Pacifism   | Poppy                | Awkward Potion     |
 | Potion of the Mount  | Hay Bale             | Awkward Potion     |
+| Potion of the Pet    | Lead                 | Awkward Potion     |
 
 ## Configuration
 

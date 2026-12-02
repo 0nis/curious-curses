@@ -45,5 +45,13 @@
   "item.minecraft.potion.effect.curiouscurses.mount": "Potion of the Mount",
   "item.minecraft.splash_potion.effect.curiouscurses.mount": "Splash Potion of the Mount",
   "item.minecraft.lingering_potion.effect.curiouscurses.mount": "Lingering Potion of the Mount",
-  "item.minecraft.tipped_arrow.effect.curiouscurses.mount": "Arrow of the Mount"
+  "item.minecraft.tipped_arrow.effect.curiouscurses.mount": "Arrow of the Mount",
+
+  "enchantment.curiouscurses.curse_of_the_pet": "Curse of the Pet",
+  "enchantment.curiouscurses.curse_of_the_pet.desc": "Other players can put you on a leash.",
+  "effect.curiouscurses.pet": "Curse of the Pet",
+  "item.minecraft.potion.effect.curiouscurses.pet": "Potion of the Pet",
+  "item.minecraft.splash_potion.effect.curiouscurses.pet": "Splash Potion of the Pet",
+  "item.minecraft.lingering_potion.effect.curiouscurses.pet": "Lingering Potion of the Pet",
+  "item.minecraft.tipped_arrow.effect.curiouscurses.pet": "Arrow of the Pet"
 }

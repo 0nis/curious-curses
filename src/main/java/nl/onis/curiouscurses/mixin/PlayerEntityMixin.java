@@ -2,6 +2,7 @@ package nl.onis.curiouscurses.mixin;
 
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.EntityPose;
+import net.minecraft.entity.Leashable;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
@@ -9,6 +10,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import nl.onis.curiouscurses.curses.TailHolder;
 import nl.onis.curiouscurses.curses.impl.CurseOfTheDeep;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import nl.onis.curiouscurses.curses.impl.CurseOfThePet;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,7 +19,25 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(PlayerEntity.class)
-public abstract class PlayerEntityMixin implements TailHolder {
+public abstract class PlayerEntityMixin implements TailHolder, Leashable {
+
+    @Unique
+    private Leashable.LeashData curiouscurses$leashData;
+
+    @Override
+    public Leashable.LeashData getLeashData() {
+        return curiouscurses$leashData;
+    }
+
+    @Override
+    public void setLeashData(Leashable.LeashData leashData) {
+        curiouscurses$leashData = leashData;
+    }
+
+    @Override
+    public boolean canBeLeashed() {
+        return CurseOfThePet.hasCurse((PlayerEntity) (Object) this);
+    }
 
     @Unique
     private static final TrackedData<Integer> CURIOUSCURSES_TAIL_COLOR =

@@ -20,6 +20,7 @@ public final class CursePotionRegistry {
     public static final DeepPotion DEEP = register(new DeepPotion());
     public static final PacifismPotion PACIFISM = register(new PacifismPotion());
     public static final MountPotion MOUNT = register(new MountPotion());
+    public static final PetPotion PET = register(new PetPotion());
 
     public static void init() {
         FabricBrewingRecipeRegistryBuilder.BUILD.register(builder ->

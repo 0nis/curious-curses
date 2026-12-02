@@ -51,13 +51,6 @@ public final class ModConfig {
     private static final String ENTITY_REACH_COMMENT =
             "Change to how far you can reach and hit mobs and players, in blocks. Normal reach is 3." + PER_LEVEL;
 
-    public static final class Toggles {
-        @Comment(ENCHANTMENT_COMMENT)
-        public boolean enchantment = true;
-        @Comment(POTION_COMMENT)
-        public boolean potion = true;
-    }
-
     /**
      * Bump this when an option is renamed, removed or changes meaning, and add
      * a step for it in {@link #migrate()}. Adding a new option doesn't need a
@@ -108,7 +101,13 @@ public final class ModConfig {
         public List<Double> entityReach = List.of(-0.5, -0.75);
     }
 
-    public Toggles curseOfPacifism = new Toggles();
+    public Pacifism curseOfPacifism = new Pacifism();
+    public static final class Pacifism {
+        @Comment(ENCHANTMENT_COMMENT)
+        public boolean enchantment = true;
+        @Comment(POTION_COMMENT)
+        public boolean potion = true;
+    }
 
     public Avian curseOfTheAvian = new Avian();
     public static final class Avian {
@@ -217,6 +216,14 @@ public final class ModConfig {
         @SerializedName("none") NONE
     }
 
+    public Pet curseOfThePet = new Pet();
+    public static final class Pet {
+        @Comment(ENCHANTMENT_COMMENT)
+        public boolean enchantment = true;
+        @Comment(POTION_COMMENT)
+        public boolean potion = true;
+    }
+
     public static ModConfig get() {
         return instance;
     }
@@ -235,6 +242,7 @@ public final class ModConfig {
             case "curse_of_the_deep" -> curseOfTheDeep.enchantment;
             case "curse_of_pacifism" -> curseOfPacifism.enchantment;
             case "curse_of_the_mount" -> curseOfTheMount.enchantment;
+            case "curse_of_the_pet" -> curseOfThePet.enchantment;
             default -> true;
         };
     }
@@ -247,6 +255,7 @@ public final class ModConfig {
             case "curse_of_the_deep" -> curseOfTheDeep.potion;
             case "curse_of_pacifism" -> curseOfPacifism.potion;
             case "curse_of_the_mount" -> curseOfTheMount.potion;
+            case "curse_of_the_pet" -> curseOfThePet.potion;
             default -> true;
         };
     }
@@ -344,7 +353,7 @@ public final class ModConfig {
     private void fillMissing() {
         if (curseOfGiantism == null) curseOfGiantism = new Giantism();
         if (curseOfDiminution == null) curseOfDiminution = new Diminution();
-        if (curseOfPacifism == null) curseOfPacifism = new Toggles();
+        if (curseOfPacifism == null) curseOfPacifism = new Pacifism();
         if (curseOfTheAvian == null) curseOfTheAvian = new Avian();
         if (curseOfTheAvian.sneakMode == null) {
             CuriousCursesMod.LOGGER.warn(
@@ -352,14 +361,13 @@ public final class ModConfig {
             curseOfTheAvian.sneakMode = SneakMode.PERCH;
         }
         if (curseOfTheDeep == null) curseOfTheDeep = new Deep();
-        if (curseOfTheMount == null) {
-            curseOfTheMount = new Mount();
-        }
+        if (curseOfTheMount == null) curseOfTheMount = new Mount();
         if (curseOfTheMount.throwOffWith == null) {
             CuriousCursesMod.LOGGER.warn(
                     "Unknown curseOfTheMount.throwOffWith in config, using \"sneak\" (valid: \"sneak\", \"jump\", \"punch\", \"none\")");
             curseOfTheMount.throwOffWith = ThrowOffMode.SNEAK;
         }
+        if (curseOfThePet == null) curseOfThePet = new Pet();
 
         ConfigFields.fillNulls(this, new ModConfig());
     }
