@@ -14,6 +14,7 @@ import net.minecraft.client.render.entity.model.BipedEntityModel;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.math.MathHelper;
+import nl.onis.curiouscurses.config.ModConfig;
 
 import java.util.function.BiConsumer;
 
@@ -51,6 +52,10 @@ public class TailModel {
 
     public void copyFrom(BipedEntityModel<?> model) {
         main.copyTransform(model.body);
+    }
+
+    public static boolean swimAnimationEnabled() {
+        return ModConfig.get().curseOfTheDeep.swimAnimation;
     }
 
     public static float getWaveHeight(float pos, float offset, float speed, float scale) {

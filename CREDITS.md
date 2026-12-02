@@ -7,4 +7,5 @@ The mermaid tail of Curse of the Deep is based on [Mermod](https://github.com/Th
 - `src/main/java/nl/onis/curiouscurses/client/tail/TailFeatureRenderer.java`
 - `src/main/java/nl/onis/curiouscurses/mixin/PlayerEntityRendererMixin.java`
 - `src/main/java/nl/onis/curiouscurses/mixin/ArmorFeatureRendererMixin.java`
+- `src/main/java/nl/onis/curiouscurses/mixin/BipedEntityModelMixin.java`
 - `src/main/resources/assets/curiouscurses/textures/entity/tail.png`
