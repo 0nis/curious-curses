@@ -5,7 +5,7 @@ import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.player.PlayerEntity;
 import nl.onis.curiouscurses.config.ModConfig;
-import nl.onis.curiouscurses.enchantments.curse.CurseOfTheDeep;
+import nl.onis.curiouscurses.curses.impl.CurseOfTheDeep;
 import nl.onis.curiouscurses.potions.CurseEffect;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -51,7 +51,7 @@ public abstract class LivingEntityMixin {
             StatusEffectInstance effect,
             CallbackInfoReturnable<Boolean> cir
     ) {
-        if (effect.getEffectType().value() instanceof CurseEffect curse && !curse.isEnabled()) {
+        if (effect.getEffectType().value() instanceof CurseEffect curseEffect && !curseEffect.isEnabled()) {
             cir.setReturnValue(false);
         }
     }

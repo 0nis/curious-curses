@@ -54,6 +54,10 @@ final class CommentedJsonWriter {
             out.append(indent).append('"').append(field.getName()).append("\": ");
             if (section) {
                 writeObject(out, gson, field.getType(), value.getAsJsonObject(), depth + 1);
+            } else if (value.isJsonArray()) {
+                    List<String> items = new ArrayList<>();
+                    value.getAsJsonArray().forEach(item -> items.add(gson.toJson(item)));
+                    out.append('[').append(String.join(", ", items)).append(']');
             } else {
                 out.append(gson.toJson(value));
             }

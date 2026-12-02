@@ -1,4 +1,4 @@
-package nl.onis.curiouscurses.enchantments.curse;
+package nl.onis.curiouscurses.curses.impl;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
@@ -14,11 +14,11 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Identifier;
-import nl.onis.curiouscurses.enchantments.EnchantmentRegistry;
-import nl.onis.curiouscurses.enchantments.EnchantmentBehavior;
+import nl.onis.curiouscurses.curses.CurseRegistry;
+import nl.onis.curiouscurses.curses.CurseBehavior;
 import nl.onis.curiouscurses.potions.CursePotionRegistry;
 
-public class CurseOfPacifism implements EnchantmentBehavior {
+public class CurseOfPacifism implements CurseBehavior {
 
     private static final int CALM_INTERVAL = 20;
     private static final double CALM_RANGE = 64.0;
@@ -30,7 +30,7 @@ public class CurseOfPacifism implements EnchantmentBehavior {
         return entity.getWorld()
                 .getRegistryManager()
                 .get(RegistryKeys.ENCHANTMENT)
-                .getEntry(EnchantmentRegistry.CURSE_OF_PACIFISM)
+                .getEntry(CurseRegistry.CURSE_OF_PACIFISM)
                 .map(entry -> EnchantmentHelper.getEquipmentLevel(entry, entity) > 0)
                 .orElse(false);
     }

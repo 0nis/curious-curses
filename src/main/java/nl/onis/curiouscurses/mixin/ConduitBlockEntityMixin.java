@@ -8,7 +8,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.world.World;
 import nl.onis.curiouscurses.config.ModConfig;
-import nl.onis.curiouscurses.enchantments.curse.CurseOfTheDeep;
+import nl.onis.curiouscurses.curses.impl.CurseOfTheDeep;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

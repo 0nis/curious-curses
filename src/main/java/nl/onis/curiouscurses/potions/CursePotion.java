@@ -19,7 +19,7 @@ public abstract class CursePotion {
     private static final int STRONG_DURATION = 90 * 20;
 
     private final String name;
-    private final String curseName;
+    private final String curseId;
     private final CurseEffect effectType;
 
     private RegistryEntry<StatusEffect> effect;
@@ -29,21 +29,14 @@ public abstract class CursePotion {
 
     /**
      * @param name The potion's name (used for effect ID, potion IDs ("NAME", "long_NAME", "strong_NAME"), and lang keys
-     * @param curseName The matching curse's ID
+     * @param curseId The matching curse's ID
      * @param color The potion and particle color, e.g., 0x6B8E23
      */
-    protected CursePotion(String name, String curseName, int color) {
+    protected CursePotion(String name, String curseId, int color) {
         this.name = name;
-        this.curseName = curseName;
-        this.effectType = new CurseEffect(name, curseName, color);
-        addModifiers(effectType);
+        this.curseId = curseId;
+        this.effectType = new CurseEffect(name, curseId, color);
     }
-
-    /**
-     * Add the attribute changes this potion gives
-     * Leave empty for potions that work through code instead.
-     */
-    protected void addModifiers(CurseEffect effect) {}
 
     /**
      * Add the recipe(s) that brew the normal potion.
@@ -53,10 +46,10 @@ public abstract class CursePotion {
 
     /**
      * Whether this potion has a level II version (brewed with glowstone).
-     * By default: if its effect has more than one level.
+     * Override and return true for curses with more than one level.
      */
     protected boolean hasStrongVersion() {
-        return effectType.maxLevel() > 1;
+        return false;
     }
 
     final void register() {
@@ -79,8 +72,8 @@ public abstract class CursePotion {
         }
     }
 
-    public String curseName() {
-        return curseName;
+    public String curseId() {
+        return curseId;
     }
 
     public RegistryEntry<StatusEffect> effect() {

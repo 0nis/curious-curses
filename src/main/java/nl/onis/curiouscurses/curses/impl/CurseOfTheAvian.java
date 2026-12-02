@@ -1,8 +1,9 @@
-package nl.onis.curiouscurses.enchantments.curse;
+package nl.onis.curiouscurses.curses.impl;
 
 import net.minecraft.entity.attribute.EntityAttribute;
 import net.minecraft.entity.attribute.EntityAttributeInstance;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
+import net.minecraft.entity.attribute.EntityAttributeModifier.Operation;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
@@ -11,7 +12,8 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 import nl.onis.curiouscurses.config.ModConfig;
-import nl.onis.curiouscurses.enchantments.EnchantmentBehavior;
+import nl.onis.curiouscurses.curses.CurseAttribute;
+import nl.onis.curiouscurses.curses.CurseBehavior;
 import nl.onis.curiouscurses.utils.MovementUtils;
 
 import java.util.HashMap;
@@ -19,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-public class CurseOfTheAvian implements EnchantmentBehavior {
+public class CurseOfTheAvian implements CurseBehavior {
 
     private final Map<UUID, Integer> flapCooldowns = new HashMap<>();
 
@@ -30,6 +32,28 @@ public class CurseOfTheAvian implements EnchantmentBehavior {
             EntityAttributes.GENERIC_MOVEMENT_SPEED,
             EntityAttributes.GENERIC_JUMP_STRENGTH
     );
+
+    private static final List<CurseAttribute> ATTRIBUTES = List.of(
+            new CurseAttribute("scale", EntityAttributes.GENERIC_SCALE,
+                    Operation.ADD_MULTIPLIED_TOTAL, config -> config.curseOfTheAvian.scale),
+            new CurseAttribute("block_reach", EntityAttributes.PLAYER_BLOCK_INTERACTION_RANGE,
+                    Operation.ADD_VALUE, config -> config.curseOfTheAvian.blockReach),
+            new CurseAttribute("entity_reach", EntityAttributes.PLAYER_ENTITY_INTERACTION_RANGE,
+                    Operation.ADD_VALUE, config -> config.curseOfTheAvian.entityReach),
+            new CurseAttribute("health", EntityAttributes.GENERIC_MAX_HEALTH,
+                    Operation.ADD_VALUE, config -> config.curseOfTheAvian.maxHealth),
+            new CurseAttribute("gravity", EntityAttributes.GENERIC_GRAVITY,
+                    Operation.ADD_VALUE, config -> config.curseOfTheAvian.gravity),
+            new CurseAttribute("movement_speed", EntityAttributes.GENERIC_MOVEMENT_SPEED,
+                    Operation.ADD_MULTIPLIED_TOTAL, config -> config.curseOfTheAvian.movementSpeed),
+            new CurseAttribute("step_height", EntityAttributes.GENERIC_STEP_HEIGHT,
+                    Operation.ADD_VALUE, config -> config.curseOfTheAvian.stepHeight)
+    );
+
+    @Override
+    public List<CurseAttribute> attributes() {
+        return ATTRIBUTES;
+    }
 
     @Override
     public void tick(ServerPlayerEntity player, int level) {

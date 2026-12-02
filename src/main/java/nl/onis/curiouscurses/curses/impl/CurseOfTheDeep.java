@@ -1,4 +1,4 @@
-package nl.onis.curiouscurses.enchantments.curse;
+package nl.onis.curiouscurses.curses.impl;
 
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.attribute.EntityAttributeInstance;
@@ -16,13 +16,13 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
-import nl.onis.curiouscurses.enchantments.EnchantmentRegistry;
+import nl.onis.curiouscurses.curses.CurseRegistry;
 import nl.onis.curiouscurses.config.ModConfig;
-import nl.onis.curiouscurses.enchantments.EnchantmentBehavior;
+import nl.onis.curiouscurses.curses.CurseBehavior;
 import nl.onis.curiouscurses.potions.CursePotionRegistry;
 import nl.onis.curiouscurses.utils.NightVisionHelper;
 
-public class CurseOfTheDeep implements EnchantmentBehavior {
+public class CurseOfTheDeep implements CurseBehavior {
 
     private static final Identifier LUCK_MODIFIER_ID =
             Identifier.of("curiouscurses", "curse_of_the_deep_luck");
@@ -38,7 +38,7 @@ public class CurseOfTheDeep implements EnchantmentBehavior {
         return player.getWorld()
                 .getRegistryManager()
                 .get(RegistryKeys.ENCHANTMENT)
-                .getEntry(EnchantmentRegistry.CURSE_OF_THE_DEEP)
+                .getEntry(CurseRegistry.CURSE_OF_THE_DEEP)
                 .map(entry -> EnchantmentHelper.getEquipmentLevel(entry, player) > 0)
                 .orElse(false);
     }

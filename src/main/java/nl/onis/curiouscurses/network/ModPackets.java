@@ -3,7 +3,7 @@ package nl.onis.curiouscurses.network;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.network.ServerPlayerEntity;
-import nl.onis.curiouscurses.enchantments.EnchantmentManager;
+import nl.onis.curiouscurses.curses.CurseManager;
 
 public class ModPackets {
     public static void registerServer() {
@@ -17,7 +17,7 @@ public class ModPackets {
 
                     context.server().execute(() -> {
 
-                        EnchantmentManager.handleAction(
+                        CurseManager.handleAction(
                                 player,
                                 payload
                         );

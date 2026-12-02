@@ -13,6 +13,7 @@ import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
 public final class ModConfig {
 
@@ -41,6 +42,14 @@ public final class ModConfig {
     private static final String POTION_COMMENT =
             "Set to false to remove this potion's brewing recipes and make it do nothing.\n"
                     + "Restart the world after changing this.";
+    private static final String PER_LEVEL =
+            "\nOne value per level (the first is level I). The last value counts for any higher level.";
+    private static final String SCALE_COMMENT =
+            "How much bigger (+) or smaller (-) you get. 0.33 = 33% bigger, -0.35 = 35% smaller." + PER_LEVEL;
+    private static final String BLOCK_REACH_COMMENT =
+            "Change to how far you can reach blocks, in blocks. Normal reach is 4.5." + PER_LEVEL;
+    private static final String ENTITY_REACH_COMMENT =
+            "Change to how far you can reach and hit mobs and players, in blocks. Normal reach is 3." + PER_LEVEL;
 
     public static final class Toggles {
         @Comment(ENCHANTMENT_COMMENT)
@@ -71,9 +80,33 @@ public final class ModConfig {
     @Comment("How long (in ticks) the effects that curses keep refreshing last. 20 ticks = 1 second.")
     public int effectDurationTicks = 40;
 
-    public Toggles curseOfGiantism = new Toggles();
+    public Giantism curseOfGiantism = new Giantism();
+    public static final class Giantism {
+        @Comment(ENCHANTMENT_COMMENT)
+        public boolean enchantment = true;
+        @Comment(POTION_COMMENT)
+        public boolean potion = true;
+        @Comment(SCALE_COMMENT)
+        public List<Double> scale = List.of(0.33, 0.66);
+        @Comment(BLOCK_REACH_COMMENT)
+        public List<Double> blockReach = List.of(1.5, 3.0);
+        @Comment(ENTITY_REACH_COMMENT)
+        public List<Double> entityReach = List.of(1.0, 2.0);
+    }
 
-    public Toggles curseOfDiminution = new Toggles();
+    public Diminution curseOfDiminution = new Diminution();
+    public static final class Diminution {
+        @Comment(ENCHANTMENT_COMMENT)
+        public boolean enchantment = true;
+        @Comment(POTION_COMMENT)
+        public boolean potion = true;
+        @Comment(SCALE_COMMENT)
+        public List<Double> scale = List.of(-0.35, -0.45);
+        @Comment(BLOCK_REACH_COMMENT)
+        public List<Double> blockReach = List.of(-1.0, -1.5);
+        @Comment(ENTITY_REACH_COMMENT)
+        public List<Double> entityReach = List.of(-0.5, -0.75);
+    }
 
     public Toggles curseOfPacifism = new Toggles();
 
@@ -83,6 +116,20 @@ public final class ModConfig {
         public boolean enchantment = true;
         @Comment(POTION_COMMENT)
         public boolean potion = true;
+        @Comment(SCALE_COMMENT)
+        public List<Double> scale = List.of(-0.6);
+        @Comment(BLOCK_REACH_COMMENT)
+        public List<Double> blockReach = List.of(-1.5);
+        @Comment(ENTITY_REACH_COMMENT)
+        public List<Double> entityReach = List.of(-0.75);
+        @Comment("Change to your max health. 2 = one heart. Normal health is 20." + PER_LEVEL)
+        public List<Double> maxHealth = List.of(-8.0);
+        @Comment("Change to gravity, which makes you fall more slowly. Normal gravity is 0.08." + PER_LEVEL)
+        public List<Double> gravity = List.of(-0.03);
+        @Comment("Change to walking speed. -0.5 = half as fast." + PER_LEVEL)
+        public List<Double> movementSpeed = List.of(-0.5);
+        @Comment("Change to how high you can step up without jumping. Normal is 0.6 blocks." + PER_LEVEL)
+        public List<Double> stepHeight = List.of(-0.1);
         @Comment("How strongly flapping (jumping in mid-air) pushes you up.")
         public double flapVerticalStrength = 0.4;
         @Comment("How strongly flapping pushes you in the direction you're looking.")
@@ -149,8 +196,8 @@ public final class ModConfig {
      * └───────────────┘
      */
 
-    public boolean isEnchantmentEnabled(String curse) {
-        return switch (curse) {
+    public boolean isEnchantmentEnabled(String curseId) {
+        return switch (curseId) {
             case "curse_of_giantism" -> curseOfGiantism.enchantment;
             case "curse_of_diminution" -> curseOfDiminution.enchantment;
             case "curse_of_the_avian" -> curseOfTheAvian.enchantment;
@@ -160,8 +207,8 @@ public final class ModConfig {
         };
     }
 
-    public boolean isPotionEnabled(String curse) {
-        return switch (curse) {
+    public boolean isPotionEnabled(String curseId) {
+        return switch (curseId) {
             case "curse_of_giantism" -> curseOfGiantism.potion;
             case "curse_of_diminution" -> curseOfDiminution.potion;
             case "curse_of_the_avian" -> curseOfTheAvian.potion;
@@ -262,26 +309,17 @@ public final class ModConfig {
 
     /** Gson leaves whole sections null if they're removed from the file. */
     private void fillMissing() {
-        if (curseOfGiantism == null) {
-            curseOfGiantism = new Toggles();
-        }
-        if (curseOfDiminution == null) {
-            curseOfDiminution = new Toggles();
-        }
-        if (curseOfPacifism == null) {
-            curseOfPacifism = new Toggles();
-        }
-        if (curseOfTheAvian == null) {
-            curseOfTheAvian = new Avian();
-        }
+        if (curseOfGiantism == null) curseOfGiantism = new Giantism();
+        if (curseOfDiminution == null) curseOfDiminution = new Diminution();
+        if (curseOfPacifism == null) curseOfPacifism = new Toggles();
+        if (curseOfTheAvian == null) curseOfTheAvian = new Avian();
         if (curseOfTheAvian.sneakMode == null) {
-            // Missing or misspelled value
             CuriousCursesMod.LOGGER.warn(
                     "Unknown curseOfTheAvian.sneakMode in config, using \"perch\" (valid: \"perch\", \"walk\")");
             curseOfTheAvian.sneakMode = SneakMode.PERCH;
         }
-        if (curseOfTheDeep == null) {
-            curseOfTheDeep = new Deep();
-        }
+        if (curseOfTheDeep == null) curseOfTheDeep = new Deep();
+
+        ConfigFields.fillNulls(this, new ModConfig());
     }
 }
