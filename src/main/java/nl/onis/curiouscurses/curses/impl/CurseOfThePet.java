@@ -1,23 +1,19 @@
 package nl.onis.curiouscurses.curses.impl;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.Leashable;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.network.packet.s2c.play.EntityAttachS2CPacket;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 import nl.onis.curiouscurses.curses.CurseBehavior;
 import nl.onis.curiouscurses.curses.CurseRegistry;
+import nl.onis.curiouscurses.curses.PetHolder;
 import nl.onis.curiouscurses.potions.CursePotionRegistry;
 
 import java.util.HashMap;
@@ -48,12 +44,14 @@ public class CurseOfThePet implements CurseBehavior {
 
     @Override
     public void tick(ServerPlayerEntity pet, int level) {
+        ((PetHolder) pet).curiouscurses$setCanBeLeashed(true);
         tickLeash(pet);
         syncOwnView(pet);
     }
 
     @Override
     public void tickInactive(ServerPlayerEntity player) {
+        ((PetHolder) player).curiouscurses$setCanBeLeashed(false);
         if (((Leashable) player).isLeashed()) {
             ((Leashable) player).detachLeash(true, true);
         }
