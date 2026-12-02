@@ -193,3 +193,9 @@ Note that on multiplayer servers, only the server's config is used!
 - [Optional] [Cloth Config](https://modrinth.com/mod/cloth-config)
 
 > When playing on a multiplayer server, this mod must be installed on both the client and the server.
+
+## Credits
+
+The mermaid tail of Curse of the Deep is based on [Mermod](https://github.com/ThatPreston/Mermod) by ThatPreston. Go check [Mermod](https://github.com/ThatPreston/Mermod) out, I highly recommend it! 
+
+See [CREDITS.md](CREDITS.md) for details.
