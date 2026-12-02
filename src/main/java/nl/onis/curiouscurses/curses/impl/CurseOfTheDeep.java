@@ -16,11 +16,15 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
+import nl.onis.curiouscurses.CuriousCursesMod;
 import nl.onis.curiouscurses.curses.CurseRegistry;
 import nl.onis.curiouscurses.config.ModConfig;
 import nl.onis.curiouscurses.curses.CurseBehavior;
+import nl.onis.curiouscurses.curses.TailHolder;
 import nl.onis.curiouscurses.potions.CursePotionRegistry;
 import nl.onis.curiouscurses.utils.NightVisionHelper;
+
+import java.util.Objects;
 
 public class CurseOfTheDeep implements CurseBehavior {
 
@@ -107,6 +111,7 @@ public class CurseOfTheDeep implements CurseBehavior {
 
         handleNightVision(player, config.nightVisionUnderwater && player.isSubmergedInWater());
         setLuck(player, config.fishingLuck);
+        ((TailHolder) player).curiouscurses$setTailColor(config.tail ? tailColor(config.tailColor) : 0);
 
         if (!player.isTouchingWater()) {
             player.addStatusEffect(hiddenEffect(StatusEffects.SLOWNESS, duration, config.slownessAmplifier));
@@ -125,6 +130,23 @@ public class CurseOfTheDeep implements CurseBehavior {
     public void tickInactive(ServerPlayerEntity player) {
         handleNightVision(player, false);
         setLuck(player, 0);
+        ((TailHolder) player).curiouscurses$setTailColor(0);
+    }
+
+    private static final int DEFAULT_TAIL_COLOR = 0xFF2A9D8F;
+    private static String lastTailColorText;
+    private static int lastTailColor = DEFAULT_TAIL_COLOR;
+    private static int tailColor(String text) {
+        if (!Objects.equals(text, lastTailColorText)) {
+            lastTailColorText = text;
+            try {
+                lastTailColor = 0xFF000000 | Integer.parseInt(text.trim().replace("#", ""), 16);
+            } catch (RuntimeException e) {
+                CuriousCursesMod.LOGGER.warn("Invalid curseOfTheDeep.tailColor \"{}\", using the default", text);
+                lastTailColor = DEFAULT_TAIL_COLOR;
+            }
+        }
+        return lastTailColor;
     }
 
     @Override

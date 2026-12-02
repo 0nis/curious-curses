@@ -2,10 +2,12 @@ package nl.onis.curiouscurses;
 
 import net.fabricmc.api.ClientModInitializer;
 import nl.onis.curiouscurses.client.ClientInputHandler;
+import nl.onis.curiouscurses.client.render.tail.TailRendering;
 
 public class CuriousCursesClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientInputHandler.register();
+        TailRendering.register();
     }
 }

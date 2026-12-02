@@ -12,6 +12,11 @@
     "MobEntityMixin",
     "PlayerEntityMixin"
   ],
+  "client": [
+    "ArmorFeatureRendererMixin",
+    "BipedEntityModelMixin",
+    "PlayerEntityRendererMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

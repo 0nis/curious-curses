@@ -167,6 +167,13 @@ public final class ModConfig {
         public boolean enchantment = true;
         @Comment(POTION_COMMENT)
         public boolean potion = true;
+        @Comment("Whether you get a mermaid tail instead of legs. Everyone sees it, also with the potion.")
+        public boolean tail = true;
+        @Comment("The tail's color, as a hex code like \"#2A9D8F\".")
+        public String tailColor = "#2A9D8F";
+        @Comment("Whether swimming with a tail uses a mermaid animation: arms forward, body moving with the tail.\n"
+                + "This one is only visual, so on a server every player decides it in their own config.")
+        public boolean swimAnimation = true;
         @Comment("Level of the Slowness you get on land. 0 = Slowness I.")
         public int slownessAmplifier = 1;
         @Comment("Ticks between drying-out damage once you've run out of breath on land. 20 ticks = 1 second.\n"
