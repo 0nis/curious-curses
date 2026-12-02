@@ -53,5 +53,21 @@
   "item.minecraft.potion.effect.curiouscurses.pet": "Potion of the Pet",
   "item.minecraft.splash_potion.effect.curiouscurses.pet": "Splash Potion of the Pet",
   "item.minecraft.lingering_potion.effect.curiouscurses.pet": "Lingering Potion of the Pet",
-  "item.minecraft.tipped_arrow.effect.curiouscurses.pet": "Arrow of the Pet"
+  "item.minecraft.tipped_arrow.effect.curiouscurses.pet": "Arrow of the Pet",
+
+  "enchantment.curiouscurses.curse_of_allure": "Curse of Allure",
+  "enchantment.curiouscurses.curse_of_allure.desc": "Mobs can't resist you and come to you.",
+  "effect.curiouscurses.allure": "Curse of Allure",
+  "item.minecraft.potion.effect.curiouscurses.allure": "Potion of Allure",
+  "item.minecraft.splash_potion.effect.curiouscurses.allure": "Splash Potion of Allure",
+  "item.minecraft.lingering_potion.effect.curiouscurses.allure": "Lingering Potion of Allure",
+  "item.minecraft.tipped_arrow.effect.curiouscurses.allure": "Arrow of Allure",
+
+  "enchantment.curiouscurses.curse_of_the_stench": "Curse of the Stench",
+  "enchantment.curiouscurses.curse_of_the_stench.desc": "Mobs can't stand your smell and run away.",
+  "effect.curiouscurses.stench": "Curse of the Stench",
+  "item.minecraft.potion.effect.curiouscurses.stench": "Potion of the Stench",
+  "item.minecraft.splash_potion.effect.curiouscurses.stench": "Splash Potion of the Stench",
+  "item.minecraft.lingering_potion.effect.curiouscurses.stench": "Lingering Potion of the Stench",
+  "item.minecraft.tipped_arrow.effect.curiouscurses.stench": "Arrow of the Stench"
 }
