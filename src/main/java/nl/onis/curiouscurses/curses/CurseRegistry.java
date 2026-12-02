@@ -41,6 +41,9 @@ public final class CurseRegistry {
     public static final RegistryKey<Enchantment> CURSE_OF_THE_MOUNT =
             key("curse_of_the_mount");
 
+    public static final RegistryKey<Enchantment> CURSE_OF_THE_PET =
+            key("curse_of_the_pet");
+
     /* Register behaviors */
 
     private static final Map<RegistryKey<Enchantment>, CurseBehavior> BEHAVIORS =
@@ -53,6 +56,7 @@ public final class CurseRegistry {
         register(CURSE_OF_THE_AVIAN, new CurseOfTheAvian());
         register(CURSE_OF_PACIFISM, new CurseOfPacifism());
         register(CURSE_OF_THE_MOUNT, new CurseOfTheMount());
+        register(CURSE_OF_THE_PET, new CurseOfThePet());
     }
 
     private static RegistryKey<Enchantment> key(String id) {

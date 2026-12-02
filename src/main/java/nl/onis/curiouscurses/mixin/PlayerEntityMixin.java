@@ -1,14 +1,18 @@
 package nl.onis.curiouscurses.mixin;
 
 import net.minecraft.block.BlockState;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityPose;
+import net.minecraft.entity.Leashable;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.player.PlayerEntity;
+import nl.onis.curiouscurses.curses.PetHolder;
 import nl.onis.curiouscurses.curses.TailHolder;
 import nl.onis.curiouscurses.curses.impl.CurseOfTheDeep;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import nl.onis.curiouscurses.curses.impl.CurseOfThePet;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,7 +21,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(PlayerEntity.class)
-public abstract class PlayerEntityMixin implements TailHolder {
+public abstract class PlayerEntityMixin implements TailHolder, Leashable, PetHolder {
+
+    @Unique
+    private static final TrackedData<Boolean> CURIOUSCURSES_CAN_BE_LEASHED =
+            DataTracker.registerData(PlayerEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 
     @Unique
     private static final TrackedData<Integer> CURIOUSCURSES_TAIL_COLOR =
@@ -26,6 +34,42 @@ public abstract class PlayerEntityMixin implements TailHolder {
     @Inject(method = "initDataTracker", at = @At("TAIL"))
     private void curiouscurses$addTailColor(DataTracker.Builder builder, CallbackInfo ci) {
         builder.add(CURIOUSCURSES_TAIL_COLOR, 0);
+        builder.add(CURIOUSCURSES_CAN_BE_LEASHED, false);
+    }
+
+    @Unique
+    private Leashable.LeashData curiouscurses$leashData;
+
+    @Override
+    public Leashable.LeashData getLeashData() {
+        return curiouscurses$leashData;
+    }
+
+    @Override
+    public void setLeashData(Leashable.LeashData leashData) {
+        curiouscurses$leashData = leashData;
+    }
+
+    @Override
+    public boolean canBeLeashed() {
+        PlayerEntity player = (PlayerEntity) (Object) this;
+        if (player.getWorld().isClient()) {
+            return player.getDataTracker().get(CURIOUSCURSES_CAN_BE_LEASHED);
+        }
+        return CurseOfThePet.hasCurse(player);
+    }
+
+    @Override
+    public void applyLeashElasticity(Entity leashHolder, float distance) {
+        PlayerEntity player = (PlayerEntity) (Object) this;
+        if (player.getWorld().isClient() && player.isMainPlayer()) {
+            CurseOfThePet.pull(player, leashHolder, distance);
+        }
+    }
+
+    @Override
+    public void curiouscurses$setCanBeLeashed(boolean canBeLeashed) {
+        ((PlayerEntity) (Object) this).getDataTracker().set(CURIOUSCURSES_CAN_BE_LEASHED, canBeLeashed);
     }
 
     @Override

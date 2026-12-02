@@ -24,6 +24,10 @@
     {
       "id": "curiouscurses:curse_of_the_mount",
       "required": false
+    },
+    {
+      "id": "curiouscurses:curse_of_the_pet",
+      "required": false
     }
   ]
 }
