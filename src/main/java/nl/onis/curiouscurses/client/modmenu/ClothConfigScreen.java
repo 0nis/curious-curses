@@ -11,7 +11,10 @@ import nl.onis.curiouscurses.config.ConfigFields;
 import nl.onis.curiouscurses.config.ModConfig;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.ParameterizedType;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 
 public final class ClothConfigScreen {
@@ -109,6 +112,13 @@ public final class ClothConfigScreen {
                     .setTooltip(tooltip)
                     .setSaveConsumer(value -> set(field, owner, value))
                     .build();
+        } else if (isDoubleList(field)) {
+            entry = entries.startDoubleList(label, (List<Double>) field.get(owner))
+                    .setDefaultValue((List<Double>) field.get(defaults))
+                    .setTooltip(tooltip)
+                    .setExpanded(true)
+                    .setSaveConsumer(value -> set(field, owner, new ArrayList<>(value)))
+                    .build();
         } else if (type == String.class) {
             entry = entries.startStrField(label, (String) field.get(owner))
                     .setDefaultValue((String) field.get(defaults))
@@ -119,6 +129,13 @@ public final class ClothConfigScreen {
             return;
         }
         category.addEntry(entry);
+    }
+
+    /** Whether the option is a List<Double>, like the per-level values of an attribute. */
+    private static boolean isDoubleList(Field field) {
+        return field.getType() == List.class
+                && field.getGenericType() instanceof ParameterizedType generic
+                && generic.getActualTypeArguments()[0] == Double.class;
     }
 
     private static void set(Field field, Object owner, Object value) {
