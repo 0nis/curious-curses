@@ -1,6 +1,7 @@
 package nl.onis.curiouscurses.mixin;
 
 import net.minecraft.block.BlockState;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityPose;
 import net.minecraft.entity.Leashable;
 import net.minecraft.entity.data.DataTracker;
@@ -56,6 +57,14 @@ public abstract class PlayerEntityMixin implements TailHolder, Leashable, PetHol
             return player.getDataTracker().get(CURIOUSCURSES_CAN_BE_LEASHED);
         }
         return CurseOfThePet.hasCurse(player);
+    }
+
+    @Override
+    public void applyLeashElasticity(Entity leashHolder, float distance) {
+        PlayerEntity player = (PlayerEntity) (Object) this;
+        if (player.getWorld().isClient() && player.isMainPlayer()) {
+            CurseOfThePet.pull(player, leashHolder, distance);
+        }
     }
 
     @Override

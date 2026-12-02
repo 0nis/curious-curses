@@ -222,6 +222,9 @@ public final class ModConfig {
         public boolean enchantment = true;
         @Comment(POTION_COMMENT)
         public boolean potion = true;
+        @Comment("Whether you see your own leash in first person, coming up from below your view.\n"
+                + "This one is only visual, so on a server every player decides it in their own config.")
+        public boolean firstPersonLeash = true;
     }
 
     public static ModConfig get() {

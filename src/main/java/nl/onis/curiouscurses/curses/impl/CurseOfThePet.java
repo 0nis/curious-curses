@@ -11,6 +11,7 @@ import net.minecraft.network.packet.s2c.play.EntityAttachS2CPacket;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.Vec3d;
 import nl.onis.curiouscurses.curses.CurseBehavior;
 import nl.onis.curiouscurses.curses.CurseRegistry;
 import nl.onis.curiouscurses.curses.PetHolder;
@@ -65,11 +66,32 @@ public class CurseOfThePet implements CurseBehavior {
         return Identifier.of("curiouscurses", "curse_of_the_pet");
     }
 
-    /** Runs vanilla's leash logic for a player: resolving the holder, pulling, snapping. */
     public static void tickLeash(PlayerEntity player) {
         if (((Leashable) player).getLeashData() != null) {
             tickLeashable((Entity & Leashable) player);
         }
+    }
+
+    private static final double SLACK = 6.0;
+    private static final double PULL_STRENGTH = 0.08;
+    private static final double MAX_PULL = 0.2;
+    private static final double AIR_FACTOR = 0.3;
+
+    public static void pull(PlayerEntity pet, Entity holder, float distance) {
+        double stretch = distance - SLACK;
+        if (stretch <= 0) {
+            return;
+        }
+        Vec3d direction = holder.getPos().subtract(pet.getPos()).normalize();
+        double strength = Math.min(stretch * PULL_STRENGTH, MAX_PULL);
+        if (!pet.isOnGround()) {
+            strength *= AIR_FACTOR;
+        }
+        pet.setVelocity(pet.getVelocity().add(
+                direction.x * strength,
+                Math.max(0, direction.y) * strength * 0.5,
+                direction.z * strength
+        ));
     }
 
     private static <E extends Entity & Leashable> void tickLeashable(E entity) {
