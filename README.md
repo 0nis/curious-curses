@@ -184,6 +184,25 @@ Each curse's enchantment and potion can be turned off separately in the config f
     "drownedIgnorePlayers": true,
     // Whether an active conduit stops you drying out on land within its range.
     "conduitProtection": true
+  },
+
+  "curseOfTheMount": {
+    // Set to false to remove this enchantment from the game.
+    // Restart the world after changing this.
+    "enchantment": true,
+    // Set to false to remove this potion's brewing recipes and make it do nothing.
+    // Restart the world after changing this.
+    "potion": true,
+    // Whether your rider steers you with their movement keys. If false, they just sit on you.
+    "riderCanSteer": true,
+    // Whether you can still move yourself while your rider steers. Your keys and theirs are added together,
+    // so you can fight over where to go. If false, only the rider decides.
+    "mountCanMove": true,
+    // What you press to throw your rider off: "sneak", "jump", "punch" (attack), or "none".
+    // Riders can always get off by sneaking themselves.
+    "throwOffWith": "punch",
+    // How high a thrown-off rider is launched. 0 = they just drop off.
+    "throwOffStrength": 0.5
   }
 }
 ```
