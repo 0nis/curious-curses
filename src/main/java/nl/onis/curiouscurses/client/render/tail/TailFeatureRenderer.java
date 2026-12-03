@@ -19,7 +19,7 @@ import net.minecraft.client.render.entity.model.PlayerEntityModel;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
 import nl.onis.curiouscurses.CuriousCursesMod;
-import nl.onis.curiouscurses.curses.TailHolder;
+import nl.onis.curiouscurses.holders.TailHolder;
 
 public class TailFeatureRenderer
         extends FeatureRenderer<AbstractClientPlayerEntity, PlayerEntityModel<AbstractClientPlayerEntity>> {

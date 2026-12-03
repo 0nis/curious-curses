@@ -1,4 +1,4 @@
-package nl.onis.curiouscurses.curses;
+package nl.onis.curiouscurses.holders;
 
 public interface TailHolder {
     int curiouscurses$getTailColor();

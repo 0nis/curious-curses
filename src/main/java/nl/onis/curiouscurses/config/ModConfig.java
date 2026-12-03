@@ -115,6 +115,11 @@ public final class ModConfig {
         public boolean enchantment = true;
         @Comment(POTION_COMMENT)
         public boolean potion = true;
+        @Comment("Whether you turn into a parrot. Everyone sees it, also with the potion.")
+        public boolean parrotForm = true;
+        @Comment("Whether the parrot is made from your skin. If false, it's a normal parrot in a random color.\n"
+                + "This one is only visual, so on a server every player decides it in their own config.")
+        public boolean parrotSkin = true;
         @Comment(SCALE_COMMENT)
         public List<Double> scale = List.of(-0.6);
         @Comment(BLOCK_REACH_COMMENT)

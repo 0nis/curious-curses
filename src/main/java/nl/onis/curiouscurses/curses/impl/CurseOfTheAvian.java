@@ -14,6 +14,7 @@ import net.minecraft.util.math.Vec3d;
 import nl.onis.curiouscurses.config.ModConfig;
 import nl.onis.curiouscurses.curses.CurseAttribute;
 import nl.onis.curiouscurses.curses.CurseBehavior;
+import nl.onis.curiouscurses.holders.ParrotHolder;
 import nl.onis.curiouscurses.utils.MovementUtils;
 
 import java.util.HashMap;
@@ -70,12 +71,13 @@ public class CurseOfTheAvian implements CurseBehavior {
         handleWater(player);
         handlePowderedSnow(player);
         handlePerch(player);
+        ((ParrotHolder) player).curiouscurses$setParrot(config().parrotForm);
     }
 
     @Override
     public void tickInactive(ServerPlayerEntity player) {
-        // Armor taken off (or enchantment gone) mid-perch: don't leave them frozen.
         setPerching(player, false);
+        ((ParrotHolder) player).curiouscurses$setParrot(false);
     }
 
     @Override
