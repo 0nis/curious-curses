@@ -3,7 +3,7 @@
   "id": "curiouscurses",
   "version": "${version}",
   "name": "Curious Curses",
-  "description": "A collection of curious curses. Become a giant, a bird, a creature of the sea and more.",
+  "description": "Curses that are more strange than deadly. Put on the wrong armor and you might turn into a mermaid, or a parrot stitched together from your own skin.",
   "authors": [
     "0nis"
   ],
@@ -12,7 +12,7 @@
     "sources": "https://github.com/0nis/curious-curses",
     "issues": "https://github.com/0nis/curious-curses/issues"
   },
-  "license": "GPL-3.0",
+  "license": "MPL-2.0",
   "icon": "assets/curiouscurses/icon.png",
   "environment": "*",
   "entrypoints": {

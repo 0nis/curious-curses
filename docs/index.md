@@ -20,7 +20,7 @@ description: A Fabric mod with a collection of curious curses.
 
 <div class="welcome">
 <p><strong>Welcome to the Curious Curses wiki!</strong></p>
-<p>Curious Curses is a Fabric mod that adds a collection of curious curses to Minecraft. Become a giant, a bird, a creature of the sea and more.</p>
+<p>Curious Curses is a Fabric mod with curses that are more strange than deadly. Put on the wrong armor and you might turn into a mermaid, or a parrot stitched together from your own skin.</p>
 </div>
 
 ## The curses
