@@ -1,0 +1,22 @@
+name: Question
+description: Ask a question, get help, or clarify how something works.
+title: "[❓]: "
+labels: ["question"]
+assignees: ["0nis"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The [wiki](https://0nis.github.io/curious-curses/) explains every curse, how to brew the potions, and all configuration settings. Your answer might already be there! If not, ask away.
+
+  - type: textarea
+    id: question
+    attributes:
+      label: What's your question?
+      description: |
+        Questions of all kinds are welcome, I'm happy to help!
+      placeholder: |
+        Leave a question
+    validations:
+      required: true

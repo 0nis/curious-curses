@@ -1,0 +1,35 @@
+name: Feature request
+description: Have an idea or suggestion? I'd love to hear it!
+title: "[💡]: "
+labels: ["suggestion"]
+assignees: ["0nis"]
+
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of idea is it?
+      options:
+        - A new curse
+        - A change to an existing curse
+        - A new setting in the config
+        - Working together with another mod
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+      description: Describe the feature, idea, or change you'd like. Got a name for a new curse? Bonus points for cursed ones!
+      placeholder: Leave a suggestion
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why would this be useful?
+      description: Optional, but helpful. What problem would this solve, or what would it improve? "It would be funny" counts too!
+      placeholder: This would help because ...
