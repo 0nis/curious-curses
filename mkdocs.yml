@@ -1,0 +1,81 @@
+site_name: Curious Curses
+site_description: "Curses that are more strange than deadly. Put on the wrong armor and you might turn into a mermaid, or a parrot stitched together from your own skin."
+repo_url: https://github.com/0nis/curious-curses
+repo_name: 0nis/curious-curses
+edit_uri: edit/main/docs/
+
+copyright: Curious Curses wiki. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+
+theme:
+  name: material
+  font: false
+  logo: assets/textures/logo.png
+  favicon: assets/textures/logo.png
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - toc.integrate
+    - search.suggest
+    - content.code.copy
+    - content.action.edit
+
+extra_css:
+  - https://fonts.googleapis.com/css2?family=Tiny5&display=swap
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/brewing.js
+
+extra:
+  generator: false
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: [docs]
+      check_paths: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - Home: index.md
+  - Curses:
+      - Curse of Allure: curses/allure.md
+      - Curse of the Avian: curses/avian.md
+      - Curse of the Deep: curses/deep.md
+      - Curse of Diminution: curses/diminution.md
+      - Curse of Giantism: curses/giantism.md
+      - Curse of the Mount: curses/mount.md
+      - Curse of Pacifism: curses/pacifism.md
+      - Curse of the Pet: curses/pet.md
+      - Curse of the Stench: curses/stench.md
+  - Brewing: brewing.md
+  - Configuration: config.md
