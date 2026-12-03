@@ -7,7 +7,7 @@ A Minecraft Fabric mod with curses that are more strange than deadly. Put on the
 [![Available on Modrinth](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/modrinth_vector.svg)](https://modrinth.com/mod/curious-curses)
 [![Available on CurseForge](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/curseforge_vector.svg)](https://www.curseforge.com/minecraft/mc-mods/curious-curses)
 
-**📖 [Read the wiki](https://0nis.github.io/curious-curses/)** for more details about the curses and how to brew their corresponding potions. If you're curious what exactly you can modify in this mod, you'll also find the full configuration file there!
+**📖 [Read the wiki](https://0nis.github.io/curious-curses/)** for more details about the curses and how to brew their corresponding potions. If you're curious what exactly you can modify in this mod, you'll also find the [full configuration file](https://0nis.github.io/curious-curses/config/#the-full-config-file) there!
 
 ## The Curses
 
