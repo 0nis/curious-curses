@@ -14,7 +14,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 import nl.onis.curiouscurses.curses.CurseBehavior;
 import nl.onis.curiouscurses.curses.CurseRegistry;
-import nl.onis.curiouscurses.curses.PetHolder;
+import nl.onis.curiouscurses.holders.PetHolder;
 import nl.onis.curiouscurses.potions.CursePotionRegistry;
 
 import java.util.HashMap;

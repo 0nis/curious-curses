@@ -8,8 +8,9 @@ import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.player.PlayerEntity;
-import nl.onis.curiouscurses.curses.PetHolder;
-import nl.onis.curiouscurses.curses.TailHolder;
+import nl.onis.curiouscurses.holders.ParrotHolder;
+import nl.onis.curiouscurses.holders.PetHolder;
+import nl.onis.curiouscurses.holders.TailHolder;
 import nl.onis.curiouscurses.curses.impl.CurseOfTheDeep;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import nl.onis.curiouscurses.curses.impl.CurseOfThePet;
@@ -21,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(PlayerEntity.class)
-public abstract class PlayerEntityMixin implements TailHolder, Leashable, PetHolder {
+public abstract class PlayerEntityMixin implements TailHolder, Leashable, PetHolder, ParrotHolder {
 
     @Unique
     private static final TrackedData<Boolean> CURIOUSCURSES_CAN_BE_LEASHED =
@@ -31,11 +32,30 @@ public abstract class PlayerEntityMixin implements TailHolder, Leashable, PetHol
     private static final TrackedData<Integer> CURIOUSCURSES_TAIL_COLOR =
             DataTracker.registerData(PlayerEntity.class, TrackedDataHandlerRegistry.INTEGER);
 
+    @Unique
+    private static final TrackedData<Boolean> CURIOUSCURSES_PARROT =
+            DataTracker.registerData(PlayerEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
+
     @Inject(method = "initDataTracker", at = @At("TAIL"))
     private void curiouscurses$addTailColor(DataTracker.Builder builder, CallbackInfo ci) {
         builder.add(CURIOUSCURSES_TAIL_COLOR, 0);
         builder.add(CURIOUSCURSES_CAN_BE_LEASHED, false);
+        builder.add(CURIOUSCURSES_PARROT, false);
     }
+
+    // Curse of the Avian
+
+    @Override
+    public boolean curiouscurses$isParrot() {
+        return ((PlayerEntity) (Object) this).getDataTracker().get(CURIOUSCURSES_PARROT);
+    }
+
+    @Override
+    public void curiouscurses$setParrot(boolean parrot) {
+        ((PlayerEntity) (Object) this).getDataTracker().set(CURIOUSCURSES_PARROT, parrot);
+    }
+
+    // Curse of the Pet
 
     @Unique
     private Leashable.LeashData curiouscurses$leashData;
@@ -71,6 +91,8 @@ public abstract class PlayerEntityMixin implements TailHolder, Leashable, PetHol
     public void curiouscurses$setCanBeLeashed(boolean canBeLeashed) {
         ((PlayerEntity) (Object) this).getDataTracker().set(CURIOUSCURSES_CAN_BE_LEASHED, canBeLeashed);
     }
+
+    // Curse of the Deep
 
     @Override
     public int curiouscurses$getTailColor() {

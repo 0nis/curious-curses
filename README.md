@@ -111,6 +111,15 @@ Each curse's enchantment and potion can be turned off separately in the config f
     // Set to false to remove this potion's brewing recipes and make it do nothing.
     // Restart the world after changing this.
     "potion": true,
+    // Whether you turn into a parrot. Everyone sees it, also with the potion.
+    "parrotForm": true,
+    // Whether the parrot is made from your skin. If false, it's a normal parrot in a random color.
+    // This one is only visual, so on a server every player decides it in their own config.
+    "parrotSkin": true,
+    // What the parrot's face looks like. Only used when parrotSkin is true.
+    // "parrot": parrot eyes and a beak. "skin": your own face, stretched to fit.
+    // This one is only visual, so on a server every player decides it in their own config.
+    "parrotFace": "parrot",
     // How much bigger (+) or smaller (-) you get. 0.33 = 33% bigger, -0.35 = 35% smaller.
     // One value per level (the first is level I). The last value counts for any higher level.
     "scale": [-0.6],

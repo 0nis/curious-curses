@@ -115,6 +115,15 @@ public final class ModConfig {
         public boolean enchantment = true;
         @Comment(POTION_COMMENT)
         public boolean potion = true;
+        @Comment("Whether you turn into a parrot. Everyone sees it, also with the potion.")
+        public boolean parrotForm = true;
+        @Comment("Whether the parrot is made from your skin. If false, it's a normal parrot in a random color.\n"
+                + "This one is only visual, so on a server every player decides it in their own config.")
+        public boolean parrotSkin = true;
+        @Comment("What the parrot's face looks like. Only used when parrotSkin is true.\n"
+                + "\"parrot\": parrot eyes and a beak. \"skin\": your own face, stretched to fit.\n"
+                + "This one is only visual, so on a server every player decides it in their own config.")
+        public ParrotFace parrotFace = ParrotFace.PARROT;
         @Comment(SCALE_COMMENT)
         public List<Double> scale = List.of(-0.6);
         @Comment(BLOCK_REACH_COMMENT)
@@ -158,6 +167,10 @@ public final class ModConfig {
     public enum SneakMode {
         @SerializedName("perch") PERCH,
         @SerializedName("walk") WALK
+    }
+    public enum ParrotFace {
+        @SerializedName("parrot") PARROT,
+        @SerializedName("skin") SKIN
     }
 
     public Deep curseOfTheDeep = new Deep();
@@ -394,6 +407,11 @@ public final class ModConfig {
             CuriousCursesMod.LOGGER.warn(
                     "Unknown curseOfTheAvian.sneakMode in config, using \"perch\" (valid: \"perch\", \"walk\")");
             curseOfTheAvian.sneakMode = SneakMode.PERCH;
+        }
+        if (curseOfTheAvian.parrotFace == null) {
+            CuriousCursesMod.LOGGER.warn(
+                    "Unknown curseOfTheAvian.parrotFace in config, using \"parrot\" (valid: \"parrot\", \"skin\")");
+            curseOfTheAvian.parrotFace = ParrotFace.PARROT;
         }
         if (curseOfTheDeep == null) curseOfTheDeep = new Deep();
         if (curseOfTheMount == null) curseOfTheMount = new Mount();

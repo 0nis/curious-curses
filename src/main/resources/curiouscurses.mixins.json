@@ -17,6 +17,10 @@
     "ArmorFeatureRendererMixin",
     "BipedEntityModelMixin",
     "ClientPlayerEntityMixin",
+    "EntityRendererInvoker",
+    "HeldItemRendererMixin",
+    "ParrotEntityModelInvoker",
+    "ParrotFormRendererMixin",
     "PlayerEntityRendererMixin"
   ],
   "injectors": {

@@ -20,7 +20,7 @@ import nl.onis.curiouscurses.CuriousCursesMod;
 import nl.onis.curiouscurses.curses.CurseRegistry;
 import nl.onis.curiouscurses.config.ModConfig;
 import nl.onis.curiouscurses.curses.CurseBehavior;
-import nl.onis.curiouscurses.curses.TailHolder;
+import nl.onis.curiouscurses.holders.TailHolder;
 import nl.onis.curiouscurses.potions.CursePotionRegistry;
 import nl.onis.curiouscurses.utils.NightVisionHelper;
 
