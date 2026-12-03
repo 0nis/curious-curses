@@ -36,6 +36,8 @@ public final class ModConfig {
             Only the server's config is used. In singleplayer, that's this file!
             Apply changes in-game with /curiouscurses reload (operators only).""";
 
+    private static final String CLIENT_SIDE_COMMENT =
+            "\nThis only changes what you see. Other players see what they picked in their own config.";
     private static final String ENCHANTMENT_COMMENT =
             "Set to false to remove this enchantment from the game.\n"
                     + "Restart the world after changing this.";
@@ -73,40 +75,18 @@ public final class ModConfig {
     @Comment("How long (in ticks) the effects that curses keep refreshing last. 20 ticks = 1 second.")
     public int effectDurationTicks = 40;
 
-    public Giantism curseOfGiantism = new Giantism();
-    public static final class Giantism {
+    public Allure curseOfAllure = new Allure();
+    public static final class Allure {
         @Comment(ENCHANTMENT_COMMENT)
         public boolean enchantment = true;
         @Comment(POTION_COMMENT)
         public boolean potion = true;
-        @Comment(SCALE_COMMENT)
-        public List<Double> scale = List.of(0.33, 0.66);
-        @Comment(BLOCK_REACH_COMMENT)
-        public List<Double> blockReach = List.of(1.5, 3.0);
-        @Comment(ENTITY_REACH_COMMENT)
-        public List<Double> entityReach = List.of(1.0, 2.0);
-    }
-
-    public Diminution curseOfDiminution = new Diminution();
-    public static final class Diminution {
-        @Comment(ENCHANTMENT_COMMENT)
-        public boolean enchantment = true;
-        @Comment(POTION_COMMENT)
-        public boolean potion = true;
-        @Comment(SCALE_COMMENT)
-        public List<Double> scale = List.of(-0.35, -0.45);
-        @Comment(BLOCK_REACH_COMMENT)
-        public List<Double> blockReach = List.of(-1.0, -1.5);
-        @Comment(ENTITY_REACH_COMMENT)
-        public List<Double> entityReach = List.of(-0.5, -0.75);
-    }
-
-    public Pacifism curseOfPacifism = new Pacifism();
-    public static final class Pacifism {
-        @Comment(ENCHANTMENT_COMMENT)
-        public boolean enchantment = true;
-        @Comment(POTION_COMMENT)
-        public boolean potion = true;
+        @Comment("How far away (in blocks) mobs notice you and come over.")
+        public double range = 16;
+        @Comment("How fast mobs walk to you. 1.0 = their normal walking speed.")
+        public double speed = 1.0;
+        @Comment("How close (in blocks) mobs come before they stop and stare at you.")
+        public double stopDistance = 2.5;
     }
 
     public Avian curseOfTheAvian = new Avian();
@@ -117,12 +97,14 @@ public final class ModConfig {
         public boolean potion = true;
         @Comment("Whether you turn into a parrot. Everyone sees it, also with the potion.")
         public boolean parrotForm = true;
-        @Comment("Whether the parrot is made from your skin. If false, it's a normal parrot in a random color.\n"
-                + "This one is only visual, so on a server every player decides it in their own config.")
+        @ClientSide
+        @Comment("Whether parrot players are made from their own skin. If false, they're normal parrots in a random color."
+                + CLIENT_SIDE_COMMENT)
         public boolean parrotSkin = true;
-        @Comment("What the parrot's face looks like. Only used when parrotSkin is true.\n"
-                + "\"parrot\": parrot eyes and a beak. \"skin\": your own face, stretched to fit.\n"
-                + "This one is only visual, so on a server every player decides it in their own config.")
+        @ClientSide
+        @Comment("What the faces of parrot players look like. Only used when parrotSkin is true.\n"
+                + "\"parrot\": parrot eyes and a beak. \"skin\": the player's own face, stretched to fit."
+                + CLIENT_SIDE_COMMENT)
         public ParrotFace parrotFace = ParrotFace.PARROT;
         @Comment(SCALE_COMMENT)
         public List<Double> scale = List.of(-0.6);
@@ -183,8 +165,9 @@ public final class ModConfig {
         public boolean tail = true;
         @Comment("The tail's color, as a hex code like \"#2A9D8F\".")
         public String tailColor = "#2A9D8F";
-        @Comment("Whether swimming with a tail uses a mermaid animation: arms forward, body moving with the tail.\n"
-                + "This one is only visual, so on a server every player decides it in their own config.")
+        @ClientSide
+        @Comment("Whether players with a tail swim with a mermaid animation: arms forward, body moving with the tail."
+                + CLIENT_SIDE_COMMENT)
         public boolean swimAnimation = true;
         @Comment("Level of the Slowness you get on land. 0 = Slowness I.")
         public int slownessAmplifier = 1;
@@ -203,6 +186,34 @@ public final class ModConfig {
         public boolean drownedIgnorePlayers = true;
         @Comment("Whether an active conduit stops you drying out on land within its range.")
         public boolean conduitProtection = true;
+    }
+
+    public Diminution curseOfDiminution = new Diminution();
+    public static final class Diminution {
+        @Comment(ENCHANTMENT_COMMENT)
+        public boolean enchantment = true;
+        @Comment(POTION_COMMENT)
+        public boolean potion = true;
+        @Comment(SCALE_COMMENT)
+        public List<Double> scale = List.of(-0.35, -0.45);
+        @Comment(BLOCK_REACH_COMMENT)
+        public List<Double> blockReach = List.of(-1.0, -1.5);
+        @Comment(ENTITY_REACH_COMMENT)
+        public List<Double> entityReach = List.of(-0.5, -0.75);
+    }
+
+    public Giantism curseOfGiantism = new Giantism();
+    public static final class Giantism {
+        @Comment(ENCHANTMENT_COMMENT)
+        public boolean enchantment = true;
+        @Comment(POTION_COMMENT)
+        public boolean potion = true;
+        @Comment(SCALE_COMMENT)
+        public List<Double> scale = List.of(0.33, 0.66);
+        @Comment(BLOCK_REACH_COMMENT)
+        public List<Double> blockReach = List.of(1.5, 3.0);
+        @Comment(ENTITY_REACH_COMMENT)
+        public List<Double> entityReach = List.of(1.0, 2.0);
     }
 
     public Mount curseOfTheMount = new Mount();
@@ -229,29 +240,24 @@ public final class ModConfig {
         @SerializedName("none") NONE
     }
 
+    public Pacifism curseOfPacifism = new Pacifism();
+    public static final class Pacifism {
+        @Comment(ENCHANTMENT_COMMENT)
+        public boolean enchantment = true;
+        @Comment(POTION_COMMENT)
+        public boolean potion = true;
+    }
+
     public Pet curseOfThePet = new Pet();
     public static final class Pet {
         @Comment(ENCHANTMENT_COMMENT)
         public boolean enchantment = true;
         @Comment(POTION_COMMENT)
         public boolean potion = true;
-        @Comment("Whether you see your own leash in first person, coming up from below your view.\n"
-                + "This one is only visual, so on a server every player decides it in their own config.")
+        @ClientSide
+        @Comment("Whether you see your own leash in first person, coming up from below your view."
+                + CLIENT_SIDE_COMMENT)
         public boolean firstPersonLeash = true;
-    }
-
-    public Allure curseOfAllure = new Allure();
-    public static final class Allure {
-        @Comment(ENCHANTMENT_COMMENT)
-        public boolean enchantment = true;
-        @Comment(POTION_COMMENT)
-        public boolean potion = true;
-        @Comment("How far away (in blocks) mobs notice you and come over.")
-        public double range = 16;
-        @Comment("How fast mobs walk to you. 1.0 = their normal walking speed.")
-        public double speed = 1.0;
-        @Comment("How close (in blocks) mobs come before they stop and stare at you.")
-        public double stopDistance = 2.5;
     }
 
     public Stench curseOfTheStench = new Stench();
@@ -280,14 +286,14 @@ public final class ModConfig {
 
     public boolean isEnchantmentEnabled(String curseId) {
         return switch (curseId) {
-            case "curse_of_giantism" -> curseOfGiantism.enchantment;
-            case "curse_of_diminution" -> curseOfDiminution.enchantment;
+            case "curse_of_allure" -> curseOfAllure.enchantment;
             case "curse_of_the_avian" -> curseOfTheAvian.enchantment;
             case "curse_of_the_deep" -> curseOfTheDeep.enchantment;
-            case "curse_of_pacifism" -> curseOfPacifism.enchantment;
+            case "curse_of_diminution" -> curseOfDiminution.enchantment;
+            case "curse_of_giantism" -> curseOfGiantism.enchantment;
             case "curse_of_the_mount" -> curseOfTheMount.enchantment;
+            case "curse_of_pacifism" -> curseOfPacifism.enchantment;
             case "curse_of_the_pet" -> curseOfThePet.enchantment;
-            case "curse_of_allure" -> curseOfAllure.enchantment;
             case "curse_of_the_stench" -> curseOfTheStench.enchantment;
             default -> true;
         };
@@ -295,14 +301,14 @@ public final class ModConfig {
 
     public boolean isPotionEnabled(String curseId) {
         return switch (curseId) {
-            case "curse_of_giantism" -> curseOfGiantism.potion;
-            case "curse_of_diminution" -> curseOfDiminution.potion;
+            case "curse_of_allure" -> curseOfAllure.potion;
             case "curse_of_the_avian" -> curseOfTheAvian.potion;
             case "curse_of_the_deep" -> curseOfTheDeep.potion;
-            case "curse_of_pacifism" -> curseOfPacifism.potion;
+            case "curse_of_diminution" -> curseOfDiminution.potion;
+            case "curse_of_giantism" -> curseOfGiantism.potion;
             case "curse_of_the_mount" -> curseOfTheMount.potion;
+            case "curse_of_pacifism" -> curseOfPacifism.potion;
             case "curse_of_the_pet" -> curseOfThePet.potion;
-            case "curse_of_allure" -> curseOfAllure.potion;
             case "curse_of_the_stench" -> curseOfTheStench.potion;
             default -> true;
         };
@@ -399,9 +405,8 @@ public final class ModConfig {
 
     /** Gson leaves whole sections null if they're removed from the file. */
     private void fillMissing() {
-        if (curseOfGiantism == null) curseOfGiantism = new Giantism();
-        if (curseOfDiminution == null) curseOfDiminution = new Diminution();
-        if (curseOfPacifism == null) curseOfPacifism = new Pacifism();
+        if (curseOfAllure == null) curseOfAllure = new Allure();
+
         if (curseOfTheAvian == null) curseOfTheAvian = new Avian();
         if (curseOfTheAvian.sneakMode == null) {
             CuriousCursesMod.LOGGER.warn(
@@ -413,15 +418,24 @@ public final class ModConfig {
                     "Unknown curseOfTheAvian.parrotFace in config, using \"parrot\" (valid: \"parrot\", \"skin\")");
             curseOfTheAvian.parrotFace = ParrotFace.PARROT;
         }
+
         if (curseOfTheDeep == null) curseOfTheDeep = new Deep();
+
+        if (curseOfDiminution == null) curseOfDiminution = new Diminution();
+
+        if (curseOfGiantism == null) curseOfGiantism = new Giantism();
+
         if (curseOfTheMount == null) curseOfTheMount = new Mount();
         if (curseOfTheMount.throwOffWith == null) {
             CuriousCursesMod.LOGGER.warn(
                     "Unknown curseOfTheMount.throwOffWith in config, using \"sneak\" (valid: \"sneak\", \"jump\", \"punch\", \"none\")");
             curseOfTheMount.throwOffWith = ThrowOffMode.SNEAK;
         }
+
+        if (curseOfPacifism == null) curseOfPacifism = new Pacifism();
+
         if (curseOfThePet == null) curseOfThePet = new Pet();
-        if (curseOfAllure == null) curseOfAllure = new Allure();
+
         if (curseOfTheStench == null) curseOfTheStench = new Stench();
 
         ConfigFields.fillNulls(this, new ModConfig());

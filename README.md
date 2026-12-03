@@ -59,49 +59,19 @@ Each curse's enchantment and potion can be turned off separately in the config f
   // How long (in ticks) the effects that curses keep refreshing last. 20 ticks = 1 second.
   "effectDurationTicks": 40,
 
-  "curseOfGiantism": {
+  "curseOfAllure": {
     // Set to false to remove this enchantment from the game.
     // Restart the world after changing this.
     "enchantment": true,
     // Set to false to remove this potion's brewing recipes and make it do nothing.
     // Restart the world after changing this.
     "potion": true,
-    // How much bigger (+) or smaller (-) you get. 0.33 = 33% bigger, -0.35 = 35% smaller.
-    // One value per level (the first is level I). The last value counts for any higher level.
-    "scale": [0.33, 0.66],
-    // Change to how far you can reach blocks, in blocks. Normal reach is 4.5.
-    // One value per level (the first is level I). The last value counts for any higher level.
-    "blockReach": [1.5, 3.0],
-    // Change to how far you can reach and hit mobs and players, in blocks. Normal reach is 3.
-    // One value per level (the first is level I). The last value counts for any higher level.
-    "entityReach": [1.0, 2.0]
-  },
-
-  "curseOfDiminution": {
-    // Set to false to remove this enchantment from the game.
-    // Restart the world after changing this.
-    "enchantment": true,
-    // Set to false to remove this potion's brewing recipes and make it do nothing.
-    // Restart the world after changing this.
-    "potion": true,
-    // How much bigger (+) or smaller (-) you get. 0.33 = 33% bigger, -0.35 = 35% smaller.
-    // One value per level (the first is level I). The last value counts for any higher level.
-    "scale": [-0.35, -0.45],
-    // Change to how far you can reach blocks, in blocks. Normal reach is 4.5.
-    // One value per level (the first is level I). The last value counts for any higher level.
-    "blockReach": [-1.0, -1.5],
-    // Change to how far you can reach and hit mobs and players, in blocks. Normal reach is 3.
-    // One value per level (the first is level I). The last value counts for any higher level.
-    "entityReach": [-0.5, -0.75]
-  },
-
-  "curseOfPacifism": {
-    // Set to false to remove this enchantment from the game.
-    // Restart the world after changing this.
-    "enchantment": true,
-    // Set to false to remove this potion's brewing recipes and make it do nothing.
-    // Restart the world after changing this.
-    "potion": true
+    // How far away (in blocks) mobs notice you and come over.
+    "range": 16.0,
+    // How fast mobs walk to you. 1.0 = their normal walking speed.
+    "speed": 1.0,
+    // How close (in blocks) mobs come before they stop and stare at you.
+    "stopDistance": 2.5
   },
 
   "curseOfTheAvian": {
@@ -113,12 +83,12 @@ Each curse's enchantment and potion can be turned off separately in the config f
     "potion": true,
     // Whether you turn into a parrot. Everyone sees it, also with the potion.
     "parrotForm": true,
-    // Whether the parrot is made from your skin. If false, it's a normal parrot in a random color.
-    // This one is only visual, so on a server every player decides it in their own config.
+    // Whether parrot players are made from their own skin. If false, they're normal parrots in a random color.
+    // This only changes what you see. Other players see what they picked in their own config.
     "parrotSkin": true,
-    // What the parrot's face looks like. Only used when parrotSkin is true.
-    // "parrot": parrot eyes and a beak. "skin": your own face, stretched to fit.
-    // This one is only visual, so on a server every player decides it in their own config.
+    // What the faces of parrot players look like. Only used when parrotSkin is true.
+    // "parrot": parrot eyes and a beak. "skin": the player's own face, stretched to fit.
+    // This only changes what you see. Other players see what they picked in their own config.
     "parrotFace": "parrot",
     // How much bigger (+) or smaller (-) you get. 0.33 = 33% bigger, -0.35 = 35% smaller.
     // One value per level (the first is level I). The last value counts for any higher level.
@@ -179,8 +149,8 @@ Each curse's enchantment and potion can be turned off separately in the config f
     "tail": true,
     // The tail's color, as a hex code like "#2A9D8F".
     "tailColor": "#2A9D8F",
-    // Whether swimming with a tail uses a mermaid animation: arms forward, body moving with the tail.
-    // This one is only visual, so on a server every player decides it in their own config.
+    // Whether players with a tail swim with a mermaid animation: arms forward, body moving with the tail.
+    // This only changes what you see. Other players see what they picked in their own config.
     "swimAnimation": true,
     // Level of the Slowness you get on land. 0 = Slowness I.
     "slownessAmplifier": 1,
@@ -201,6 +171,42 @@ Each curse's enchantment and potion can be turned off separately in the config f
     "conduitProtection": true
   },
 
+  "curseOfDiminution": {
+    // Set to false to remove this enchantment from the game.
+    // Restart the world after changing this.
+    "enchantment": true,
+    // Set to false to remove this potion's brewing recipes and make it do nothing.
+    // Restart the world after changing this.
+    "potion": true,
+    // How much bigger (+) or smaller (-) you get. 0.33 = 33% bigger, -0.35 = 35% smaller.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "scale": [-0.35, -0.45],
+    // Change to how far you can reach blocks, in blocks. Normal reach is 4.5.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "blockReach": [-1.0, -1.5],
+    // Change to how far you can reach and hit mobs and players, in blocks. Normal reach is 3.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "entityReach": [-0.5, -0.75]
+  },
+
+  "curseOfGiantism": {
+    // Set to false to remove this enchantment from the game.
+    // Restart the world after changing this.
+    "enchantment": true,
+    // Set to false to remove this potion's brewing recipes and make it do nothing.
+    // Restart the world after changing this.
+    "potion": true,
+    // How much bigger (+) or smaller (-) you get. 0.33 = 33% bigger, -0.35 = 35% smaller.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "scale": [0.33, 0.66],
+    // Change to how far you can reach blocks, in blocks. Normal reach is 4.5.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "blockReach": [1.5, 3.0],
+    // Change to how far you can reach and hit mobs and players, in blocks. Normal reach is 3.
+    // One value per level (the first is level I). The last value counts for any higher level.
+    "entityReach": [1.0, 2.0]
+  },
+
   "curseOfTheMount": {
     // Set to false to remove this enchantment from the game.
     // Restart the world after changing this.
@@ -212,12 +218,21 @@ Each curse's enchantment and potion can be turned off separately in the config f
     "riderCanSteer": true,
     // Whether you can still move yourself while your rider steers. Your keys and theirs are added together,
     // so you can fight over where to go. If false, only the rider decides.
-    "mountCanMove": true,
+    "mountCanMove": false,
     // What you press to throw your rider off: "sneak", "jump", "punch" (attack), or "none".
     // Riders can always get off by sneaking themselves.
-    "throwOffWith": "punch",
+    "throwOffWith": "sneak",
     // How high a thrown-off rider is launched. 0 = they just drop off.
     "throwOffStrength": 0.5
+  },
+
+  "curseOfPacifism": {
+    // Set to false to remove this enchantment from the game.
+    // Restart the world after changing this.
+    "enchantment": true,
+    // Set to false to remove this potion's brewing recipes and make it do nothing.
+    // Restart the world after changing this.
+    "potion": true
   },
 
   "curseOfThePet": {
@@ -228,23 +243,8 @@ Each curse's enchantment and potion can be turned off separately in the config f
     // Restart the world after changing this.
     "potion": true,
     // Whether you see your own leash in first person, coming up from below your view.
-    // This one is only visual, so on a server every player decides it in their own config.
+    // This only changes what you see. Other players see what they picked in their own config.
     "firstPersonLeash": true
-  },
-
-  "curseOfAllure": {
-    // Set to false to remove this enchantment from the game.
-    // Restart the world after changing this.
-    "enchantment": true,
-    // Set to false to remove this potion's brewing recipes and make it do nothing.
-    // Restart the world after changing this.
-    "potion": true,
-    // How far away (in blocks) mobs notice you and come over.
-    "range": 16.0,
-    // How fast mobs walk to you. 1.0 = their normal walking speed.
-    "speed": 1.0,
-    // How close (in blocks) mobs come before they stop and stare at you.
-    "stopDistance": 2.5
   },
 
   "curseOfTheStench": {

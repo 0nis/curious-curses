@@ -4,6 +4,7 @@ import me.shedaniel.clothconfig2.api.AbstractConfigListEntry;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
@@ -19,7 +20,23 @@ import java.util.Locale;
 
 public final class ClothConfigScreen {
 
+    private static final Text SERVER_NOTE = Text.literal(
+            "You're playing on someone else's world, so only the settings for what you see are shown here. "
+                    + "Everything else is decided by the server. If it's your server, change them in "
+                    + "config/curiouscurses.json5 on the server and run /curiouscurses reload. "
+                    + "On a LAN world, ask the host to change them."
+    ).formatted(Formatting.YELLOW);
+
     private ClothConfigScreen() {}
+
+    private static boolean onSomeoneElsesWorld() {
+        MinecraftClient client = MinecraftClient.getInstance();
+        return client.world != null && !client.isIntegratedServerRunning();
+    }
+
+    private static boolean shown(Field field, boolean clientSideOnly) {
+        return !ConfigFields.isHidden(field) && (!clientSideOnly || ConfigFields.isClientSide(field));
+    }
 
     public static Screen create(Screen parent) {
         ConfigBuilder builder = ConfigBuilder.create()
@@ -30,13 +47,7 @@ public final class ClothConfigScreen {
 
         ModConfig config = ModConfig.get();
         ModConfig defaults = new ModConfig();
-
-        ConfigCategory general = builder.getOrCreateCategory(Text.literal("General"));
-        general.addEntry(entries.startTextDescription(Text.literal(
-                "These settings are used by the server. In singleplayer, that's you, so changes apply "
-                        + "right away. On a multiplayer server, only the server's own config counts, "
-                        + "so changing them here does nothing there."
-        ).formatted(Formatting.YELLOW)).build());
+        boolean clientSideOnly = onSomeoneElsesWorld();
 
         try {
             for (Field field : ConfigFields.of(ModConfig.class)) {
@@ -44,18 +55,20 @@ public final class ClothConfigScreen {
                     continue;
                 }
                 if (ConfigFields.isSection(field)) {
-                    ConfigCategory category = builder.getOrCreateCategory(
-                            Text.literal(ConfigFields.title(field.getName()))
-                    );
+                    List<Field> options = ConfigFields.of(field.getType()).stream()
+                            .filter(option -> shown(option, clientSideOnly))
+                            .toList();
+                    if (options.isEmpty()) {
+                        continue;
+                    }
+                    ConfigCategory category = category(builder, entries, ConfigFields.title(field.getName()), clientSideOnly);
                     Object section = field.get(config);
                     Object sectionDefaults = field.get(defaults);
-                    for (Field option : ConfigFields.of(field.getType())) {
-                        if (!ConfigFields.isHidden(option)) {
-                            addOption(category, entries, option, section, sectionDefaults);
-                        }
+                    for (Field option : options) {
+                        addOption(category, entries, option, section, sectionDefaults);
                     }
-                } else {
-                    addOption(general, entries, field, config, defaults);
+                } else if (shown(field, clientSideOnly)) {
+                    addOption(category(builder, entries, "General", clientSideOnly), entries, field, config, defaults);
                 }
             }
         } catch (IllegalAccessException e) {
@@ -63,6 +76,17 @@ public final class ClothConfigScreen {
         }
 
         return builder.build();
+    }
+
+    private static ConfigCategory category(ConfigBuilder builder, ConfigEntryBuilder entries,
+                                           String title, boolean clientSideOnly) {
+        Text name = Text.literal(title);
+        boolean isNew = !builder.hasCategory(name);
+        ConfigCategory category = builder.getOrCreateCategory(name);
+        if (isNew && clientSideOnly) {
+            category.addEntry(entries.startTextDescription(SERVER_NOTE).build());
+        }
+        return category;
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})

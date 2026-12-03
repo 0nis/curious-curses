@@ -40,6 +40,11 @@ public final class ConfigFields {
         return field.isAnnotationPresent(Hidden.class);
     }
 
+    /** Whether the option only changes what this player sees (see {@link ClientSide}). */
+    public static boolean isClientSide(Field field) {
+        return field.isAnnotationPresent(ClientSide.class);
+    }
+
     /** Turns an option name into a label: "flapCooldownTicks" becomes "Flap cooldown ticks". */
     public static String label(String name) {
         String spaced = name.replaceAll("([a-z0-9])([A-Z])", "$1 $2").toLowerCase(Locale.ROOT);
