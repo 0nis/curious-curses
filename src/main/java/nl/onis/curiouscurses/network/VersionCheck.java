@@ -29,12 +29,12 @@ public final class VersionCheck {
                 handler.addTask(new Task());
             } else {
                 handler.disconnect(Text.literal("This server needs the Curious Curses mod (version "
-                        + modVersion() + ") to join.\nYou can find it on Modrinth and CurseForge."));
+                        + CuriousCursesMod.version() + ") to join.\nYou can find it on Modrinth and CurseForge."));
             }
         });
 
         ServerConfigurationNetworking.registerGlobalReceiver(ClientVersionPayload.ID, (payload, context) -> {
-            String serverVersion = modVersion();
+            String serverVersion = CuriousCursesMod.version();
             context.server().execute(() -> {
                 if (serverVersion.equals(payload.version())) {
                     context.networkHandler().completeTask(KEY);
@@ -47,18 +47,11 @@ public final class VersionCheck {
         });
     }
 
-    /** This game's Curious Curses version, like "1.0.0". */
-    public static String modVersion() {
-        return FabricLoader.getInstance().getModContainer(CuriousCursesMod.MOD_ID)
-                .map(mod -> mod.getMetadata().getVersion().getFriendlyString())
-                .orElse("unknown");
-    }
-
     /** Sends the server's version and waits for the player's game to answer. */
     private static final class Task implements ServerPlayerConfigurationTask {
         @Override
         public void sendPacket(Consumer<Packet<?>> sender) {
-            sender.accept(ServerConfigurationNetworking.createS2CPacket(new ServerVersionPayload(modVersion())));
+            sender.accept(ServerConfigurationNetworking.createS2CPacket(new ServerVersionPayload(CuriousCursesMod.version())));
         }
 
         @Override

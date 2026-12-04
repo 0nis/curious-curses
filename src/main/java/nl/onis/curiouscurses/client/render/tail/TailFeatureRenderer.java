@@ -19,6 +19,7 @@ import net.minecraft.client.render.entity.model.PlayerEntityModel;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
 import nl.onis.curiouscurses.CuriousCursesMod;
+import nl.onis.curiouscurses.client.ClientErrors;
 import nl.onis.curiouscurses.holders.TailHolder;
 
 public class TailFeatureRenderer
@@ -38,7 +39,9 @@ public class TailFeatureRenderer
     }
 
     public static boolean hasTail(AbstractClientPlayerEntity player) {
-        return !player.isInvisible() && ((TailHolder) player).curiouscurses$getTailColor() != 0;
+        return !player.isInvisible()
+                && ((TailHolder) player).curiouscurses$getTailColor() != 0
+                && !ClientErrors.isTurnedOff(ClientErrors.MERMAID_TAIL);
     }
 
     @Override
@@ -49,15 +52,20 @@ public class TailFeatureRenderer
             return;
         }
         matrices.push();
-        model.copyFrom(getContextModel());
-        model.setAngles(player, limbSwing, limbSwingAmount, tickDelta, age);
-        model.render(
-                matrices,
-                vertexConsumers.getBuffer(RenderLayer.getEntityTranslucentCull(TEXTURE)),
-                light,
-                OverlayTexture.DEFAULT_UV,
-                ((TailHolder) player).curiouscurses$getTailColor()
-        );
-        matrices.pop();
+        try {
+            ClientErrors.guard(ClientErrors.MERMAID_TAIL, () -> {
+                model.copyFrom(getContextModel());
+                model.setAngles(player, limbSwing, limbSwingAmount, tickDelta, age);
+                model.render(
+                        matrices,
+                        vertexConsumers.getBuffer(RenderLayer.getEntityTranslucentCull(TEXTURE)),
+                        light,
+                        OverlayTexture.DEFAULT_UV,
+                        ((TailHolder) player).curiouscurses$getTailColor()
+                );
+            });
+        } finally {
+            matrices.pop();
+        }
     }
 }

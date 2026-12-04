@@ -31,13 +31,14 @@ public final class PetLeashClient {
     private static final double TAUT_DISTANCE = 6.0;
 
     public static void register() {
-        ClientTickEvents.END_WORLD_TICK.register(world -> {
+        ClientTickEvents.END_WORLD_TICK.register(world -> ClientErrors.guard(ClientErrors.PET_LEASH, () -> {
             for (PlayerEntity player : world.getPlayers()) {
                 ((Leashable) player).getLeashHolder();
                 CurseOfThePet.tickLeash(player);
             }
-        });
-        WorldRenderEvents.AFTER_ENTITIES.register(PetLeashClient::renderFirstPersonLeash);
+        }));
+        WorldRenderEvents.AFTER_ENTITIES.register(context ->
+                ClientErrors.guard(ClientErrors.PET_LEASH, () -> renderFirstPersonLeash(context)));
     }
 
     private static void renderFirstPersonLeash(WorldRenderContext context) {
@@ -69,11 +70,14 @@ public final class PetLeashClient {
         Vec3d camera = context.camera().getPos();
         MatrixStack matrices = context.matrixStack();
         matrices.push();
-        matrices.translate(start.x - camera.x, start.y - camera.y, start.z - camera.z);
-        drawRope(matrices.peek().getPositionMatrix(),
-                consumers.getBuffer(RenderLayer.getLeash()),
-                context.world(), start, end.subtract(start));
-        matrices.pop();
+        try {
+            matrices.translate(start.x - camera.x, start.y - camera.y, start.z - camera.z);
+            drawRope(matrices.peek().getPositionMatrix(),
+                    consumers.getBuffer(RenderLayer.getLeash()),
+                    context.world(), start, end.subtract(start));
+        } finally {
+            matrices.pop();
+        }
     }
 
     private static void drawRope(Matrix4f matrix, VertexConsumer vertices, World world, Vec3d start, Vec3d offset) {
