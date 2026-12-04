@@ -10,8 +10,5 @@ public class AvianPotion extends CursePotion {
         super("avian", "curse_of_the_avian", 0xD9D2C0);
     }
 
-    @Override
-    protected void addRecipes(Brewing brewing) {
-        brewing.from(Potions.AWKWARD, Items.FEATHER);
-    }
+
 }

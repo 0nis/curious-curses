@@ -44,6 +44,11 @@ public final class ModConfig {
     private static final String POTION_COMMENT =
             "Set to false to remove this potion's brewing recipes and make it do nothing.\n"
                     + "Restart the world after changing this.";
+    private static final String RECIPES_COMMENT =
+            "How to brew this potion, as \"base potion + ingredient\". Add more lines for more ways to brew it.\n"
+                    + "Use IDs, like \"minecraft:awkward\" or \"curiouscurses:giantism\" for potions, and \"minecraft:bone_meal\" for items.\n"
+                    + "Redstone (longer) and glowstone (level II, if the potion has one) are added automatically.\n"
+                    + "Restart the world after changing this.";
     private static final String PER_LEVEL =
             "\nOne value per level (the first is level I). The last value counts for any higher level.";
     private static final String SCALE_COMMENT =
@@ -81,6 +86,8 @@ public final class ModConfig {
         public boolean enchantment = true;
         @Comment(POTION_COMMENT)
         public boolean potion = true;
+        @Comment(RECIPES_COMMENT)
+        public List<String> recipes = List.of("minecraft:awkward + minecraft:honey_bottle");
         @Comment("How far away (in blocks) mobs notice you and come over.")
         public double range = 16;
         @Comment("How fast mobs walk to you. 1.0 = their normal walking speed.")
@@ -95,6 +102,8 @@ public final class ModConfig {
         public boolean enchantment = true;
         @Comment(POTION_COMMENT)
         public boolean potion = true;
+        @Comment(RECIPES_COMMENT)
+        public List<String> recipes = List.of("minecraft:awkward + minecraft:feather");
         @Comment("Whether you turn into a parrot. Everyone sees it, also with the potion.")
         public boolean parrotForm = true;
         @ClientSide
@@ -161,6 +170,8 @@ public final class ModConfig {
         public boolean enchantment = true;
         @Comment(POTION_COMMENT)
         public boolean potion = true;
+        @Comment(RECIPES_COMMENT)
+        public List<String> recipes = List.of("minecraft:awkward + minecraft:nautilus_shell");
         @Comment("Whether you get a mermaid tail instead of legs. Everyone sees it, also with the potion.")
         public boolean tail = true;
         @Comment("The tail's color, as a hex code like \"#2A9D8F\".")
@@ -194,6 +205,8 @@ public final class ModConfig {
         public boolean enchantment = true;
         @Comment(POTION_COMMENT)
         public boolean potion = true;
+        @Comment(RECIPES_COMMENT)
+        public List<String> recipes = List.of("curiouscurses:giantism + minecraft:fermented_spider_eye");
         @Comment(SCALE_COMMENT)
         public List<Double> scale = List.of(-0.35, -0.45);
         @Comment(BLOCK_REACH_COMMENT)
@@ -208,6 +221,8 @@ public final class ModConfig {
         public boolean enchantment = true;
         @Comment(POTION_COMMENT)
         public boolean potion = true;
+        @Comment(RECIPES_COMMENT)
+        public List<String> recipes = List.of("minecraft:awkward + minecraft:bone_meal");
         @Comment(SCALE_COMMENT)
         public List<Double> scale = List.of(0.33, 0.66);
         @Comment(BLOCK_REACH_COMMENT)
@@ -222,6 +237,8 @@ public final class ModConfig {
         public boolean enchantment = true;
         @Comment(POTION_COMMENT)
         public boolean potion = true;
+        @Comment(RECIPES_COMMENT)
+        public List<String> recipes = List.of("minecraft:awkward + minecraft:hay_block");
         @Comment("Whether your rider steers you with their movement keys. If false, they just sit on you.")
         public boolean riderCanSteer = true;
         @Comment("Whether you can still move yourself while your rider steers. Your keys and theirs are added together,\n"
@@ -246,6 +263,8 @@ public final class ModConfig {
         public boolean enchantment = true;
         @Comment(POTION_COMMENT)
         public boolean potion = true;
+        @Comment(RECIPES_COMMENT)
+        public List<String> recipes = List.of("minecraft:awkward + minecraft:poppy");
     }
 
     public Pet curseOfThePet = new Pet();
@@ -254,6 +273,8 @@ public final class ModConfig {
         public boolean enchantment = true;
         @Comment(POTION_COMMENT)
         public boolean potion = true;
+        @Comment(RECIPES_COMMENT)
+        public List<String> recipes = List.of("minecraft:awkward + minecraft:lead");
         @ClientSide
         @Comment("Whether you see your own leash in first person, coming up from below your view."
                 + CLIENT_SIDE_COMMENT)
@@ -266,6 +287,8 @@ public final class ModConfig {
         public boolean enchantment = true;
         @Comment(POTION_COMMENT)
         public boolean potion = true;
+        @Comment(RECIPES_COMMENT)
+        public List<String> recipes = List.of("minecraft:awkward + minecraft:rotten_flesh");
         @Comment("How far away (in blocks) mobs smell you and run.")
         public double range = 10;
         @Comment("How fast mobs run away. 1.0 = their normal walking speed.")
@@ -311,6 +334,21 @@ public final class ModConfig {
             case "curse_of_the_pet" -> curseOfThePet.potion;
             case "curse_of_the_stench" -> curseOfTheStench.potion;
             default -> true;
+        };
+    }
+
+    public List<String> potionRecipes(String curseId) {
+        return switch (curseId) {
+            case "curse_of_allure" -> curseOfAllure.recipes;
+            case "curse_of_the_avian" -> curseOfTheAvian.recipes;
+            case "curse_of_the_deep" -> curseOfTheDeep.recipes;
+            case "curse_of_diminution" -> curseOfDiminution.recipes;
+            case "curse_of_giantism" -> curseOfGiantism.recipes;
+            case "curse_of_the_mount" -> curseOfTheMount.recipes;
+            case "curse_of_pacifism" -> curseOfPacifism.recipes;
+            case "curse_of_the_pet" -> curseOfThePet.recipes;
+            case "curse_of_the_stench" -> curseOfTheStench.recipes;
+            default -> List.of();
         };
     }
 

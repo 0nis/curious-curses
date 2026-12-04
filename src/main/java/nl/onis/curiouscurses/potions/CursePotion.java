@@ -5,6 +5,7 @@ import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
 import net.minecraft.potion.Potion;
+import net.minecraft.potion.Potions;
 import net.minecraft.recipe.BrewingRecipeRegistry;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -39,12 +40,6 @@ public abstract class CursePotion {
     }
 
     /**
-     * Add the recipe(s) that brew the normal potion.
-     * The redstone and glowstone recipes are added automatically.
-     */
-    protected abstract void addRecipes(Brewing brewing);
-
-    /**
      * Whether this potion has a level II version (brewed with glowstone).
      * Override and return true for curses with more than one level.
      */
@@ -61,14 +56,44 @@ public abstract class CursePotion {
         }
     }
 
+    /**
+     * Adds this potion's brewing recipes: the ones from the config ("recipes"), plus redstone
+     * for the longer version and glowstone for the strong one.
+     */
     final void registerBrewing(BrewingRecipeRegistry.Builder builder) {
-        if (!isEnabled()) {
+        BrewingSettings.PotionSettings settings = BrewingSettings.forCurse(curseId);
+        if (!settings.enabled()) {
             return;
         }
-        addRecipes(new Brewing(builder, this));
+        for (String recipe : settings.recipes()) {
+            BrewingRecipe.parse(recipe, name).ifPresent(parsed -> addRecipe(builder, parsed));
+        }
         builder.registerPotionRecipe(normal, Items.REDSTONE, longer);
         if (strong != null) {
             builder.registerPotionRecipe(normal, Items.GLOWSTONE_DUST, strong);
+        }
+    }
+
+    private void addRecipe(BrewingRecipeRegistry.Builder builder, BrewingRecipe recipe) {
+        RegistryEntry<Potion> base = recipe.base();
+        CursePotion from = CursePotionRegistry.byPotion(base);
+
+        if (from != null && !BrewingSettings.forCurse(from.curseId).enabled()) {
+            // The base potion can't be brewed, so fall back to the usual start of every potion.
+            CuriousCursesMod.LOGGER.info("The {} potion is turned off, so {} is brewed from an Awkward Potion instead",
+                    from.name, name);
+            builder.registerPotionRecipe(Potions.AWKWARD, recipe.ingredient(), normal);
+            return;
+        }
+
+        builder.registerPotionRecipe(base, recipe.ingredient(), normal);
+        if (from != null) {
+            // Brewed from another curse potion: its longer and stronger versions turn into ours too,
+            // like vanilla's Potion of Swiftness turning into Slowness.
+            builder.registerPotionRecipe(from.longer, recipe.ingredient(), longer);
+            if (from.strong != null && strong != null) {
+                builder.registerPotionRecipe(from.strong, recipe.ingredient(), strong);
+            }
         }
     }
 
@@ -106,34 +131,5 @@ public abstract class CursePotion {
 
     private static Identifier id(String path) {
         return Identifier.of(CuriousCursesMod.MOD_ID, path);
-    }
-
-    /** Passed to {@link #addRecipes}, to add the recipes that brew this potion. */
-    public static final class Brewing {
-
-        private final BrewingRecipeRegistry.Builder builder;
-        private final CursePotion potion;
-
-        private Brewing(BrewingRecipeRegistry.Builder builder, CursePotion potion) {
-            this.builder = builder;
-            this.potion = potion;
-        }
-
-        /** Brew this potion from {@code base} (e.g. Potions.AWKWARD) with {@code ingredient}. */
-        public void from(RegistryEntry<Potion> base, Item ingredient) {
-            builder.registerPotionRecipe(base, ingredient, potion.normal);
-        }
-
-        /**
-         * Brew every version of this potion from the same version of another curse potion,
-         * like vanilla's "opposite" potions (usually with a fermented spider eye).
-         */
-        public void corruptFrom(CursePotion other, Item ingredient) {
-            builder.registerPotionRecipe(other.normal, ingredient, potion.normal);
-            builder.registerPotionRecipe(other.longer, ingredient, potion.longer);
-            if (other.strong != null && potion.strong != null) {
-                builder.registerPotionRecipe(other.strong, ingredient, potion.strong);
-            }
-        }
     }
 }

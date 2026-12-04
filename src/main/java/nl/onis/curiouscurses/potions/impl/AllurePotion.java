@@ -10,8 +10,4 @@ public class AllurePotion extends CursePotion {
         super("allure", "curse_of_allure", 0xF28CB8);
     }
 
-    @Override
-    protected void addRecipes(Brewing brewing) {
-        brewing.from(Potions.AWKWARD, Items.HONEY_BOTTLE);
-    }
 }

@@ -16,12 +16,5 @@ public class DiminutionPotion extends CursePotion {
         return true;
     }
 
-    @Override
-    protected void addRecipes(Brewing brewing) {
-        if (CursePotionRegistry.GIANTISM.isEnabled()) {
-            brewing.corruptFrom(CursePotionRegistry.GIANTISM, Items.FERMENTED_SPIDER_EYE);
-        } else {
-            brewing.from(Potions.AWKWARD, Items.FERMENTED_SPIDER_EYE);
-        }
-    }
+
 }

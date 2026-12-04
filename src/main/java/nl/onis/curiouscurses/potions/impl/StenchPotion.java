@@ -10,8 +10,4 @@ public class StenchPotion extends CursePotion {
         super("stench", "curse_of_the_stench", 0x7D8B3A);
     }
 
-    @Override
-    protected void addRecipes(Brewing brewing) {
-        brewing.from(Potions.AWKWARD, Items.ROTTEN_FLESH);
-    }
 }

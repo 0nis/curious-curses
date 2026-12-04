@@ -10,8 +10,5 @@ public class DeepPotion extends CursePotion {
         super("deep", "curse_of_the_deep", 0x1F8A8A);
     }
 
-    @Override
-    protected void addRecipes(Brewing brewing) {
-        brewing.from(Potions.AWKWARD, Items.NAUTILUS_SHELL);
-    }
+
 }

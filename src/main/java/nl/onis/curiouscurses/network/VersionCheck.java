@@ -3,11 +3,11 @@ package nl.onis.curiouscurses.network;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.packet.Packet;
 import net.minecraft.server.network.ServerPlayerConfigurationTask;
 import net.minecraft.text.Text;
 import nl.onis.curiouscurses.CuriousCursesMod;
+import nl.onis.curiouscurses.potions.BrewingSettings;
 
 import java.util.function.Consumer;
 
@@ -23,13 +23,14 @@ public final class VersionCheck {
     public static void register() {
         PayloadTypeRegistry.configurationS2C().register(ServerVersionPayload.ID, ServerVersionPayload.CODEC);
         PayloadTypeRegistry.configurationC2S().register(ClientVersionPayload.ID, ClientVersionPayload.CODEC);
+        PayloadTypeRegistry.configurationS2C().register(BrewingSettingsPayload.ID, BrewingSettingsPayload.CODEC);
 
         ServerConfigurationConnectionEvents.CONFIGURE.register((handler, server) -> {
             if (ServerConfigurationNetworking.canSend(handler, ServerVersionPayload.ID)) {
                 handler.addTask(new Task());
             } else {
-                handler.disconnect(Text.literal("This server needs the Curious Curses mod (version "
-                        + CuriousCursesMod.version() + ") to join.\nYou can find it on Modrinth and CurseForge."));
+                handler.disconnect(Text.literal("This server needs Curious Curses " + CuriousCursesMod.version()
+                        + " to join.\nYou can find it on Modrinth and CurseForge."));
             }
         });
 
@@ -51,6 +52,7 @@ public final class VersionCheck {
     private static final class Task implements ServerPlayerConfigurationTask {
         @Override
         public void sendPacket(Consumer<Packet<?>> sender) {
+            sender.accept(ServerConfigurationNetworking.createS2CPacket(new BrewingSettingsPayload(BrewingSettings.toJson())));
             sender.accept(ServerConfigurationNetworking.createS2CPacket(new ServerVersionPayload(CuriousCursesMod.version())));
         }
 
