@@ -14,6 +14,11 @@
     // Set to false to remove this potion's brewing recipes and make it do nothing.
     // Restart the world after changing this.
     "potion": true,
+    // How to brew this potion, as "base potion + ingredient". Add more lines for more ways to brew it.
+    // Use IDs, like "minecraft:awkward" or "curiouscurses:giantism" for potions, and "minecraft:bone_meal" for items.
+    // Redstone (longer) and glowstone (level II, if the potion has one) are added automatically.
+    // Restart the world after changing this.
+    "recipes": ["minecraft:awkward + minecraft:honey_bottle"],
     // How far away (in blocks) mobs notice you and come over.
     "range": 16.0,
     // How fast mobs walk to you. 1.0 = their normal walking speed.
@@ -29,6 +34,11 @@
     // Set to false to remove this potion's brewing recipes and make it do nothing.
     // Restart the world after changing this.
     "potion": true,
+    // How to brew this potion, as "base potion + ingredient". Add more lines for more ways to brew it.
+    // Use IDs, like "minecraft:awkward" or "curiouscurses:giantism" for potions, and "minecraft:bone_meal" for items.
+    // Redstone (longer) and glowstone (level II, if the potion has one) are added automatically.
+    // Restart the world after changing this.
+    "recipes": ["minecraft:awkward + minecraft:feather"],
     // Whether you turn into a parrot. Everyone sees it, also with the potion.
     "parrotForm": true,
     // Whether parrot players are made from their own skin. If false, they're normal parrots in a random color.
@@ -93,6 +103,11 @@
     // Set to false to remove this potion's brewing recipes and make it do nothing.
     // Restart the world after changing this.
     "potion": true,
+    // How to brew this potion, as "base potion + ingredient". Add more lines for more ways to brew it.
+    // Use IDs, like "minecraft:awkward" or "curiouscurses:giantism" for potions, and "minecraft:bone_meal" for items.
+    // Redstone (longer) and glowstone (level II, if the potion has one) are added automatically.
+    // Restart the world after changing this.
+    "recipes": ["minecraft:awkward + minecraft:nautilus_shell"],
     // Whether you get a mermaid tail instead of legs. Everyone sees it, also with the potion.
     "tail": true,
     // The tail's color, as a hex code like "#2A9D8F".
@@ -126,6 +141,11 @@
     // Set to false to remove this potion's brewing recipes and make it do nothing.
     // Restart the world after changing this.
     "potion": true,
+    // How to brew this potion, as "base potion + ingredient". Add more lines for more ways to brew it.
+    // Use IDs, like "minecraft:awkward" or "curiouscurses:giantism" for potions, and "minecraft:bone_meal" for items.
+    // Redstone (longer) and glowstone (level II, if the potion has one) are added automatically.
+    // Restart the world after changing this.
+    "recipes": ["curiouscurses:giantism + minecraft:fermented_spider_eye"],
     // How much bigger (+) or smaller (-) you get. 0.33 = 33% bigger, -0.35 = 35% smaller.
     // One value per level (the first is level I). The last value counts for any higher level.
     "scale": [-0.35, -0.45],
@@ -144,6 +164,11 @@
     // Set to false to remove this potion's brewing recipes and make it do nothing.
     // Restart the world after changing this.
     "potion": true,
+    // How to brew this potion, as "base potion + ingredient". Add more lines for more ways to brew it.
+    // Use IDs, like "minecraft:awkward" or "curiouscurses:giantism" for potions, and "minecraft:bone_meal" for items.
+    // Redstone (longer) and glowstone (level II, if the potion has one) are added automatically.
+    // Restart the world after changing this.
+    "recipes": ["minecraft:awkward + minecraft:bone_meal"],
     // How much bigger (+) or smaller (-) you get. 0.33 = 33% bigger, -0.35 = 35% smaller.
     // One value per level (the first is level I). The last value counts for any higher level.
     "scale": [0.33, 0.66],
@@ -162,6 +187,11 @@
     // Set to false to remove this potion's brewing recipes and make it do nothing.
     // Restart the world after changing this.
     "potion": true,
+    // How to brew this potion, as "base potion + ingredient". Add more lines for more ways to brew it.
+    // Use IDs, like "minecraft:awkward" or "curiouscurses:giantism" for potions, and "minecraft:bone_meal" for items.
+    // Redstone (longer) and glowstone (level II, if the potion has one) are added automatically.
+    // Restart the world after changing this.
+    "recipes": ["minecraft:awkward + minecraft:hay_block"],
     // Whether your rider steers you with their movement keys. If false, they just sit on you.
     "riderCanSteer": true,
     // Whether you can still move yourself while your rider steers. Your keys and theirs are added together,
@@ -180,7 +210,12 @@
     "enchantment": true,
     // Set to false to remove this potion's brewing recipes and make it do nothing.
     // Restart the world after changing this.
-    "potion": true
+    "potion": true,
+    // How to brew this potion, as "base potion + ingredient". Add more lines for more ways to brew it.
+    // Use IDs, like "minecraft:awkward" or "curiouscurses:giantism" for potions, and "minecraft:bone_meal" for items.
+    // Redstone (longer) and glowstone (level II, if the potion has one) are added automatically.
+    // Restart the world after changing this.
+    "recipes": ["minecraft:awkward + minecraft:poppy"]
   },
 
   "curseOfThePet": {
@@ -190,6 +225,11 @@
     // Set to false to remove this potion's brewing recipes and make it do nothing.
     // Restart the world after changing this.
     "potion": true,
+    // How to brew this potion, as "base potion + ingredient". Add more lines for more ways to brew it.
+    // Use IDs, like "minecraft:awkward" or "curiouscurses:giantism" for potions, and "minecraft:bone_meal" for items.
+    // Redstone (longer) and glowstone (level II, if the potion has one) are added automatically.
+    // Restart the world after changing this.
+    "recipes": ["minecraft:awkward + minecraft:lead"],
     // Whether you see your own leash in first person, coming up from below your view.
     // This only changes what you see. Other players see what they picked in their own config.
     "firstPersonLeash": true
@@ -202,6 +242,11 @@
     // Set to false to remove this potion's brewing recipes and make it do nothing.
     // Restart the world after changing this.
     "potion": true,
+    // How to brew this potion, as "base potion + ingredient". Add more lines for more ways to brew it.
+    // Use IDs, like "minecraft:awkward" or "curiouscurses:giantism" for potions, and "minecraft:bone_meal" for items.
+    // Redstone (longer) and glowstone (level II, if the potion has one) are added automatically.
+    // Restart the world after changing this.
+    "recipes": ["minecraft:awkward + minecraft:rotten_flesh"],
     // How far away (in blocks) mobs smell you and run.
     "range": 10.0,
     // How fast mobs run away. 1.0 = their normal walking speed.
