@@ -10,6 +10,7 @@ import nl.onis.curiouscurses.curses.CurseManager;
 import nl.onis.curiouscurses.curses.CurseRegistry;
 import nl.onis.curiouscurses.network.ActionPayload;
 import nl.onis.curiouscurses.network.ModPackets;
+import nl.onis.curiouscurses.network.VersionCheck;
 import nl.onis.curiouscurses.potions.CursePotionRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -37,6 +38,7 @@ public class CuriousCursesMod implements ModInitializer {
         );
 
         ModPackets.registerServer();
+        VersionCheck.register();
 
         CurseManager.register();
         CurseAttributeManager.register();
