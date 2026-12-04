@@ -1,6 +1,8 @@
 package nl.onis.curiouscurses.potions;
 
 import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
+import net.minecraft.potion.Potion;
+import net.minecraft.registry.entry.RegistryEntry;
 import nl.onis.curiouscurses.potions.impl.*;
 import org.jetbrains.annotations.Nullable;
 
@@ -35,6 +37,18 @@ public final class CursePotionRegistry {
         for (CursePotion potion : ALL) {
             if (potion.curseId().equals(curseId)) {
                 return potion;
+            }
+        }
+        return null;
+    }
+
+    /** The curse potion that this potion is a version of (normal, longer or strong), or null if none. */
+    public static @Nullable CursePotion byPotion(RegistryEntry<Potion> potion) {
+        for (CursePotion cursePotion : ALL) {
+            if (potion.equals(cursePotion.normal())
+                    || potion.equals(cursePotion.longer())
+                    || potion.equals(cursePotion.strong())) {
+                return cursePotion;
             }
         }
         return null;

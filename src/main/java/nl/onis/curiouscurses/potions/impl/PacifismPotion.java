@@ -10,9 +10,6 @@ public class PacifismPotion extends CursePotion {
         super("pacifism", "curse_of_pacifism", 0xF4A6C1);
     }
 
-    @Override
-    protected void addRecipes(Brewing brewing) {
-        brewing.from(Potions.AWKWARD, Items.POPPY);
-    }
+
 
 }

@@ -62,5 +62,8 @@ Each potion can be changed further, just like vanilla potions:
 
 Put 8 arrows around a lingering potion in a crafting table to make 8 tipped arrows.
 
+!!! tip "Different recipes"
+These are the default recipes. Server owners can change them, see [changing potion recipes](config.md#changing-potion-recipes).
+
 !!! info "Potions and curses together"
 If you have a curse from both armor and a potion, they don't add up. The stronger one counts.

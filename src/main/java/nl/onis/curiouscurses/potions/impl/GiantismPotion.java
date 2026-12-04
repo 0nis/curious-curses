@@ -14,8 +14,5 @@ public class GiantismPotion extends CursePotion {
         return true;
     }
 
-    @Override
-    protected void addRecipes(Brewing brewing) {
-        brewing.from(Potions.AWKWARD, Items.BONE_MEAL);
-    }
+
 }

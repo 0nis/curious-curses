@@ -143,6 +143,13 @@ public final class ClothConfigScreen {
                     .setExpanded(true)
                     .setSaveConsumer(value -> set(field, owner, new ArrayList<>(value)))
                     .build();
+        } else if (isStringList(field)) {
+            entry = entries.startStrList(label, (List<String>) field.get(owner))
+                    .setDefaultValue((List<String>) field.get(defaults))
+                    .setTooltip(tooltip)
+                    .setExpanded(true)
+                    .setSaveConsumer(value -> set(field, owner, new ArrayList<>(value)))
+                    .build();
         } else if (type == String.class) {
             entry = entries.startStrField(label, (String) field.get(owner))
                     .setDefaultValue((String) field.get(defaults))
@@ -160,6 +167,13 @@ public final class ClothConfigScreen {
         return field.getType() == List.class
                 && field.getGenericType() instanceof ParameterizedType generic
                 && generic.getActualTypeArguments()[0] == Double.class;
+    }
+
+    /** Whether the option is a List<String>, like a potion's brewing recipes. */
+    private static boolean isStringList(Field field) {
+        return field.getType() == List.class
+                && field.getGenericType() instanceof ParameterizedType generic
+                && generic.getActualTypeArguments()[0] == String.class;
     }
 
     private static void set(Field field, Object owner, Object value) {

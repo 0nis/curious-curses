@@ -8,6 +8,7 @@ import net.minecraft.network.packet.Packet;
 import net.minecraft.server.network.ServerPlayerConfigurationTask;
 import net.minecraft.text.Text;
 import nl.onis.curiouscurses.CuriousCursesMod;
+import nl.onis.curiouscurses.potions.BrewingSettings;
 
 import java.util.function.Consumer;
 
@@ -51,6 +52,7 @@ public final class VersionCheck {
     private static final class Task implements ServerPlayerConfigurationTask {
         @Override
         public void sendPacket(Consumer<Packet<?>> sender) {
+            sender.accept(ServerConfigurationNetworking.createS2CPacket(new BrewingSettingsPayload(BrewingSettings.toJson())));
             sender.accept(ServerConfigurationNetworking.createS2CPacket(new ServerVersionPayload(CuriousCursesMod.version())));
         }
 

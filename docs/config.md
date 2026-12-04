@@ -37,6 +37,23 @@ Each curse's enchantment and potion can be turned off separately. Set its `"ench
 - **Turning off an enchantment** removes it from the game, and from any gear that already has it.
 - **Turning off a potion** removes its brewing recipes, and makes potions players already have do nothing. They still exist, and still show up in the creative inventory.
 
+## Changing potion recipes
+
+Each potion's `"recipes"` option lists how it's brewed, as `"base potion + ingredient"`:
+
+```json5
+"recipes": ["minecraft:awkward + minecraft:bone_meal"]
+```
+
+- **More ways to brew it:** add more lines, like `["minecraft:awkward + minecraft:bone_meal", "minecraft:thick + minecraft:bone_meal"]`.
+- **Potions and items use their IDs.** Vanilla ones start with `minecraft:`, which you can also leave out. Curious Curses potions start with `curiouscurses:`, like `curiouscurses:giantism`. Press F3+H in-game to see item IDs in tooltips.
+- **Redstone and glowstone** recipes for the longer and level II versions are added automatically.
+- **Brewed from another curse potion,** like Diminution from Giantism? Then the longer and level II versions turn into each other too. If that other potion is turned off, it's brewed from an Awkward Potion instead.
+
+Restart the world after changing recipes. A recipe with a typo is skipped, and the log says why.
+
+On a server, players automatically get the server's recipes when they join, so the brewing stand works the same for everyone.
+
 ## Levels
 
 Settings in square brackets, like `"scale": [0.33, 0.66]`, have one value per level. The first value is for level I, the second for level II. Higher levels use the last value.

@@ -10,8 +10,5 @@ public class PetPotion extends CursePotion {
         super("pet", "curse_of_the_pet", 0xC9A36B);
     }
 
-    @Override
-    protected void addRecipes(Brewing brewing) {
-        brewing.from(Potions.AWKWARD, Items.LEAD);
-    }
+
 }
