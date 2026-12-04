@@ -1,5 +1,5 @@
 ---
-description: Other players can ride you like a horse.
+description: Giddy up! Other players can ride you.
 ---
 
 # ![](../assets/textures/effect/mount.png){ .mc-icon } Curse of the Mount
@@ -10,7 +10,7 @@ description: Other players can ride you like a horse.
   <div class="mc-tooltip">
     Enchanted Book<br>
     <span class="curse">Curse of the Mount</span><br>
-    <span class="desc">Other players can ride you like a horse.</span>
+    <span class="desc">Giddy up! Other players can ride you.</span>
   </div>
   <table class="infobox-table">
     <tr><th>Max level</th><td>I</td></tr>

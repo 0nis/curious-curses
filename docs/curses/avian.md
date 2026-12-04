@@ -1,5 +1,5 @@
 ---
-description: Become a bird. Jump to flap, sneak to perch.
+description: Become a parrot. Jump to flap!
 ---
 
 # ![](../assets/textures/effect/avian.png){ .mc-icon } Curse of the Avian
@@ -10,7 +10,7 @@ description: Become a bird. Jump to flap, sneak to perch.
   <div class="mc-tooltip">
     Enchanted Book<br>
     <span class="curse">Curse of the Avian</span><br>
-    <span class="desc">Become a bird. Jump to flap, sneak to perch.</span>
+    <span class="desc">Become a parrot. Jump to flap!</span>
   </div>
   <table class="infobox-table">
     <tr><th>Max level</th><td>I</td></tr>

@@ -27,15 +27,15 @@ description: A Fabric mod with a collection of curious curses.
 
 |                                                        | Curse                                       | Levels | What it does                                               |
 | ------------------------------------------------------ | ------------------------------------------- | ------ | ---------------------------------------------------------- |
-| ![](assets/textures/effect/giantism.png){ .mc-icon }   | [Curse of Giantism](curses/giantism.md)     | I–II   | Makes you taller with longer reach.                        |
-| ![](assets/textures/effect/diminution.png){ .mc-icon } | [Curse of Diminution](curses/diminution.md) | I–II   | Shrinks you and shortens your reach.                       |
-| ![](assets/textures/effect/avian.png){ .mc-icon }      | [Curse of the Avian](curses/avian.md)       | I      | Become a bird. Jump to flap, sneak to perch.               |
-| ![](assets/textures/effect/deep.png){ .mc-icon }       | [Curse of the Deep](curses/deep.md)         | I      | Swim and breathe well, but dry out on land.                |
-| ![](assets/textures/effect/pacifism.png){ .mc-icon }   | [Curse of Pacifism](curses/pacifism.md)     | I      | Mobs never attack you, but you can't hurt anything either. |
-| ![](assets/textures/effect/mount.png){ .mc-icon }      | [Curse of the Mount](curses/mount.md)       | I      | Other players can ride you like a horse.                   |
-| ![](assets/textures/effect/pet.png){ .mc-icon }        | [Curse of the Pet](curses/pet.md)           | I      | Other players can put you on a leash.                      |
-| ![](assets/textures/effect/allure.png){ .mc-icon }     | [Curse of Allure](curses/allure.md)         | I      | Mobs can't resist you and come to you.                     |
-| ![](assets/textures/effect/stench.png){ .mc-icon }     | [Curse of the Stench](curses/stench.md)     | I      | Mobs can't stand your smell and run away.                  |
+| ![](assets/textures/effect/giantism.png){ .mc-icon }   | [Curse of Giantism](curses/giantism.md)     | I–II   | Grow into a giant with a longer reach.                        |
+| ![](assets/textures/effect/diminution.png){ .mc-icon } | [Curse of Diminution](curses/diminution.md) | I–II   | Shrink down, but your arms get shorter too.                       |
+| ![](assets/textures/effect/avian.png){ .mc-icon }      | [Curse of the Avian](curses/avian.md)       | I      | Become a parrot. Jump to flap!               |
+| ![](assets/textures/effect/deep.png){ .mc-icon }       | [Curse of the Deep](curses/deep.md)         | I      | Swim like a mermaid, but dry out on land.                |
+| ![](assets/textures/effect/pacifism.png){ .mc-icon }   | [Curse of Pacifism](curses/pacifism.md)     | I      | Mobs leave you alone, but you can't fight. |
+| ![](assets/textures/effect/mount.png){ .mc-icon }      | [Curse of the Mount](curses/mount.md)       | I      | Giddy up! Other players can ride you.                   |
+| ![](assets/textures/effect/pet.png){ .mc-icon }        | [Curse of the Pet](curses/pet.md)           | I      | Who's a good player? Others can leash you.                      |
+| ![](assets/textures/effect/allure.png){ .mc-icon }     | [Curse of Allure](curses/allure.md)         | I      | You're irresistible. Mobs come to stare.                     |
+| ![](assets/textures/effect/stench.png){ .mc-icon }     | [Curse of the Stench](curses/stench.md)     | I      | Phew! Mobs run away from your smell.                  |
 
 ## How to get them
 

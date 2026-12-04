@@ -1,5 +1,5 @@
 ---
-description: Mobs never attack you, but you can't hurt anything either.
+description: Mobs leave you alone, but you can't fight.
 ---
 
 # ![](../assets/textures/effect/pacifism.png){ .mc-icon } Curse of Pacifism
@@ -10,7 +10,7 @@ description: Mobs never attack you, but you can't hurt anything either.
   <div class="mc-tooltip">
     Enchanted Book<br>
     <span class="curse">Curse of Pacifism</span><br>
-    <span class="desc">Mobs never attack you, but you can't hurt anything either.</span>
+    <span class="desc">Mobs leave you alone, but you can't fight.</span>
   </div>
   <table class="infobox-table">
     <tr><th>Max level</th><td>I</td></tr>

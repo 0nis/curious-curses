@@ -1,5 +1,5 @@
 ---
-description: Swim and breathe well, but dry out on land.
+description: Swim like a mermaid, but dry out on land.
 ---
 
 # ![](../assets/textures/effect/deep.png){ .mc-icon } Curse of the Deep
@@ -10,7 +10,7 @@ description: Swim and breathe well, but dry out on land.
   <div class="mc-tooltip">
     Enchanted Book<br>
     <span class="curse">Curse of the Deep</span><br>
-    <span class="desc">Swim and breathe well, but dry out on land.</span>
+    <span class="desc">Swim like a mermaid, but dry out on land.</span>
   </div>
   <table class="infobox-table">
     <tr><th>Max level</th><td>I</td></tr>

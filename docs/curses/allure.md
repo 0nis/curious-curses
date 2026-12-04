@@ -1,5 +1,5 @@
 ---
-description: Mobs can't resist you and come to you.
+description: You're irresistible. Mobs come to stare.
 ---
 
 # ![](../assets/textures/effect/allure.png){ .mc-icon } Curse of Allure
@@ -10,7 +10,7 @@ description: Mobs can't resist you and come to you.
   <div class="mc-tooltip">
     Enchanted Book<br>
     <span class="curse">Curse of Allure</span><br>
-    <span class="desc">Mobs can't resist you and come to you.</span>
+    <span class="desc">You're irresistible. Mobs come to stare.</span>
   </div>
   <table class="infobox-table">
     <tr><th>Max level</th><td>I</td></tr>
