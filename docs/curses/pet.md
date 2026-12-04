@@ -1,5 +1,5 @@
 ---
-description: Other players can put you on a leash.
+description: Who's a good player? Others can leash you.
 ---
 
 # ![](../assets/textures/effect/pet.png){ .mc-icon } Curse of the Pet
@@ -10,7 +10,7 @@ description: Other players can put you on a leash.
   <div class="mc-tooltip">
     Enchanted Book<br>
     <span class="curse">Curse of the Pet</span><br>
-    <span class="desc">Other players can put you on a leash.</span>
+    <span class="desc">Who's a good player? Others can leash you.</span>
   </div>
   <table class="infobox-table">
     <tr><th>Max level</th><td>I</td></tr>

@@ -32,11 +32,11 @@ public final class MountControl {
             ticksSinceUpdate = 0;
         });
 
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+        ClientTickEvents.END_CLIENT_TICK.register(client -> ClientErrors.guard(ClientErrors.MOUNT_CONTROLS, () -> {
             if (active && ++ticksSinceUpdate > TIMEOUT_TICKS) {
                 active = false;
             }
-        });
+        }));
 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> active = false);
     }

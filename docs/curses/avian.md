@@ -1,5 +1,5 @@
 ---
-description: Become a bird. Jump to flap, sneak to perch.
+description: Become a parrot. Jump to flap!
 ---
 
 # ![](../assets/textures/effect/avian.png){ .mc-icon } Curse of the Avian
@@ -10,14 +10,14 @@ description: Become a bird. Jump to flap, sneak to perch.
   <div class="mc-tooltip">
     Enchanted Book<br>
     <span class="curse">Curse of the Avian</span><br>
-    <span class="desc">Become a bird. Jump to flap, sneak to perch.</span>
+    <span class="desc">Become a parrot. Jump to flap!</span>
   </div>
   <table class="infobox-table">
     <tr><th>Max level</th><td>I</td></tr>
     <tr><th>Goes on</th><td>Any armor piece</td></tr>
     <tr><th>Found in</th><td>Structure loot chests, fishing treasure</td></tr>
     <tr><th>Potion</th><td><img class="mc-item" src="../../assets/textures/potion/potion_avian.png" alt=""> <a href="#potion">Potion of the Avian</a></td></tr>
-    <tr><th>Can't combine with</th><td><a href="../giantism/">Curse of Giantism</a><br><a href="../diminution/">Curse of Diminution</a></td></tr>
+    <tr><th>Can't combine with</th><td><a href="../giantism/">Curse of Giantism</a><br><a href="../diminution/">Curse of Diminution</a><br><a href="../deep/">Curse of the Deep</a></td></tr>
     <tr><th>ID</th><td><code>curiouscurses:curse_of_the_avian</code></td></tr>
   </table>
 </div>

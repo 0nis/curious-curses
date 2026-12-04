@@ -4,13 +4,11 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.MinecraftClient;
 import nl.onis.curiouscurses.network.ModPackets;
 
-// TODO: Convert hard-coded action strings to an enum
-
 public class ClientInputHandler {
 
     public static void register() {
 
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+        ClientTickEvents.END_CLIENT_TICK.register(client -> ClientErrors.guard(ClientErrors.CURSE_CONTROLS, () -> {
 
             if (client.player == null) {
                 return;
@@ -19,7 +17,7 @@ public class ClientInputHandler {
             handleMovement(client);
             handleJump(client);
             handlePunch(client);
-        });
+        }));
     }
 
     private static void handleMovement(MinecraftClient client) {

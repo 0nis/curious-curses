@@ -1,5 +1,5 @@
 ---
-description: Makes you taller with longer reach.
+description: Grow into a giant with a longer reach.
 ---
 
 # ![](../assets/textures/effect/giantism.png){ .mc-icon } Curse of Giantism
@@ -10,7 +10,7 @@ description: Makes you taller with longer reach.
   <div class="mc-tooltip">
     Enchanted Book<br>
     <span class="curse">Curse of Giantism II</span><br>
-    <span class="desc">Makes you taller with longer reach.</span>
+    <span class="desc">Grow into a giant with a longer reach.</span>
   </div>
   <table class="infobox-table">
     <tr><th>Max level</th><td>II</td></tr>

@@ -1,5 +1,5 @@
 ---
-description: Swim and breathe well, but dry out on land.
+description: Swim like a mermaid, but dry out on land.
 ---
 
 # ![](../assets/textures/effect/deep.png){ .mc-icon } Curse of the Deep
@@ -10,14 +10,14 @@ description: Swim and breathe well, but dry out on land.
   <div class="mc-tooltip">
     Enchanted Book<br>
     <span class="curse">Curse of the Deep</span><br>
-    <span class="desc">Swim and breathe well, but dry out on land.</span>
+    <span class="desc">Swim like a mermaid, but dry out on land.</span>
   </div>
   <table class="infobox-table">
     <tr><th>Max level</th><td>I</td></tr>
     <tr><th>Goes on</th><td>Any armor piece</td></tr>
     <tr><th>Found in</th><td>Structure loot chests, fishing treasure</td></tr>
     <tr><th>Potion</th><td><img class="mc-item" src="../../assets/textures/potion/potion_deep.png" alt=""> <a href="#potion">Potion of the Deep</a></td></tr>
-    <tr><th>Can't combine with</th><td>None</td></tr>
+    <tr><th>Can't combine with</th><td><a href="../avian/">Curse of the Avian</a></td></tr>
     <tr><th>ID</th><td><code>curiouscurses:curse_of_the_deep</code></td></tr>
   </table>
 </div>

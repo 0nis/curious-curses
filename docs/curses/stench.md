@@ -1,5 +1,5 @@
 ---
-description: Mobs can't stand your smell and run away.
+description: Phew! Mobs run away from your smell.
 ---
 
 # ![](../assets/textures/effect/stench.png){ .mc-icon } Curse of the Stench
@@ -10,7 +10,7 @@ description: Mobs can't stand your smell and run away.
   <div class="mc-tooltip">
     Enchanted Book<br>
     <span class="curse">Curse of the Stench</span><br>
-    <span class="desc">Mobs can't stand your smell and run away.</span>
+    <span class="desc">Phew! Mobs run away from your smell.</span>
   </div>
   <table class="infobox-table">
     <tr><th>Max level</th><td>I</td></tr>

@@ -14,6 +14,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RotationAxis;
+import nl.onis.curiouscurses.client.ClientErrors;
 import nl.onis.curiouscurses.config.ModConfig;
 import nl.onis.curiouscurses.holders.ParrotHolder;
 import nl.onis.curiouscurses.mixin.ParrotEntityModelInvoker;
@@ -34,7 +35,7 @@ public final class ParrotForm {
     private ParrotForm() {}
 
     public static void register() {
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+        ClientTickEvents.END_CLIENT_TICK.register(client -> ClientErrors.guard(ClientErrors.PARROT_FORM, () -> {
             if (client.world == null) {
                 WINGS.clear();
                 return;
@@ -52,12 +53,14 @@ public final class ParrotForm {
                 }
             }
             WINGS.keySet().retainAll(parrots);
-        });
+        }));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(ParrotSkinBaker::clear));
     }
 
     public static boolean isParrot(PlayerEntity player) {
-        return player != null && ((ParrotHolder) player).curiouscurses$isParrot();
+        return player != null
+                && ((ParrotHolder) player).curiouscurses$isParrot()
+                && !ClientErrors.isTurnedOff(ClientErrors.PARROT_FORM);
     }
 
     public static void render(ParrotEntityModel model, AbstractClientPlayerEntity player, float tickDelta,
@@ -87,6 +90,18 @@ public final class ParrotForm {
         float wingFlap = wings == null ? 0 : wings.flap(tickDelta);
 
         matrices.push();
+        try {
+            renderModel(model, player, tickDelta, matrices, vertexConsumers, light,
+                    pose, bodyYaw, headYaw, headPitch, limbAngle, limbDistance, wingFlap);
+        } finally {
+            matrices.pop();
+        }
+    }
+
+    private static void renderModel(ParrotEntityModel model, AbstractClientPlayerEntity player, float tickDelta,
+                                    MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light,
+                                    ParrotEntityModel.Pose pose, float bodyYaw, float headYaw, float headPitch,
+                                    float limbAngle, float limbDistance, float wingFlap) {
         float scale = player.getScale() / PARROT_SCALE;
         matrices.scale(scale, scale, scale);
         matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180.0F - bodyYaw));
@@ -110,7 +125,6 @@ public final class ParrotForm {
                     LivingEntityRenderer.getOverlay(player, 0.0F)
             );
         }
-        matrices.pop();
     }
 
     private static Identifier texture(AbstractClientPlayerEntity player) {

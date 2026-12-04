@@ -1,5 +1,5 @@
 ---
-description: Shrinks you and shortens your reach.
+description: Shrink down, but your arms get shorter too.
 ---
 
 # ![](../assets/textures/effect/diminution.png){ .mc-icon } Curse of Diminution
@@ -10,7 +10,7 @@ description: Shrinks you and shortens your reach.
   <div class="mc-tooltip">
     Enchanted Book<br>
     <span class="curse">Curse of Diminution II</span><br>
-    <span class="desc">Shrinks you and shortens your reach.</span>
+    <span class="desc">Shrink down, but your arms get shorter too.</span>
   </div>
   <table class="infobox-table">
     <tr><th>Max level</th><td>II</td></tr>

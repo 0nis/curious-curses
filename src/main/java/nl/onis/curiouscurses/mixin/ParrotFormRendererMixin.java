@@ -7,6 +7,7 @@ import net.minecraft.client.render.entity.PlayerEntityRenderer;
 import net.minecraft.client.render.entity.model.EntityModelLayers;
 import net.minecraft.client.render.entity.model.ParrotEntityModel;
 import net.minecraft.client.util.math.MatrixStack;
+import nl.onis.curiouscurses.client.ClientErrors;
 import nl.onis.curiouscurses.client.render.parrot.ParrotForm;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -38,7 +39,11 @@ public abstract class ParrotFormRendererMixin {
         if (!ParrotForm.isParrot(player)) {
             return;
         }
-        ParrotForm.render(curiouscurses$parrotModel, player, tickDelta, matrices, vertexConsumers, light);
+        boolean drawn = ClientErrors.guard(ClientErrors.PARROT_FORM, () ->
+                ParrotForm.render(curiouscurses$parrotModel, player, tickDelta, matrices, vertexConsumers, light));
+        if (!drawn) {
+            return; // Draw the normal player instead.
+        }
 
         EntityRendererInvoker renderer = (EntityRendererInvoker) this;
         if (renderer.curiouscurses$hasLabel(player)) {

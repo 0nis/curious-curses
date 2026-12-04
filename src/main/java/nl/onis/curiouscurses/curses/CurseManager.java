@@ -13,6 +13,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import nl.onis.curiouscurses.network.ActionPayload;
 import nl.onis.curiouscurses.potions.CurseEffect;
+import nl.onis.curiouscurses.utils.ErrorReporter;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -48,6 +49,7 @@ public final class CurseManager {
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             LOADED.clear();
             initialized = false;
+            ErrorReporter.reset();
         });
     }
 
@@ -56,18 +58,17 @@ public final class CurseManager {
             initialize(server);
         }
 
-        for (ServerPlayerEntity player :
-                server.getPlayerManager().getPlayerList()) {
-
+        for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
             for (LoadedBehavior loaded : LOADED) {
+                ErrorReporter.guard(displayName(loaded.behavior()), server, () -> {
+                    int level = loaded.level(player);
 
-                int level = loaded.level(player);
-
-                if (level > 0) {
-                    loaded.behavior().tick(player, level);
-                } else {
-                    loaded.behavior().tickInactive(player);
-                }
+                    if (level > 0) {
+                        loaded.behavior().tick(player, level);
+                    } else {
+                        loaded.behavior().tickInactive(player);
+                    }
+                });
             }
         }
     }
@@ -82,12 +83,27 @@ public final class CurseManager {
                 continue;
             }
 
-            loaded.behavior().onClientAction(
-                    player,
-                    level,
-                    payload.action()
+            ErrorReporter.guard(displayName(loaded.behavior()), player.server, () ->
+                    loaded.behavior().onClientAction(
+                            player,
+                            level,
+                            payload.action()
+                    )
             );
         }
+    }
+
+    private static String displayName(CurseBehavior behavior) {
+        String[] words = behavior.getId().getPath().split("_");
+        StringBuilder name = new StringBuilder();
+        for (String word : words) {
+            if (!name.isEmpty()) {
+                name.append(' ');
+            }
+            boolean small = name.length() > 0 && (word.equals("of") || word.equals("the"));
+            name.append(small ? word : Character.toUpperCase(word.charAt(0)) + word.substring(1));
+        }
+        return name.toString();
     }
 
     private static void initialize(MinecraftServer server) {
