@@ -1,0 +1,6 @@
+{
+  "values": [
+    { "id": "#curiouscurses:exclusive_set/size", "required": false },
+    { "id": "curiouscurses:curse_of_the_deep", "required": false }
+  ]
+}

@@ -17,7 +17,7 @@ description: Become a parrot. Jump to flap!
     <tr><th>Goes on</th><td>Any armor piece</td></tr>
     <tr><th>Found in</th><td>Structure loot chests, fishing treasure</td></tr>
     <tr><th>Potion</th><td><img class="mc-item" src="../../assets/textures/potion/potion_avian.png" alt=""> <a href="#potion">Potion of the Avian</a></td></tr>
-    <tr><th>Can't combine with</th><td><a href="../giantism/">Curse of Giantism</a><br><a href="../diminution/">Curse of Diminution</a></td></tr>
+    <tr><th>Can't combine with</th><td><a href="../giantism/">Curse of Giantism</a><br><a href="../diminution/">Curse of Diminution</a><br><a href="../deep/">Curse of the Deep</a></td></tr>
     <tr><th>ID</th><td><code>curiouscurses:curse_of_the_avian</code></td></tr>
   </table>
 </div>

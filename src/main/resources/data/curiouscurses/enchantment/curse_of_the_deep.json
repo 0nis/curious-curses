@@ -7,6 +7,7 @@
     "translate": "enchantment.curiouscurses.curse_of_the_deep"
   },
   "supported_items": "#minecraft:enchantable/armor",
+  "exclusive_set": "#curiouscurses:exclusive_set/deep",
   "weight": 1,
   "max_level": 1,
   "min_cost": {

@@ -17,7 +17,7 @@ description: Swim like a mermaid, but dry out on land.
     <tr><th>Goes on</th><td>Any armor piece</td></tr>
     <tr><th>Found in</th><td>Structure loot chests, fishing treasure</td></tr>
     <tr><th>Potion</th><td><img class="mc-item" src="../../assets/textures/potion/potion_deep.png" alt=""> <a href="#potion">Potion of the Deep</a></td></tr>
-    <tr><th>Can't combine with</th><td>None</td></tr>
+    <tr><th>Can't combine with</th><td><a href="../avian/">Curse of the Avian</a></td></tr>
     <tr><th>ID</th><td><code>curiouscurses:curse_of_the_deep</code></td></tr>
   </table>
 </div>
