@@ -18,8 +18,7 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.LightType;
 import net.minecraft.world.World;
-import nl.onis.curiouscurses.config.ModConfig;
-import nl.onis.curiouscurses.curses.impl.CurseOfThePet;
+import nl.onis.curiouscurses.curses.Curses;
 import org.joml.Matrix4f;
 
 public final class PetLeashClient {
@@ -34,7 +33,7 @@ public final class PetLeashClient {
         ClientTickEvents.END_WORLD_TICK.register(world -> ClientErrors.guard(ClientErrors.PET_LEASH, () -> {
             for (PlayerEntity player : world.getPlayers()) {
                 ((Leashable) player).getLeashHolder();
-                CurseOfThePet.tickLeash(player);
+                Curses.PET.tickLeash(player);
             }
         }));
         WorldRenderEvents.AFTER_ENTITIES.register(context ->
@@ -48,7 +47,7 @@ public final class PetLeashClient {
         if (player == null
                 || consumers == null
                 || !client.options.getPerspective().isFirstPerson()
-                || !ModConfig.get().curseOfThePet.firstPersonLeash) {
+                || !Curses.PET.settings().firstPersonLeash) {
             return;
         }
         Entity holder = ((Leashable) player).getLeashHolder();

@@ -1,24 +1,21 @@
-package nl.onis.curiouscurses.curses.impl;
+package nl.onis.curiouscurses.curses;
 
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.network.packet.s2c.play.EntityPassengersSetS2CPacket;
-import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
-import net.minecraft.util.Identifier;
-import nl.onis.curiouscurses.config.ModConfig;
-import nl.onis.curiouscurses.curses.CurseBehavior;
-import nl.onis.curiouscurses.curses.CurseRegistry;
+import nl.onis.curiouscurses.core.Curse;
+import com.google.gson.annotations.SerializedName;
+import nl.onis.curiouscurses.core.CurseSettings;
+import nl.onis.curiouscurses.config.Comment;
+import nl.onis.curiouscurses.core.PotionInfo;
 import nl.onis.curiouscurses.mixin.LivingEntityAccessor;
 import nl.onis.curiouscurses.network.MountInputPayload;
-import nl.onis.curiouscurses.potions.CursePotionRegistry;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -26,20 +23,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-public class CurseOfTheMount implements CurseBehavior {
+public class CurseOfTheMount extends Curse<CurseOfTheMount.Settings> {
 
     private final Map<UUID, List<UUID>> knownRiders = new HashMap<>();
 
-    public static boolean hasCurse(LivingEntity entity) {
-        if (entity.hasStatusEffect(CursePotionRegistry.MOUNT.effect())) {
-            return true;
-        }
-        return entity.getWorld()
-                .getRegistryManager()
-                .get(RegistryKeys.ENCHANTMENT)
-                .getEntry(CurseRegistry.CURSE_OF_THE_MOUNT)
-                .map(entry -> EnchantmentHelper.getEquipmentLevel(entry, entity) > 0)
-                .orElse(false);
+    public CurseOfTheMount() {
+        super("curse_of_the_mount", Settings::new, PotionInfo.of("mount", 0x8B5A2B));
     }
 
     @Override
@@ -61,7 +50,7 @@ public class CurseOfTheMount implements CurseBehavior {
         });
     }
 
-    private static boolean canClimbOn(PlayerEntity rider, PlayerEntity mount) {
+    private boolean canClimbOn(PlayerEntity rider, PlayerEntity mount) {
         return rider != mount
                 && rider.getMainHandStack().isEmpty()
                 && !rider.isSneaking()
@@ -70,19 +59,19 @@ public class CurseOfTheMount implements CurseBehavior {
                 && !mount.isSpectator()
                 && !mount.hasPassengers()
                 && !mount.hasVehicle()
-                && hasCurse(mount);
+                && has(mount);
     }
 
     @Override
     public void tick(ServerPlayerEntity mount, int level) {
-        ModConfig.Mount config = ModConfig.get().curseOfTheMount;
+        Settings config = settings();
         trackRiders(mount);
 
         if (!mount.hasPassengers()) {
             return;
         }
 
-        if (config.throwOffWith == ModConfig.ThrowOffMode.SNEAK && mount.isSneaking()) {
+        if (config.throwOffWith == ThrowOffMode.SNEAK && mount.isSneaking()) {
             throwOff(mount, config.throwOffStrength);
             return;
         }
@@ -104,7 +93,7 @@ public class CurseOfTheMount implements CurseBehavior {
         if (!mount.hasPassengers()) {
             return;
         }
-        ModConfig.Mount config = ModConfig.get().curseOfTheMount;
+        Settings config = settings();
         boolean throwOff = switch (config.throwOffWith) {
             case JUMP -> action.equals("jump");
             case PUNCH -> action.equals("punch");
@@ -122,11 +111,6 @@ public class CurseOfTheMount implements CurseBehavior {
             throwOff(player, 0);
             trackRiders(player);
         }
-    }
-
-    @Override
-    public Identifier getId() {
-        return Identifier.of("curiouscurses", "curse_of_the_mount");
     }
 
     private void throwOff(ServerPlayerEntity mount, double strength) {
@@ -162,4 +146,27 @@ public class CurseOfTheMount implements CurseBehavior {
         mount.networkHandler.sendPacket(new EntityPassengersSetS2CPacket(mount));
     }
 
+    public static final class Settings extends CurseSettings {
+        public Settings() {
+            super("minecraft:awkward + minecraft:hay_block");
+        }
+
+        @Comment("Whether your rider steers you with their movement keys. If false, they just sit on you.")
+        public boolean riderCanSteer = true;
+        @Comment("Whether you can still move yourself while your rider steers. Your keys and theirs are added together,\n"
+                + "so you can fight over where to go. If false, only the rider decides.")
+        public boolean mountCanMove = false;
+        @Comment("What you press to throw your rider off: \"sneak\", \"jump\", \"punch\" (attack), or \"none\".\n"
+                + "Riders can always get off by sneaking themselves.")
+        public ThrowOffMode throwOffWith = ThrowOffMode.SNEAK;
+        @Comment("How high a thrown-off rider is launched. 0 = they just drop off.")
+        public double throwOffStrength = 0.5;
+    }
+
+    public enum ThrowOffMode {
+        @SerializedName("sneak") SNEAK,
+        @SerializedName("jump") JUMP,
+        @SerializedName("punch") PUNCH,
+        @SerializedName("none") NONE
+    }
 }

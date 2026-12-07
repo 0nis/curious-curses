@@ -4,9 +4,8 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.player.PlayerEntity;
-import nl.onis.curiouscurses.config.ModConfig;
-import nl.onis.curiouscurses.curses.impl.CurseOfTheDeep;
-import nl.onis.curiouscurses.potions.CurseEffect;
+import nl.onis.curiouscurses.curses.Curses;
+import nl.onis.curiouscurses.core.CurseEffect;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -34,12 +33,12 @@ public abstract class LivingEntityMixin {
         if (player.getWorld().isClient() && !player.isMainPlayer()) {
             return;
         }
-        if (!CurseOfTheDeep.hasCurse(player)) {
+        if (!Curses.DEEP.has(player)) {
             return;
         }
 
         int before = curiouscurses$airBefore;
-        if (CurseOfTheDeep.isDryingOut(player)) {
+        if (Curses.DEEP.isDryingOut(player)) {
             player.setAir(Math.max(before - 1, 0));
         } else {
             player.setAir(Math.min(before + 4, player.getMaxAir()));
@@ -63,9 +62,9 @@ public abstract class LivingEntityMixin {
         }
         if (source.getAttacker() instanceof PlayerEntity attacker
                 && attacker.isTouchingWater()
-                && CurseOfTheDeep.isTridentAttack(source)
-                && CurseOfTheDeep.hasCurse(attacker)) {
-            return amount * (float) ModConfig.get().curseOfTheDeep.tridentDamageMultiplier;
+                && Curses.DEEP.isTridentAttack(source)
+                && Curses.DEEP.has(attacker)) {
+            return amount * (float) Curses.DEEP.settings().tridentDamageMultiplier;
         }
         return amount;
     }

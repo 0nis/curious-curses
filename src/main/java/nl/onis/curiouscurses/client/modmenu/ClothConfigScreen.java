@@ -51,24 +51,20 @@ public final class ClothConfigScreen {
 
         try {
             for (Field field : ConfigFields.of(ModConfig.class)) {
-                if (ConfigFields.isHidden(field)) {
+                if (shown(field, clientSideOnly)) {
+                    addOption(category(builder, entries, "General", clientSideOnly), entries, field, config, defaults);
+                }
+            }
+            for (ModConfig.Section section : config.sections()) {
+                List<Field> options = ConfigFields.of(section.value().getClass()).stream()
+                        .filter(option -> shown(option, clientSideOnly))
+                        .toList();
+                if (options.isEmpty()) {
                     continue;
                 }
-                if (ConfigFields.isSection(field)) {
-                    List<Field> options = ConfigFields.of(field.getType()).stream()
-                            .filter(option -> shown(option, clientSideOnly))
-                            .toList();
-                    if (options.isEmpty()) {
-                        continue;
-                    }
-                    ConfigCategory category = category(builder, entries, ConfigFields.title(field.getName()), clientSideOnly);
-                    Object section = field.get(config);
-                    Object sectionDefaults = field.get(defaults);
-                    for (Field option : options) {
-                        addOption(category, entries, option, section, sectionDefaults);
-                    }
-                } else if (shown(field, clientSideOnly)) {
-                    addOption(category(builder, entries, "General", clientSideOnly), entries, field, config, defaults);
+                ConfigCategory category = category(builder, entries, ConfigFields.title(section.name()), clientSideOnly);
+                for (Field option : options) {
+                    addOption(category, entries, option, section.value(), section.defaults());
                 }
             }
         } catch (IllegalAccessException e) {
@@ -162,14 +158,12 @@ public final class ClothConfigScreen {
         category.addEntry(entry);
     }
 
-    /** Whether the option is a List<Double>, like the per-level values of an attribute. */
     private static boolean isDoubleList(Field field) {
         return field.getType() == List.class
                 && field.getGenericType() instanceof ParameterizedType generic
                 && generic.getActualTypeArguments()[0] == Double.class;
     }
 
-    /** Whether the option is a List<String>, like a potion's brewing recipes. */
     private static boolean isStringList(Field field) {
         return field.getType() == List.class
                 && field.getGenericType() instanceof ParameterizedType generic

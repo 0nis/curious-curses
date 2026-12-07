@@ -7,7 +7,7 @@ import net.minecraft.network.packet.Packet;
 import net.minecraft.server.network.ServerPlayerConfigurationTask;
 import net.minecraft.text.Text;
 import nl.onis.curiouscurses.CuriousCursesMod;
-import nl.onis.curiouscurses.potions.BrewingSettings;
+import nl.onis.curiouscurses.core.BrewingSettings;
 
 import java.util.function.Consumer;
 

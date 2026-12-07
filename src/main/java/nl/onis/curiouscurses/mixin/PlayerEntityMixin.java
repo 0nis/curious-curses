@@ -11,9 +11,8 @@ import net.minecraft.entity.player.PlayerEntity;
 import nl.onis.curiouscurses.holders.ParrotHolder;
 import nl.onis.curiouscurses.holders.PetHolder;
 import nl.onis.curiouscurses.holders.TailHolder;
-import nl.onis.curiouscurses.curses.impl.CurseOfTheDeep;
+import nl.onis.curiouscurses.curses.Curses;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import nl.onis.curiouscurses.curses.impl.CurseOfThePet;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -76,14 +75,14 @@ public abstract class PlayerEntityMixin implements TailHolder, Leashable, PetHol
         if (player.getWorld().isClient()) {
             return player.getDataTracker().get(CURIOUSCURSES_CAN_BE_LEASHED);
         }
-        return CurseOfThePet.hasCurse(player);
+        return Curses.PET.has(player);
     }
 
     @Override
     public void applyLeashElasticity(Entity leashHolder, float distance) {
         PlayerEntity player = (PlayerEntity) (Object) this;
         if (player.getWorld().isClient() && player.isMainPlayer()) {
-            CurseOfThePet.pull(player, leashHolder, distance);
+            Curses.PET.pull(player, leashHolder, distance);
         }
     }
 
@@ -113,7 +112,7 @@ public abstract class PlayerEntityMixin implements TailHolder, Leashable, PetHol
             return;
         }
 
-        if (CurseOfTheDeep.shouldCrawl(player)) {
+        if (Curses.DEEP.shouldCrawl(player)) {
             player.setPose(EntityPose.SWIMMING);
             ci.cancel();
         }
@@ -128,7 +127,7 @@ public abstract class PlayerEntityMixin implements TailHolder, Leashable, PetHol
     )
     private double curiouscurses$noSubmergedPenalty(double original) {
         PlayerEntity player = (PlayerEntity) (Object) this;
-        if (CurseOfTheDeep.hasCurse(player)) {
+        if (Curses.DEEP.has(player)) {
             return Math.max(1.0, original);
         }
         return original;
@@ -143,7 +142,7 @@ public abstract class PlayerEntityMixin implements TailHolder, Leashable, PetHol
 
         if (player.isTouchingWater()
                 && !player.isOnGround()
-                && CurseOfTheDeep.hasCurse(player)) {
+                && Curses.DEEP.has(player)) {
             cir.setReturnValue(cir.getReturnValueF() * 5.0F);
         }
     }

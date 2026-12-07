@@ -3,7 +3,7 @@ package nl.onis.curiouscurses.network;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.network.ServerPlayerEntity;
-import nl.onis.curiouscurses.curses.CurseManager;
+import nl.onis.curiouscurses.core.CurseManager;
 
 public class ModPackets {
     public static void registerServer() {

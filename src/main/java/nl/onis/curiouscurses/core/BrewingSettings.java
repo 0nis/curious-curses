@@ -1,10 +1,10 @@
-package nl.onis.curiouscurses.potions;
+package nl.onis.curiouscurses.core;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 import com.google.gson.reflect.TypeToken;
 import nl.onis.curiouscurses.CuriousCursesMod;
-import nl.onis.curiouscurses.config.ModConfig;
+import nl.onis.curiouscurses.curses.Curses;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.LinkedHashMap;
@@ -27,19 +27,21 @@ public final class BrewingSettings {
         if (server != null && server.containsKey(curseId)) {
             return server.get(curseId);
         }
-        ModConfig config = ModConfig.get();
-        return new PotionSettings(config.isPotionEnabled(curseId), config.potionRecipes(curseId));
+        Curse<?> curse = Curses.byId(curseId);
+        return curse == null ? new PotionSettings(true, List.of()) : ownSettings(curse);
     }
 
     /** This game's own settings, as text to send to players. */
     public static String toJson() {
         Map<String, PotionSettings> settings = new LinkedHashMap<>();
-        ModConfig config = ModConfig.get();
-        for (CursePotion potion : CursePotionRegistry.all()) {
-            String curseId = potion.curseId();
-            settings.put(curseId, new PotionSettings(config.isPotionEnabled(curseId), config.potionRecipes(curseId)));
+        for (Curse<?> curse : Curses.ALL) {
+            settings.put(curse.id(), ownSettings(curse));
         }
         return GSON.toJson(settings);
+    }
+
+    private static PotionSettings ownSettings(Curse<?> curse) {
+        return new PotionSettings(curse.settings().potion, curse.settings().recipes);
     }
 
     /** Use the server's settings, as sent by {@link #toJson()}. */
