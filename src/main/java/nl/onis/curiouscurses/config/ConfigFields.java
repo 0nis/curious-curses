@@ -1,5 +1,8 @@
 package nl.onis.curiouscurses.config;
 
+import com.google.gson.annotations.SerializedName;
+import nl.onis.curiouscurses.CuriousCursesMod;
+
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
@@ -10,9 +13,16 @@ public final class ConfigFields {
 
     private ConfigFields() {}
 
-    /** The options of a config class, in the order they're written (the same fields Gson saves). */
+    /**
+     * The options of a config class, in the order they're written (the same fields Gson saves).
+     * Options from a parent class (like CurseSettings) come first.
+     */
     public static List<Field> of(Class<?> type) {
         List<Field> fields = new ArrayList<>();
+        Class<?> parent = type.getSuperclass();
+        if (parent != null && parent != Object.class) {
+            fields.addAll(of(parent));
+        }
         for (Field field : type.getDeclaredFields()) {
             int modifiers = field.getModifiers();
             if (Modifier.isStatic(modifiers) || Modifier.isTransient(modifiers)) {
@@ -22,12 +32,6 @@ public final class ConfigFields {
             fields.add(field);
         }
         return fields;
-    }
-
-    /** Whether this option is a whole section (like curseOfTheAvian) rather than a single value. */
-    public static boolean isSection(Field field) {
-        Class<?> type = field.getType();
-        return type.getEnclosingClass() == ModConfig.class && !type.isEnum();
     }
 
     /** The option's comment, or an empty string if it has none. */
@@ -43,6 +47,15 @@ public final class ConfigFields {
     /** Whether the option only changes what this player sees (see {@link ClientSide}). */
     public static boolean isClientSide(Field field) {
         return field.isAnnotationPresent(ClientSide.class);
+    }
+
+    /** Turns an id into a config name: "curse_of_the_avian" becomes "curseOfTheAvian". */
+    public static String camelCase(String id) {
+        StringBuilder name = new StringBuilder();
+        for (String word : id.split("_")) {
+            name.append(name.isEmpty() ? word : Character.toUpperCase(word.charAt(0)) + word.substring(1));
+        }
+        return name.toString();
     }
 
     /** Turns an option name into a label: "flapCooldownTicks" becomes "Flap cooldown ticks". */
@@ -67,22 +80,42 @@ public final class ConfigFields {
     }
 
     /**
-     * Copies the default for every option that's null in {@code target}, also
-     * inside sections. Gson leaves an option null when the file says "null".
+     * Copies the default for every option that's null in {@code target}.
+     *
+     * @param path Put in front of option names in the warning, like "curseOfTheAvian."
      */
-    public static void fillNulls(Object target, Object defaults) {
+    public static void fillNulls(Object target, Object defaults, String path) {
         try {
             for (Field field : of(target.getClass())) {
-                Object value = field.get(target);
                 Object fallback = field.get(defaults);
-                if (value == null) {
+                if (field.get(target) == null) {
+                    if (fallback instanceof Enum<?> choice) {
+                        CuriousCursesMod.LOGGER.warn("Unknown {} in config, using \"{}\" (valid: {})",
+                                path + field.getName(), choiceName(choice), validChoices(choice.getDeclaringClass()));
+                    }
                     field.set(target, fallback);
-                } else if (isSection(field) && fallback != null) {
-                    fillNulls(value, fallback);
                 }
             }
         } catch (IllegalAccessException e) {
             throw new IllegalStateException("Couldn't fill in config defaults", e);
         }
+    }
+
+    /** How a choice is written in the config: its @SerializedName, like "perch". */
+    private static String choiceName(Enum<?> choice) {
+        try {
+            SerializedName name = choice.getDeclaringClass().getField(choice.name()).getAnnotation(SerializedName.class);
+            return name != null ? name.value() : choice.name().toLowerCase(Locale.ROOT);
+        } catch (NoSuchFieldException e) {
+            return choice.name().toLowerCase(Locale.ROOT);
+        }
+    }
+
+    private static String validChoices(Class<? extends Enum<?>> type) {
+        StringBuilder valid = new StringBuilder();
+        for (Enum<?> choice : type.getEnumConstants()) {
+            valid.append(valid.isEmpty() ? "" : ", ").append('"').append(choiceName(choice)).append('"');
+        }
+        return valid.toString();
     }
 }

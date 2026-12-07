@@ -1,40 +1,30 @@
-package nl.onis.curiouscurses.curses.impl;
+package nl.onis.curiouscurses.curses;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.Leashable;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.network.packet.s2c.play.EntityAttachS2CPacket;
-import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
-import nl.onis.curiouscurses.curses.CurseBehavior;
-import nl.onis.curiouscurses.curses.CurseRegistry;
+import nl.onis.curiouscurses.core.Curse;
+import nl.onis.curiouscurses.core.CurseSettings;
+import nl.onis.curiouscurses.config.Comment;
+import nl.onis.curiouscurses.config.ClientSide;
+import nl.onis.curiouscurses.core.PotionInfo;
 import nl.onis.curiouscurses.holders.PetHolder;
-import nl.onis.curiouscurses.potions.CursePotionRegistry;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-public class CurseOfThePet implements CurseBehavior {
+public class CurseOfThePet extends Curse<CurseOfThePet.Settings> {
 
     private final Map<UUID, Integer> knownHolders = new HashMap<>();
 
-    public static boolean hasCurse(LivingEntity entity) {
-        if (entity.hasStatusEffect(CursePotionRegistry.PET.effect())) {
-            return true;
-        }
-        return entity.getWorld()
-                .getRegistryManager()
-                .get(RegistryKeys.ENCHANTMENT)
-                .getEntry(CurseRegistry.CURSE_OF_THE_PET)
-                .map(entry -> EnchantmentHelper.getEquipmentLevel(entry, entity) > 0)
-                .orElse(false);
+    public CurseOfThePet() {
+        super("curse_of_the_pet", Settings::new, PotionInfo.of("pet", 0xC9A36B));
     }
 
     @Override
@@ -61,12 +51,7 @@ public class CurseOfThePet implements CurseBehavior {
         }
     }
 
-    @Override
-    public Identifier getId() {
-        return Identifier.of("curiouscurses", "curse_of_the_pet");
-    }
-
-    public static void tickLeash(PlayerEntity player) {
+    public void tickLeash(PlayerEntity player) {
         if (((Leashable) player).getLeashData() != null) {
             tickLeashable((Entity & Leashable) player);
         }
@@ -77,7 +62,7 @@ public class CurseOfThePet implements CurseBehavior {
     private static final double MAX_PULL = 0.2;
     private static final double AIR_FACTOR = 0.3;
 
-    public static void pull(PlayerEntity pet, Entity holder, float distance) {
+    public void pull(PlayerEntity pet, Entity holder, float distance) {
         double stretch = distance - SLACK;
         if (stretch <= 0) {
             return;
@@ -119,4 +104,14 @@ public class CurseOfThePet implements CurseBehavior {
         }
     }
 
+    public static final class Settings extends CurseSettings {
+        public Settings() {
+            super("minecraft:awkward + minecraft:lead");
+        }
+
+        @ClientSide
+        @Comment("Whether you see your own leash in first person, coming up from below your view."
+                + CLIENT_SIDE_COMMENT)
+        public boolean firstPersonLeash = true;
+    }
 }

@@ -1,4 +1,4 @@
-package nl.onis.curiouscurses.curses;
+package nl.onis.curiouscurses.core;
 
 import net.minecraft.entity.attribute.EntityAttribute;
 import net.minecraft.entity.attribute.EntityAttributeModifier.Operation;
@@ -6,10 +6,9 @@ import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Identifier;
 import nl.onis.curiouscurses.CuriousCursesMod;
-import nl.onis.curiouscurses.config.ModConfig;
 
 import java.util.List;
-import java.util.function.Function;
+import java.util.function.Supplier;
 
 /**
  * One attribute a curse changes, like "scale" for Curse of Giantism.
@@ -17,13 +16,13 @@ import java.util.function.Function;
  * @param key Short name, used in the modifier ids: "scale" becomes "curse_of_giantism_scale" (enchantment) and "giantism_scale" (potion)
  * @param attribute The attribute to change
  * @param operation How the value is applied (added, or multiplied)
- * @param values Reads this attribute's values from the config
+ * @param values Reads this attribute's values from the curse's settings, like {@code () -> settings().scale}
  */
 public record CurseAttribute(
         String key,
         RegistryEntry<EntityAttribute> attribute,
         Operation operation,
-        Function<ModConfig, List<Double>> values
+        Supplier<List<Double>> values
 ) {
 
     /**
@@ -31,9 +30,9 @@ public record CurseAttribute(
      * size, block reach and entity reach.
      */
     public static List<CurseAttribute> sizeAndReach(
-            Function<ModConfig, List<Double>> scale,
-            Function<ModConfig, List<Double>> blockReach,
-            Function<ModConfig, List<Double>> entityReach
+            Supplier<List<Double>> scale,
+            Supplier<List<Double>> blockReach,
+            Supplier<List<Double>> entityReach
     ) {
         return List.of(
                 new CurseAttribute("scale", EntityAttributes.GENERIC_SCALE, Operation.ADD_MULTIPLIED_TOTAL, scale),
@@ -44,7 +43,7 @@ public record CurseAttribute(
 
     /** The value for this level (1 = level I). 0 for level 0 or when the config has no values. */
     public double value(int level) {
-        List<Double> list = values.apply(ModConfig.get());
+        List<Double> list = values.get();
         if (level < 1 || list == null || list.isEmpty()) {
             return 0;
         }

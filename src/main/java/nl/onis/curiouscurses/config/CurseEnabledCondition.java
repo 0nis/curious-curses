@@ -1,5 +1,7 @@
 package nl.onis.curiouscurses.config;
 
+import nl.onis.curiouscurses.core.Curse;
+import nl.onis.curiouscurses.curses.Curses;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -24,7 +26,6 @@ public record CurseEnabledCondition(String curseId) implements ResourceCondition
             CODEC
     );
 
-    /** Called once from the mod initializer. */
     public static void register() {
         ResourceConditions.register(TYPE);
     }
@@ -36,6 +37,7 @@ public record CurseEnabledCondition(String curseId) implements ResourceCondition
 
     @Override
     public boolean test(RegistryWrapper.@Nullable WrapperLookup registryLookup) {
-        return ModConfig.get().isEnchantmentEnabled(curseId);
+        Curse<?> curse = Curses.byId(curseId);
+        return curse == null || curse.settings().enchantment;
     }
 }

@@ -1,5 +1,6 @@
 package nl.onis.curiouscurses.client.render.parrot;
 
+import nl.onis.curiouscurses.curses.Curses;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
@@ -15,7 +16,6 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RotationAxis;
 import nl.onis.curiouscurses.client.ClientErrors;
-import nl.onis.curiouscurses.config.ModConfig;
 import nl.onis.curiouscurses.holders.ParrotHolder;
 import nl.onis.curiouscurses.mixin.ParrotEntityModelInvoker;
 
@@ -40,7 +40,7 @@ public final class ParrotForm {
                 WINGS.clear();
                 return;
             }
-            boolean useSkin = ModConfig.get().curseOfTheAvian.parrotSkin;
+            boolean useSkin = Curses.AVIAN.settings().parrotSkin;
             Set<UUID> parrots = new HashSet<>();
             for (AbstractClientPlayerEntity player : client.world.getPlayers()) {
                 if (!isParrot(player)) {
@@ -128,7 +128,7 @@ public final class ParrotForm {
     }
 
     private static Identifier texture(AbstractClientPlayerEntity player) {
-        if (ModConfig.get().curseOfTheAvian.parrotSkin) {
+        if (Curses.AVIAN.settings().parrotSkin) {
             Identifier fromSkin = ParrotSkinBaker.get(player);
             if (fromSkin != null) {
                 return fromSkin;

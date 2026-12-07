@@ -1,5 +1,7 @@
 package nl.onis.curiouscurses.client.render.parrot;
 
+import nl.onis.curiouscurses.curses.CurseOfTheAvian;
+import nl.onis.curiouscurses.curses.Curses;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.MinecraftClient;
@@ -11,7 +13,6 @@ import net.minecraft.client.texture.TextureManager;
 import net.minecraft.client.util.SkinTextures;
 import net.minecraft.util.Identifier;
 import nl.onis.curiouscurses.CuriousCursesMod;
-import nl.onis.curiouscurses.config.ModConfig;
 import org.lwjgl.opengl.GL11;
 
 import java.util.HashMap;
@@ -46,7 +47,7 @@ public final class ParrotSkinBaker {
     private static final Map<Key, Identifier> BAKED = new HashMap<>();
     private static final Map<Key, Long> RETRY_AT = new HashMap<>();
 
-    private record Key(Identifier skin, ModConfig.ParrotFace face) {}
+    private record Key(Identifier skin, CurseOfTheAvian.ParrotFace face) {}
 
     private ParrotSkinBaker() {}
 
@@ -56,7 +57,7 @@ public final class ParrotSkinBaker {
     }
 
     private static Key key(SkinTextures skin) {
-        return new Key(skin.texture(), ModConfig.get().curseOfTheAvian.parrotFace);
+        return new Key(skin.texture(), Curses.AVIAN.settings().parrotFace);
     }
 
     /** Makes the parrot texture for this player's skin, if it doesn't exist yet. Call on the render thread. */
@@ -137,7 +138,7 @@ public final class ParrotSkinBaker {
         return true;
     }
 
-    private static NativeImage bake(NativeImage skin, boolean slim, ModConfig.ParrotFace face) {
+    private static NativeImage bake(NativeImage skin, boolean slim, CurseOfTheAvian.ParrotFace face) {
         int scale = skin.getWidth() / 64;
         flattenOverlays(skin, scale);
 
@@ -167,7 +168,7 @@ public final class ParrotSkinBaker {
         paint.all(Box.of(2, 18, 0, 5, 4), backOfHead);     // feather on the head: the back of your hair
         paint.all(Box.of(14, 18, 1, 2, 1), shoes);         // legs: your shoes
 
-        if (face == ModConfig.ParrotFace.SKIN) {
+        if (face == CurseOfTheAvian.ParrotFace.SKIN) {
             paint.box(parrotHead, skinHead);               // head: your face, stretched
             paint.all(beakTop, mouth);                     // beak: your mouth
             paint.all(beakBottom, mouth);

@@ -1,19 +1,14 @@
-package nl.onis.curiouscurses.curses;
+package nl.onis.curiouscurses.core;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
-import net.minecraft.enchantment.Enchantment;
-import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.world.ServerWorld;
+import nl.onis.curiouscurses.curses.Curses;
 import nl.onis.curiouscurses.utils.AttributeHelper;
 
 import java.util.List;
-import java.util.Map;
 
 public final class CurseAttributeManager {
 
@@ -34,26 +29,19 @@ public final class CurseAttributeManager {
         if (entity.getWorld().isClient()) {
             return;
         }
-        Registry<Enchantment> registry = entity.getWorld().getRegistryManager().get(RegistryKeys.ENCHANTMENT);
-
-        for (Map.Entry<RegistryKey<Enchantment>, CurseBehavior> entry : CurseRegistry.behaviors().entrySet()) {
-            List<CurseAttribute> attributes = entry.getValue().attributes();
+        for (Curse<?> curse : Curses.ALL) {
+            List<CurseAttribute> attributes = curse.attributes();
             if (attributes.isEmpty()) {
                 continue;
             }
-
-            // 0 if the enchantment is turned off in the config (it doesn't exist then).
-            int level = registry.getEntry(entry.getKey())
-                    .map(enchantment -> EnchantmentHelper.getEquipmentLevel(enchantment, entity))
-                    .orElse(0);
-            String curseId = entry.getKey().getValue().getPath();
-
+            // Only armor here: potions handle their own attributes (see CurseEffect).
+            int level = curse.enchantmentLevel(entity);
             for (CurseAttribute attribute : attributes) {
                 if (level > 0) {
-                    AttributeHelper.set(entity, attribute.attribute(), attribute.id(curseId),
+                    AttributeHelper.set(entity, attribute.attribute(), attribute.id(curse.id()),
                             attribute.value(level), attribute.operation());
                 } else {
-                    AttributeHelper.remove(entity, attribute.attribute(), attribute.id(curseId));
+                    AttributeHelper.remove(entity, attribute.attribute(), attribute.id(curse.id()));
                 }
             }
         }

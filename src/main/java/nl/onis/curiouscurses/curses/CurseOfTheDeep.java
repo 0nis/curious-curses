@@ -1,6 +1,5 @@
-package nl.onis.curiouscurses.curses.impl;
+package nl.onis.curiouscurses.curses;
 
-import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.attribute.EntityAttributeInstance;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributes;
@@ -12,43 +11,33 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.TridentEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import nl.onis.curiouscurses.CuriousCursesMod;
-import nl.onis.curiouscurses.curses.CurseRegistry;
 import nl.onis.curiouscurses.config.ModConfig;
-import nl.onis.curiouscurses.curses.CurseBehavior;
+import nl.onis.curiouscurses.core.Curse;
+import nl.onis.curiouscurses.core.CurseSettings;
+import nl.onis.curiouscurses.config.Comment;
+import nl.onis.curiouscurses.config.ClientSide;
+import nl.onis.curiouscurses.core.PotionInfo;
 import nl.onis.curiouscurses.holders.TailHolder;
-import nl.onis.curiouscurses.potions.CursePotionRegistry;
 import nl.onis.curiouscurses.utils.NightVisionHelper;
 
 import java.util.Objects;
 
-public class CurseOfTheDeep implements CurseBehavior {
+public class CurseOfTheDeep extends Curse<CurseOfTheDeep.Settings> {
 
     private static final Identifier LUCK_MODIFIER_ID =
             Identifier.of("curiouscurses", "curse_of_the_deep_luck");
 
     private static final String NIGHT_VISION_SOURCE = "curse_of_the_deep";
 
-    // Shared
-
-    public static boolean hasCurse(PlayerEntity player) {
-        if (player.hasStatusEffect(CursePotionRegistry.DEEP.effect())) {
-            return true;
-        }
-        return player.getWorld()
-                .getRegistryManager()
-                .get(RegistryKeys.ENCHANTMENT)
-                .getEntry(CurseRegistry.CURSE_OF_THE_DEEP)
-                .map(entry -> EnchantmentHelper.getEquipmentLevel(entry, player) > 0)
-                .orElse(false);
+    public CurseOfTheDeep() {
+        super("curse_of_the_deep", Settings::new, PotionInfo.of("deep", 0x1F8A8A));
     }
 
-    /** Forced to crawl: out of water and not doing something that needs another pose. */
-    public static boolean shouldCrawl(PlayerEntity player) {
+    public boolean shouldCrawl(PlayerEntity player) {
         if (player.isTouchingWater()
                 || player.isSpectator()
                 || player.hasVehicle()
@@ -58,40 +47,36 @@ public class CurseOfTheDeep implements CurseBehavior {
                 || player.getAbilities().flying) {
             return false;
         }
-        return hasCurse(player);
+        return has(player);
     }
 
-    /** Forced to swim (horizontal, like sprint-swimming) while in water. */
-    public static boolean shouldForceSwim(PlayerEntity player) {
+    public boolean shouldForceSwim(PlayerEntity player) {
         if (player.hasVehicle() || player.getAbilities().flying || player.isSpectator()) {
             return false;
         }
         boolean inWater = player.isSwimming()
                 ? player.isTouchingWater()
                 : player.isSubmergedInWater();
-        return inWater && hasCurse(player);
+        return inWater && has(player);
     }
 
-    /** No gravity while in water, so you don't sink when idle. */
-    public static boolean shouldFloat(PlayerEntity player) {
+    public boolean shouldFloat(PlayerEntity player) {
         return player.isTouchingWater()
                 && !player.hasVehicle()
-                && hasCurse(player);
+                && has(player);
     }
 
-    /** Drying out: out of water and rain, and not near an active conduit */
-    public static boolean isDryingOut(PlayerEntity player) {
+    public boolean isDryingOut(PlayerEntity player) {
         if (player.isTouchingWaterOrRain()
                 || player.hasStatusEffect(StatusEffects.CONDUIT_POWER)
                 || player.getAbilities().invulnerable
                 || player.isSpectator()) {
             return false;
         }
-        return hasCurse(player);
+        return has(player);
     }
 
-    /** Whether this damage is a trident hit (thrown or melee). */
-    public static boolean isTridentAttack(DamageSource source) {
+    public boolean isTridentAttack(DamageSource source) {
         if (source.getSource() instanceof TridentEntity) {
             return true;
         }
@@ -99,11 +84,9 @@ public class CurseOfTheDeep implements CurseBehavior {
         return weapon != null && weapon.isOf(Items.TRIDENT);
     }
 
-    // Server-side
-
     @Override
     public void tick(ServerPlayerEntity player, int level) {
-        ModConfig.Deep config = ModConfig.get().curseOfTheDeep;
+        Settings config = settings();
         int duration = ModConfig.get().effectDurationTicks;
 
         player.addStatusEffect(hiddenEffect(StatusEffects.WATER_BREATHING, duration, 0));
@@ -149,14 +132,6 @@ public class CurseOfTheDeep implements CurseBehavior {
         return lastTailColor;
     }
 
-    @Override
-    public Identifier getId() {
-        return Identifier.of(
-                "curiouscurses",
-                "curse_of_the_deep"
-        );
-    }
-
     private static void handleNightVision(ServerPlayerEntity player, boolean active) {
         if (active) {
             NightVisionHelper.give(player, NIGHT_VISION_SOURCE);
@@ -193,5 +168,37 @@ public class CurseOfTheDeep implements CurseBehavior {
             int amplifier
     ) {
         return new StatusEffectInstance(effect, duration, amplifier, true, false, false);
+    }
+
+    public static final class Settings extends CurseSettings {
+        public Settings() {
+            super("minecraft:awkward + minecraft:nautilus_shell");
+        }
+
+        @Comment("Whether you get a mermaid tail instead of legs. Everyone sees it, also with the potion.")
+        public boolean tail = true;
+        @Comment("The tail's color, as a hex code like \"#2A9D8F\".")
+        public String tailColor = "#2A9D8F";
+        @ClientSide
+        @Comment("Whether players with a tail swim with a mermaid animation: arms forward, body moving with the tail."
+                + CLIENT_SIDE_COMMENT)
+        public boolean swimAnimation = true;
+        @Comment("Level of the Slowness you get on land. 0 = Slowness I.")
+        public int slownessAmplifier = 1;
+        @Comment("Ticks between drying-out damage once you've run out of breath on land. 20 ticks = 1 second.\n"
+                + "Your breath lasts 15 seconds on land, and refills in water or rain. 0 turns the damage off.")
+        public int dryOutDamageIntervalTicks = 40;
+        @Comment("Damage from each round of drying out. 1.0 = half a heart.")
+        public float dryOutDamage = 1.0F;
+        @Comment("Whether you get Night Vision underwater.")
+        public boolean nightVisionUnderwater = true;
+        @Comment("Trident damage multiplier while you're in water. 1.0 = no bonus.")
+        public double tridentDamageMultiplier = 1.5;
+        @Comment("Extra luck, like a built-in Luck of the Sea (1 per level). 0 turns it off.")
+        public double fishingLuck = 2.0;
+        @Comment("Whether drowned leave you alone, unless you attack them.")
+        public boolean drownedIgnorePlayers = true;
+        @Comment("Whether an active conduit stops you drying out on land within its range.")
+        public boolean conduitProtection = true;
     }
 }

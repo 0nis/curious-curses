@@ -7,8 +7,7 @@ import nl.onis.curiouscurses.CuriousCursesMod;
 import nl.onis.curiouscurses.network.BrewingSettingsPayload;
 import nl.onis.curiouscurses.network.ClientVersionPayload;
 import nl.onis.curiouscurses.network.ServerVersionPayload;
-import nl.onis.curiouscurses.network.VersionCheck;
-import nl.onis.curiouscurses.potions.BrewingSettings;
+import nl.onis.curiouscurses.core.BrewingSettings;
 
 public final class ClientVersionCheck {
 

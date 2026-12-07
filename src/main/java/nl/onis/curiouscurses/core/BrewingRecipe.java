@@ -1,4 +1,4 @@
-package nl.onis.curiouscurses.potions;
+package nl.onis.curiouscurses.core;
 
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
@@ -11,16 +11,17 @@ import nl.onis.curiouscurses.CuriousCursesMod;
 import java.util.Optional;
 
 /**
- * One brewing recipe from the config, like "minecraft:awkward + minecraft:bone_meal":
- * a base potion, and the ingredient that turns it into a curse potion.
+ * One brewing recipe from the config.
+ *
+ * @param base The base position
+ * @param ingredient The ingredient that turns it into a curse potion
  */
 public record BrewingRecipe(RegistryEntry<Potion> base, Item ingredient) {
 
     /**
      * Reads a recipe. "minecraft:" can be left out, so "awkward + bone_meal" works too.
-     * Mistakes are logged and skipped, so one typo doesn't break the other recipes.
      *
-     * @param text The recipe, as written in the config
+     * @param text The recipe, as written in the config. Example: "minecraft:awkward + minecraft:bone_meal"
      * @param potionName Which potion it's for, for the log
      */
     public static Optional<BrewingRecipe> parse(String text, String potionName) {

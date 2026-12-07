@@ -7,8 +7,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.world.World;
-import nl.onis.curiouscurses.config.ModConfig;
-import nl.onis.curiouscurses.curses.impl.CurseOfTheDeep;
+import nl.onis.curiouscurses.curses.Curses;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -26,7 +25,7 @@ public abstract class ConduitBlockEntityMixin {
             List<BlockPos> activatingBlocks,
             CallbackInfo ci
     ) {
-        if (world.isClient() || !ModConfig.get().curseOfTheDeep.conduitProtection) {
+        if (world.isClient() || !Curses.DEEP.settings().conduitProtection) {
             return;
         }
 
@@ -36,7 +35,7 @@ public abstract class ConduitBlockEntityMixin {
         for (PlayerEntity player : world.getNonSpectatingEntities(PlayerEntity.class, box)) {
             if (!player.isTouchingWaterOrRain()
                     && pos.isWithinDistance(player.getBlockPos(), range)
-                    && CurseOfTheDeep.hasCurse(player)) {
+                    && Curses.DEEP.has(player)) {
                 player.addStatusEffect(new StatusEffectInstance(
                         StatusEffects.CONDUIT_POWER, 260, 0, true, true
                 ));
